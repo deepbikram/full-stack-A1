@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full Stack Portfolio — CET138 ePortfolio</title>
+  <meta name="description" content="An ePortfolio for CET138 Full Stack Development: how the web is built, with working HTML, CSS, Bootstrap and JavaScript examples explained layer by layer.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffb26b'/%3E%3Cpath d='M30 62l14-24M56 38l14 24M34 44h32' stroke='%23201207' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    /* Runs before paint so the stored theme is applied without a flash. */
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved) document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">~/</span>portfolio</a>
+      <button class="icon-btn menu-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="topnav" id="nav-menu" aria-label="Sections">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="html.html">HTML</a>
+        <a href="css.html">CSS</a>
+        <a href="bootstrap.html">Bootstrap</a>
+        <a href="javascript.html">JavaScript</a>
+        <a href="report.html">Report</a>
+        <div class="topnav-actions">
+          <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero ------------------------------------------------------------- -->
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="kicker">Deep Bikram Thapa Chhetri · CET138</p>
+          <h1>Front end, back end, and the database <span class="dim">between them.</span></h1>
+          <p class="lead">
+            A working ePortfolio rather than a written one. Every section below explains a
+            technology and then lets you use it: semantic markup, cascade and layout,
+            pre-built components, and the DOM. If something is interactive, it is because
+            the code on that page is doing it.
+          </p>
+          <div class="btn-row">
+            <a class="button btn-primary" href="#layers">Start with the layers</a>
+            <a class="button" href="report.html">Read the written report</a>
+          </div>
+          <div class="stat-row">
+            <div class="stat"><b>4</b><span>core technologies</span></div>
+            <div class="stat"><b>6</b><span>pages</span></div>
+            <div class="stat"><b>20+</b><span>working demos</span></div>
+            <div class="stat"><b>0</b><span>build steps</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <p class="kicker">one request</p>
+          <h3 class="mt-24">What happens when you press Enter</h3>
+          <p class="muted" style="font-size:.88rem;margin-top:6px;">
+            Every click on this site runs the same five steps, in miniature.
+          </p>
+          <div class="flow flow-col mt-24" aria-label="Request and response flow">
+            <span class="flow-node">browser</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-node">frontend</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-node">backend</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-node">database</span>
+            <span class="flow-arrow">↓</span>
+            <span class="flow-node is-end">response</span>
+          </div>
+          <p class="demo-note">
+            On a static site such as this one the last three steps are skipped — the browser
+            receives files, not data. The report covers what changes when a server is involved.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layers ----------------------------------------------------------- -->
+    <section id="layers" aria-labelledby="layers-title">
+      <div class="wrap">
+        <p class="kicker">01 — the basics</p>
+        <h2 id="layers-title" class="mt-24">What full stack development actually means</h2>
+        <p class="lead mt-24">
+          A web application is three layers working together. “Full stack” means one
+          developer can work across all three rather than handing off at a boundary.
+        </p>
+
+        <div class="cols cols-3 mt-40">
+          <article class="panel">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 18v3M16 18v3"/></svg>
+            </div>
+            <h3>Frontend — the client</h3>
+            <p>
+              Everything the browser renders and the user touches. HTML supplies structure
+              and meaning, CSS supplies presentation, JavaScript supplies behaviour. This
+              layer runs on the user’s machine, so it can be inspected, edited and bypassed
+              — which is why it can never be trusted with security.
+            </p>
+            <p class="panel-tag">HTML · CSS · JS · React · Bootstrap</p>
+          </article>
+
+          <article class="panel">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.6"/><rect x="3" y="14" width="18" height="7" rx="1.6"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>
+            </div>
+            <h3>Backend — the server</h3>
+            <p>
+              The program that receives HTTP requests, enforces rules, talks to the
+              database and returns a response. It owns anything the user must not control:
+              authentication, pricing, permissions. It is the only layer the owner of the
+              data actually controls.
+            </p>
+            <p class="panel-tag">Node · Express · Django · Laravel · .NET</p>
+          </article>
+
+          <article class="panel">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg>
+            </div>
+            <h3>Database — the store</h3>
+            <p>
+              Durable storage that outlives the request. Relational databases such as
+              PostgreSQL store rows in tables with enforced relationships; document stores
+              such as MongoDB keep flexible JSON-like documents. The choice is a modelling
+              decision, not a fashion one.
+            </p>
+            <p class="panel-tag">PostgreSQL · MySQL · MongoDB · SQLite</p>
+          </article>
+        </div>
+
+        <div class="demo mt-40">
+          <div class="demo-head"><span class="demo-title">the layers, top to bottom</span></div>
+          <div class="demo-body">
+            <div class="layers">
+              <div class="layer">
+                <span class="layer-key">Layer 1</span>
+                <div>
+                  <h4>Browser</h4>
+                  <p>Parses HTML into the DOM, applies CSS, executes JavaScript, paints pixels.</p>
+                </div>
+              </div>
+              <div class="layer">
+                <span class="layer-key">Layer 2</span>
+                <div>
+                  <h4>Web server / application</h4>
+                  <p>Routes the URL, runs logic, decides what the response should contain.</p>
+                </div>
+              </div>
+              <div class="layer">
+                <span class="layer-key">Layer 3</span>
+                <div>
+                  <h4>Database</h4>
+                  <p>Stores and retrieves records; enforces types, keys and constraints.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lifecycle -------------------------------------------------------- -->
+    <section aria-labelledby="lifecycle-title">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">02 — lifecycle</p>
+          <h2 id="lifecycle-title" class="mt-24">One page load, five steps</h2>
+          <p class="lead mt-24">
+            The request–response cycle is the whole architecture in miniature. Everything
+            else — caching, sessions, APIs — is a variation on it.
+          </p>
+          <div class="callout mt-24">
+            <p>
+              A <strong>200</strong> means success, <strong>301</strong> a permanent redirect,
+              <strong>404</strong> not found, <strong>500</strong> the server failed. Status
+              codes are how the three layers negotiate failure.
+            </p>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li>The user enters a URL. The browser resolves the domain through DNS and opens a TCP connection.</li>
+          <li>It sends an HTTP request — method, path, headers, and sometimes a body.</li>
+          <li>The server matches the route and runs the handler. If data is needed it queries the database.</li>
+          <li>The server responds with a status code, headers and a body — HTML, JSON, an image.</li>
+          <li>The browser parses the HTML, requests the CSS and JS it references, builds the DOM, and paints. JavaScript then takes over without a reload.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Stacks ----------------------------------------------------------- -->
+    <section aria-labelledby="stacks-title">
+      <div class="wrap">
+        <p class="kicker">03 — combinations</p>
+        <h2 id="stacks-title" class="mt-24">Stacks you will meet</h2>
+        <p class="lead mt-24">
+          A “stack” is a combination that teams already know how to deploy. None of them is
+          objectively best; each trades convenience against control.
+        </p>
+
+        <div class="table-wrap mt-40">
+          <table>
+            <caption>Common full stack combinations</caption>
+            <thead>
+              <tr>
+                <th scope="col">Stack</th>
+                <th scope="col">Frontend</th>
+                <th scope="col">Backend</th>
+                <th scope="col">Data</th>
+                <th scope="col">Chosen when</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">LAMP</th>
+                <td>HTML, CSS, JS</td>
+                <td>PHP on Apache</td>
+                <td>MySQL</td>
+                <td>Cheap shared hosting, content sites, WordPress</td>
+              </tr>
+              <tr>
+                <th scope="row">MERN</th>
+                <td>React</td>
+                <td>Node with Express</td>
+                <td>MongoDB</td>
+                <td>One language across the whole app; JSON-shaped data</td>
+              </tr>
+              <tr>
+                <th scope="row">MEAN</th>
+                <td>Angular</td>
+                <td>Node with Express</td>
+                <td>MongoDB</td>
+                <td>Large structured teams that want Angular’s conventions</td>
+              </tr>
+              <tr>
+                <th scope="row">Django</th>
+                <td>Django templates or React</td>
+                <td>Python with Django</td>
+                <td>PostgreSQL</td>
+                <td>Data-heavy apps, an admin panel on day one</td>
+              </tr>
+              <tr>
+                <th scope="row">JAM</th>
+                <td>Static files on a CDN</td>
+                <td>Serverless functions, APIs</td>
+                <td>Hosted Postgres or a headless CMS</td>
+                <td>Speed and low cost; this portfolio is a small JAM site</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sections -------------------------------------------------------- -->
+    <section aria-labelledby="sections-title">
+      <div class="wrap">
+        <p class="kicker">04 — the portfolio</p>
+        <h2 id="sections-title" class="mt-24">Four technologies, four working pages</h2>
+        <p class="lead mt-24">
+          Each page states the concept, proves it with something you can operate, then shows
+          the code that does the work.
+        </p>
+
+        <div class="cols cols-2 mt-40">
+          <a class="panel" href="html.html" style="text-decoration:none">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16l-1.5 16L12 22l-6.5-2z"/><path d="M8 9h8M8.5 13h7"/></svg>
+            </div>
+            <h3>HTML</h3>
+            <p>
+              Document structure, semantic landmarks, content elements, an accessible table
+              and a form that validates itself with no JavaScript at all.
+            </p>
+            <p class="panel-tag">Open the HTML page →</p>
+          </a>
+
+          <a class="panel" href="css.html" style="text-decoration:none">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16l-1.5 16L12 22l-6.5-2z"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+            </div>
+            <h3>CSS</h3>
+            <p>
+              The cascade and specificity, the box model with live sliders, flexbox and grid
+              controls, container queries, custom properties and a real theme switch.
+            </p>
+            <p class="panel-tag">Open the CSS page →</p>
+          </a>
+
+          <a class="panel" href="bootstrap.html" style="text-decoration:none">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h5a2.5 2.5 0 010 5H8zM8 13h5.5a2.5 2.5 0 010 5H8z"/></svg>
+            </div>
+            <h3>Bootstrap</h3>
+            <p>
+              The 12-column grid, breakpoints, components and utility classes — plus a
+              side-by-side of the same card hand-coded and framework-built.
+            </p>
+            <p class="panel-tag">Open the Bootstrap page →</p>
+          </a>
+
+          <a class="panel" href="javascript.html" style="text-decoration:none">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 9v5.5a1.5 1.5 0 01-3 0M14 10.5c0-.8.9-1.5 2-1.5s2 .6 2 1.5-2 1-2 2 1 1.5 2 1.5"/></svg>
+            </div>
+            <h3>JavaScript</h3>
+            <p>
+              The DOM and events: a counter, a disclosure, live validation, a to-do list
+              that survives a reload, filtering, promises and state.
+            </p>
+            <p class="panel-tag">Open the JavaScript page →</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it is built ------------------------------------------------- -->
+    <section aria-labelledby="built-title">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">05 — method</p>
+          <h2 id="built-title" class="mt-24">How this site is built</h2>
+          <p class="lead mt-24">
+            Three files do the work: one stylesheet, one script, and one HTML document per
+            section. No framework, no build step, no dependencies at runtime except on the
+            Bootstrap page, which vendors its own copy so it works offline.
+          </p>
+          <ul class="tags">
+            <li class="tag">semantic HTML</li>
+            <li class="tag">hand-written CSS</li>
+            <li class="tag">vanilla JavaScript</li>
+            <li class="tag">mobile first</li>
+            <li class="tag">keyboard accessible</li>
+            <li class="tag">prefers-reduced-motion</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Choices that cost nothing and earn marks</h3>
+          <ul class="steps mt-24">
+            <li>Every page has one <code>h1</code> and a logical heading order, so the document outline is readable without CSS.</li>
+            <li>Interactive demos expose state with <code>aria-expanded</code>, <code>aria-pressed</code> and <code>aria-live</code>, not just colour.</li>
+            <li>The theme is stored in <code>localStorage</code> and applied before first paint, so there is no flash.</li>
+            <li>Colour is defined once as custom properties; switching the theme swaps nine values rather than restyling every component.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>Built by <strong>Deep Bikram Thapa Chhetri</strong> · CET138 Full Stack Development ePortfolio</p>
+      <div class="foot-links">
+        <a href="report.html">Report</a>
+        <a href="html.html">HTML</a>
+        <a href="css.html">CSS</a>
+        <a href="bootstrap.html">Bootstrap</a>
+        <a href="javascript.html">JavaScript</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

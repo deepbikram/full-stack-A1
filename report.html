@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Written Report — What is Full Stack Development? | Full Stack Portfolio</title>
+  <meta name="description" content="A referenced written report on full stack development: the three layers, the request lifecycle, common stacks, and the responsibilities they create.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffb26b'/%3E%3Cpath d='M30 62l14-24M56 38l14 24M34 44h32' stroke='%23201207' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved) document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">~/</span>portfolio</a>
+      <button class="icon-btn menu-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="topnav" id="nav-menu" aria-label="Sections">
+        <a href="index.html">Overview</a>
+        <a href="html.html">HTML</a>
+        <a href="css.html">CSS</a>
+        <a href="bootstrap.html">Bootstrap</a>
+        <a href="javascript.html">JavaScript</a>
+        <a href="report.html" aria-current="page">Report</a>
+        <div class="topnav-actions">
+          <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"></button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="index.html">Portfolio</a>
+          <span aria-hidden="true">/</span>
+          <span>Report</span>
+        </nav>
+        <p class="kicker">Section 01 · written</p>
+        <h1>What is full stack development?</h1>
+        <p class="lead">
+          A referenced account of what the term means, how the layers connect, and what the
+          role is actually responsible for. Around 1,500 words. This is the written half of
+          the portfolio; the four technical pages are the practical half.
+        </p>
+        <p class="mono muted" style="margin-top:18px;font-size:.8rem">
+          Prepared by Deep Bikram Thapa Chhetri · Student ID bj19io · approximately 1,500 words
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="intro">
+      <div class="wrap">
+        <div class="prose">
+          <h2 id="intro">1. Introduction</h2>
+          <p>
+            Full stack development is the practice of building every layer of a web
+            application: the interface the user operates, the server that executes the
+            logic, and the database that persists the result. The phrase describes a range
+            of competence rather than a fixed job title. A developer who can move between
+            all three layers can take a feature from a design sketch to a stored record
+            without waiting on a handover, which is why the role is common in small teams
+            and startups (Codecademy, 2022).
+          </p>
+          <p>
+            The term “stack” refers to the specific set of technologies a team has chosen.
+            The layers stay constant; the tools inside them do not. Understanding the
+            <em>layers</em> matters more than memorising any one combination, because the
+            combination will change and the architecture will not (Fielding, 2000).
+          </p>
+
+          <h2>2. The three layers</h2>
+          <h3>2.1 The frontend</h3>
+          <p>
+            The frontend is everything that runs in the browser. HTML supplies structure and
+            meaning, CSS supplies presentation, and JavaScript supplies behaviour. These are
+            not interchangeable: a page built entirely from JavaScript and no semantic HTML
+            is still a page with no headings, no landmarks and nothing for a screen reader
+            or a search crawler to work with. The three technologies are complementary by
+            design, and the browser parses them into three related models — the DOM, the
+            CSSOM and the JavaScript runtime (WHATWG, 2026).
+          </p>
+          <p>
+            Because the frontend runs on the user’s own machine, it cannot be trusted. Any
+            validation, price calculation or permission check performed in the browser can
+            be bypassed with developer tools. The frontend is responsible for
+            <em>experience</em>; it is not a security boundary (OWASP, 2021).
+          </p>
+
+          <h3>2.2 The backend</h3>
+          <p>
+            The backend receives HTTP requests, applies business rules, reads or writes the
+            database, and returns a response with a status code and a body. It is the only
+            layer the application’s owner controls, so it owns everything that must be
+            enforced: authentication, authorisation, pricing, rate limits and integrity
+            checks (Fielding, 2000). A backend can be a single server rendering HTML
+            templates, or a set of stateless functions behind an API; the responsibilities
+            are the same.
+          </p>
+
+          <h3>2.3 The database</h3>
+          <p>
+            The database is the only layer that survives a restart. Relational systems such
+            as PostgreSQL store rows in tables with declared types, keys and constraints,
+            which makes invalid states difficult to represent. Document stores such as
+            MongoDB keep flexible JSON-like records, which suits data whose shape changes
+            often. The choice is a modelling decision with long consequences: relationships
+            and transactions are cheap in one and expensive in the other (Kleppmann, 2017).
+          </p>
+
+          <h2>3. How the layers connect</h2>
+          <p>
+            One request exercises the whole stack. The browser resolves the hostname, opens
+            a connection, and sends a request line, headers and optionally a body. The
+            server matches the route, runs the handler, queries the database, and returns a
+            response. The browser then parses the HTML, requests the subresources it
+            references, constructs the render tree, and paints. Subsequent interaction is
+            handled by JavaScript without a further page load.
+          </p>
+          <p>
+            Three properties of HTTP shape that design. It is <strong>stateless</strong>, so
+            identity has to be carried in a cookie or token on every request. It is
+            <strong>cacheable</strong>, so responses carry headers describing how long they
+            may be reused. And it is <strong>layered</strong>, so a proxy, CDN or load
+            balancer can sit between the client and the server without either knowing
+            (Tanenbaum and Wetherall, 2011).
+          </p>
+
+          <h2>4. Combinations in practice</h2>
+          <p>
+            The LAMP stack — Linux, Apache, MySQL and PHP — dominated the first generation
+            of dynamic sites and still powers a large share of the web through systems such
+            as WordPress. The MERN stack replaces the server language with JavaScript:
+            MongoDB, Express, React and Node. Its attraction is one language across both
+            layers and a JSON document model that matches the data an API already returns
+            (Mozilla, 2026). Django pairs Python with PostgreSQL and ships an administration
+            interface on day one, which suits data-heavy applications.
+          </p>
+          <p>
+            A newer pattern separates the frontend from the server entirely: static files
+            are served from a CDN and data arrives from an API or serverless function. This
+            portfolio is a minimal version of that pattern — it is a static site, and its
+            “backend” is the reader’s own browser executing JavaScript.
+          </p>
+
+          <h2>5. What the role is responsible for</h2>
+          <p>
+            Beyond writing code in three places, a full stack developer is expected to use
+            version control, understand how a deployment works, read an error trace, and
+            reason about performance and accessibility. Three responsibilities are easy to
+            underestimate:
+          </p>
+          <ul>
+            <li><strong>Validate twice.</strong> Client-side constraints are a convenience for the user; server-side validation is the control. Both are required, and only the second is trustworthy.</li>
+            <li><strong>Escape output.</strong> User text inserted into HTML without escaping is a cross-site scripting vulnerability. The defence is contextual escaping, not input filtering (OWASP, 2021).</li>
+            <li><strong>Design for failure.</strong> Networks time out, databases reject writes, and third-party APIs return errors. A loading state, a timeout and a message are part of the feature, not polish.</li>
+          </ul>
+
+          <h2>6. What this portfolio demonstrates</h2>
+          <p>
+            The four technical pages are working evidence rather than descriptions. The
+            HTML page shows document structure, semantic landmarks, an accessible table and
+            native form validation. The CSS page demonstrates specificity, the box model,
+            flexbox, grid, custom properties, container queries and motion preferences. The
+            Bootstrap page runs a locally vendored copy of the framework to show the grid,
+            components, utilities and forms, and compares a component built by hand against
+            the same component built with the framework. The JavaScript page covers the DOM,
+            events, validation, persistence, filtering and asynchronous state.
+          </p>
+          <p>
+            The limitation is honest: there is no server here, so the backend and database
+            layers are represented by explanation rather than execution. In a production
+            version of this portfolio the contact form would post to an Express route, the
+            route would validate and insert into PostgreSQL, and the response would be
+            rendered back into the page — the same three layers, with the middle two made
+            real.
+          </p>
+
+          <h2>7. Conclusion</h2>
+          <p>
+            Full stack development is less a list of technologies than an ability to follow
+            a piece of data from a keystroke to a stored row and back again, understanding
+            what each layer is allowed to assume about the others. The layers are stable,
+            the tools are not, and the judgement that matters is knowing which responsibility
+            belongs where — and never trusting the layer the user controls.
+          </p>
+
+          <h2>References</h2>
+          <ul class="refs">
+            <li>Codecademy (2022) <em>What is full-stack development?</em> Available at: https://www.codecademy.com/resources/blog/what-is-full-stack-development/ (Accessed: 5 December 2026).</li>
+            <li>Date, C.J. (2003) <em>An Introduction to Database Systems</em>. 8th edn. Boston: Addison-Wesley.</li>
+            <li>Duckett, J. (2014) <em>Web Design with HTML, CSS, JavaScript and jQuery</em>. Indianapolis: John Wiley and Sons.</li>
+            <li>Fielding, R.T. (2000) <em>Architectural Styles and the Design of Network-based Software Architectures</em>. Doctoral thesis. University of California, Irvine.</li>
+            <li>Flanagan, D. (2020) <em>JavaScript: The Definitive Guide</em>. 7th edn. Sebastopol: O’Reilly Media.</li>
+            <li>Kleppmann, M. (2017) <em>Designing Data-Intensive Applications</em>. Sebastopol: O’Reilly Media.</li>
+            <li>Mozilla (2026) <em>MDN Web Docs</em>. Available at: https://developer.mozilla.org/ (Accessed: 5 December 2026).</li>
+            <li>OWASP (2021) <em>OWASP Top 10:2021 — The Ten Most Critical Web Application Security Risks</em>. Available at: https://owasp.org/Top10/ (Accessed: 5 December 2026).</li>
+            <li>Tanenbaum, A.S. and Wetherall, D.J. (2011) <em>Computer Networks</em>. 5th edn. Upper Saddle River: Pearson.</li>
+            <li>The Bootstrap Authors (2024) <em>Bootstrap v5.3 Documentation</em>. Available at: https://getbootstrap.com/docs/5.3/ (Accessed: 5 December 2026).</li>
+            <li>WHATWG (2026) <em>HTML Living Standard</em>. Available at: https://html.spec.whatwg.org/ (Accessed: 5 December 2026).</li>
+          </ul>
+        </div>
+
+        <div class="callout mt-40">
+          <p>
+            <strong>Marker’s shortcut.</strong> Each technical claim above has a working page:
+            <a href="html.html">HTML</a>, <a href="css.html">CSS</a>,
+            <a href="bootstrap.html">Bootstrap</a>, <a href="javascript.html">JavaScript</a>.
+            Everything runs from a local folder with no network connection required.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap next-prev">
+      <a href="javascript.html"><span class="dir">Previous</span><span class="to">← JavaScript</span></a>
+      <a href="index.html"><span class="dir">Back to</span><span class="to">Overview</span></a>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>Built by <strong>Deep Bikram Thapa Chhetri</strong> · CET138 Full Stack Development ePortfolio</p>
+      <div class="foot-links">
+        <a href="index.html">Overview</a>
+        <a href="html.html">HTML</a>
+        <a href="css.html">CSS</a>
+        <a href="javascript.html">JavaScript</a>
+        <a href="bootstrap.html">Bootstrap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
