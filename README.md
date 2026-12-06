@@ -4,6 +4,8 @@ A six-page portfolio built with hand-written HTML, CSS and JavaScript, plus one 
 that demonstrates Bootstrap 5. No build step, no package manager, no network connection
 required at runtime.
 
+**Live:** <https://deepbikram.github.io/full-stack-A1/>
+
 ## Run it
 
 Open `index.html` directly, or serve the folder so that relative paths and
