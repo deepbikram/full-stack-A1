@@ -549,10 +549,11 @@
         <div>
           <h2 id="custom-title">7. Customising without fighting it</h2>
           <p class="lead mt-24">
-            Since v5.3 Bootstrap is themed with CSS custom properties. Overriding
-            <code>--bs-primary</code> on a container recolours every component inside it —
-            no Sass build required. This page does exactly that: the site accent
-            <code>#ffb26b</code> is injected into the Bootstrap scope.
+            Since v5.3 Bootstrap is themed with CSS custom properties. Utilities and many
+            components read those variables directly, so setting <code>--bs-primary</code> on
+            a container recolours everything inside it. Buttons need one extra step: Bootstrap
+            compiles their colours into per-component <code>--bs-btn-*</code> variables, which
+            this page points at the same accent.
           </p>
           <div class="callout mt-24">
             <p>
@@ -573,8 +574,13 @@
   --bs-border-radius: 10px;
 }
 
-/* or restyle one component */
-.card { --bs-card-bg: transparent; }
+/* buttons carry their own compiled variables,
+   so point them at the same value */
+.btn-primary {
+  --bs-btn-bg: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-bg: var(--bs-primary);
+}
 
 /* the compiled route, if you need more */
 $primary: #ffb26b;

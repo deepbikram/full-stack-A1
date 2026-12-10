@@ -2053,6 +2053,14 @@ p.spec-demo:first-child {
   --bs-btn-hover-color: #201207;
   --bs-btn-active-color: #201207;
   --bs-btn-disabled-color: #201207;
+  --bs-btn-bg: var(--bs-primary);
+  --bs-btn-border-color: var(--bs-primary);
+  --bs-btn-hover-bg: var(--bs-primary);
+  --bs-btn-hover-border-color: var(--bs-primary);
+  --bs-btn-active-bg: var(--bs-primary);
+  --bs-btn-active-border-color: var(--bs-primary);
+  --bs-btn-disabled-bg: var(--bs-primary);
+  --bs-btn-disabled-border-color: var(--bs-primary);
 }
 
 .bs-scope .bg-primary {
