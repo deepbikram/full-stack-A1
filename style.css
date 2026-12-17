@@ -2260,7 +2260,7 @@ dialog.cmdk::backdrop { background: rgba(10, 14, 12, 0.58); -webkit-backdrop-fil
   padding-block: clamp(40px, 5vw, 76px);
 }
 .page-home .author-frame { width: 100%; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; }
-.page-home .author-frame img { transform: scale(1.1); transform-origin: 50% 25%; }
+.page-home .author-frame img { transform-origin: 50% 25%; }
 .portfolio-label, .chapter-number {
   font: 500 .82rem/1.5 var(--font-mono);
   letter-spacing: .09em;
