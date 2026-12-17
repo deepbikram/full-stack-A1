@@ -7,8 +7,6 @@
   'use strict';
 
   const byId = (id) => document.getElementById(id);
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, reduceMotion ? Math.min(ms, 40) : ms));
 
   /* ------------------------------------------------------------------------
      Navigation: a small mobile menu toggle. Desktop CSS ignores data-open.
@@ -44,196 +42,48 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     Chapter 1 — Full stack request journey simulator.
-     A set of scripted scenarios, shown one step at a time through Browser,
-     Server and Database. Entirely local: no network request is made.
-     ------------------------------------------------------------------------ */
+  // The four sample responses are local. No requests leave the browser.
   function initJourney() {
-    const form = byId('journeyForm');
-    if (!form) return;
+    const choices = byId('journeyForm');
+    if (!choices) return;
 
-    const select = byId('reqScenario');
-    const sendBtn = byId('reqSend');
-    const resetBtn = byId('reqReset');
-    const path = byId('reqPath');
-    const log = byId('reqLog');
-    const empty = byId('reqEmpty');
-    const response = byId('reqResponse');
-    const methodEl = byId('reqMethod');
-    const pathEl = byId('reqPathText');
-    const statusPill = byId('reqStatus');
-    const typeEl = byId('reqType');
-    const jsonEl = byId('reqJson');
-    const resultIcon = byId('reqResultIcon');
-    const resultTitle = byId('reqResultTitle');
-    const resultText = byId('reqResultText');
-    const liveStatus = byId('reqLiveStatus');
-
-    const SCENARIOS = {
+    const scenarios = {
       ok: {
-        method: 'GET',
-        path: '/api/participants/42',
+        request: 'GET /api/participants/42',
         status: '200 OK',
-        tone: 'ok',
-        type: 'application/json',
-        json: { id: 42, firstName: 'Maya', lastName: 'Gurung', distanceKm: 18.4, powerW: 212 },
-        steps: [
-          { node: 'browser', state: 'Sending', title: 'Browser', text: 'sends GET /api/participants/42 with the header Accept: application/json.' },
-          { node: 'server', state: 'Checking', title: 'Server', text: 'matches the route and validates the input — 42 is a positive whole number.' },
-          { node: 'database', state: 'Querying', title: 'Database', text: 'runs SELECT id, first_name, last_name, distance_km, power_w FROM participant WHERE id = 42; and returns 1 row.' },
-          { node: 'server', state: 'Responding', title: 'Server', text: 'sends 200 OK with Content-Type: application/json and a JSON body.' },
-          { node: 'browser', state: 'Rendering', title: 'Browser', text: 'parses the JSON and paints the participant card on the page.' }
-        ],
-        result: { badge: 'OK', title: 'Participant found', text: 'The browser shows Maya Gurung — 18.4 km, 212 W.' }
+        result: 'The database found Maya Gurung’s record. She rode 18.4 km at 212 W.',
+        json: { id: 42, firstName: 'Maya', lastName: 'Gurung', distanceKm: 18.4, powerW: 212 }
       },
       missing: {
-        method: 'GET',
-        path: '/api/participants/999',
+        request: 'GET /api/participants/999',
         status: '404 Not Found',
-        tone: 'muted',
-        type: 'application/json',
-        json: { error: 'participant not found' },
-        steps: [
-          { node: 'browser', state: 'Sending', title: 'Browser', text: 'sends GET /api/participants/999.' },
-          { node: 'server', state: 'Checking', title: 'Server', text: 'route matches and 999 passes validation, so the request continues.' },
-          { node: 'database', state: 'Querying', title: 'Database', text: 'searches the participant table for id = 999; the query succeeds but returns 0 rows.' },
-          { node: 'server', state: 'Responding', title: 'Server', text: 'sends 404 Not Found with a JSON error message.' },
-          { node: 'browser', state: 'Rendering', title: 'Browser', text: 'explains that no participant with that ID exists.' }
-        ],
-        result: { badge: '404', title: 'No matching record', text: 'The page tells the user that participant 999 does not exist.' }
+        result: 'The server accepted 999 as a valid ID, but the database found no matching participant.',
+        json: { error: 'participant not found' }
       },
       invalid: {
-        method: 'GET',
-        path: '/api/participants/abc',
+        request: 'GET /api/participants/abc',
         status: '400 Bad Request',
-        tone: 'warn',
-        type: 'application/json',
-        json: { error: 'id must be a positive integer' },
-        steps: [
-          { node: 'browser', state: 'Sending', title: 'Browser', text: 'sends GET /api/participants/abc — a value that should have been caught by a number input.' },
-          { node: 'server', state: 'Rejecting', title: 'Server', text: 'validation fails because "abc" is not a whole number. The request stops here.' },
-          { node: 'database', state: 'Skipped', title: 'Database', text: 'skipped — invalid input never reaches a SQL query.', skip: true },
-          { node: 'server', state: 'Responding', title: 'Server', text: 'sends 400 Bad Request explaining what was wrong.' },
-          { node: 'browser', state: 'Rendering', title: 'Browser', text: 'shows a clear message beside the input instead of crashing.' }
-        ],
-        result: { badge: '400', title: 'Invalid request', text: 'The user is told that the participant ID must be a positive whole number.' }
+        result: 'The server expects a positive whole number. It rejected “abc” before querying the database.',
+        json: { error: 'id must be a positive integer' }
       },
       unauthorised: {
-        method: 'PATCH',
-        path: '/api/participants/42',
+        request: 'PATCH /api/participants/42',
         status: '401 Unauthorized',
-        tone: 'danger',
-        type: 'application/json',
-        json: { error: 'admin login required' },
-        steps: [
-          { node: 'browser', state: 'Sending', title: 'Browser', text: 'sends PATCH /api/participants/42 with a JSON body {"powerW": 240} but no admin session cookie.' },
-          { node: 'server', state: 'Rejecting', title: 'Server', text: 'checks authentication before anything else. There is no valid admin session, so it refuses.' },
-          { node: 'database', state: 'Skipped', title: 'Database', text: 'skipped — only a signed-in admin may edit a score.', skip: true },
-          { node: 'server', state: 'Responding', title: 'Server', text: 'sends 401 Unauthorized. Nothing in the database changed.' },
-          { node: 'browser', state: 'Rendering', title: 'Browser', text: 'redirects to the login page, or explains that an admin must sign in.' }
-        ],
-        result: { badge: '401', title: 'Login required', text: 'The edit is refused and the score stays unchanged.' }
+        result: 'A guest tried to change the reading to 240 W. The server requires an admin login, so the database still holds 212 W.',
+        json: { error: 'admin login required' }
       }
     };
 
-    const NODE_NAMES = { browser: 'Browser', server: 'Server', database: 'Database' };
-    let runToken = 0;
-
-    function resetNodes() {
-      path.querySelectorAll('.path-node').forEach((node) => {
-        node.classList.remove('is-active', 'is-done', 'is-skipped');
-        const state = node.querySelector('[data-state]');
-        if (state) state.textContent = 'Idle';
-      });
+    function showResponse() {
+      const scenario = scenarios[choices.querySelector('input:checked').value];
+      byId('reqPathText').textContent = scenario.request;
+      byId('reqStatus').textContent = scenario.status;
+      byId('reqResultText').textContent = scenario.result;
+      byId('reqJson').textContent = JSON.stringify(scenario.json, null, 2);
     }
 
-    function updatePreview() {
-      const scenario = SCENARIOS[select.value];
-      methodEl.textContent = scenario.method;
-      methodEl.dataset.method = scenario.method;
-      pathEl.textContent = scenario.path;
-    }
-
-    function resetJourney() {
-      runToken += 1;
-      resetNodes();
-      log.textContent = '';
-      empty.hidden = false;
-      response.hidden = true;
-      liveStatus.textContent = '';
-      sendBtn.disabled = false;
-      sendBtn.textContent = 'Send request';
-      resetBtn.disabled = false;
-      updatePreview();
-    }
-
-    async function runJourney() {
-      const scenario = SCENARIOS[select.value];
-      const token = ++runToken;
-
-      resetNodes();
-      log.textContent = '';
-      empty.hidden = false;
-      response.hidden = true;
-      liveStatus.textContent = 'Sending request…';
-      sendBtn.disabled = true;
-      sendBtn.textContent = 'Sending…';
-      resetBtn.disabled = false;
-
-      for (let index = 0; index < scenario.steps.length; index += 1) {
-        await wait(430);
-        if (token !== runToken) return;
-
-        const step = scenario.steps[index];
-        const node = path.querySelector('[data-node="' + step.node + '"]');
-        path.querySelectorAll('.path-node').forEach((item) => item.classList.remove('is-active'));
-
-        if (node) {
-          if (step.skip) {
-            node.classList.remove('is-done');
-            node.classList.add('is-skipped');
-          } else {
-            node.classList.add('is-active');
-            if (!node.classList.contains('is-skipped')) node.classList.add('is-done');
-          }
-          const state = node.querySelector('[data-state]');
-          if (state) state.textContent = step.state;
-        }
-
-        const item = document.createElement('li');
-        if (step.skip) item.className = 'is-skip';
-        const strong = document.createElement('strong');
-        strong.textContent = NODE_NAMES[step.node] + ': ';
-        item.append(strong, document.createTextNode(step.text));
-        log.append(item);
-        empty.hidden = true;
-      }
-
-      if (token !== runToken) return;
-
-      path.querySelectorAll('.path-node').forEach((item) => item.classList.remove('is-active'));
-      statusPill.textContent = scenario.status;
-      statusPill.dataset.tone = scenario.tone;
-      typeEl.textContent = 'Content-Type: ' + scenario.type;
-      jsonEl.textContent = JSON.stringify(scenario.json, null, 2);
-      resultIcon.textContent = scenario.result.badge;
-      resultTitle.textContent = scenario.result.title;
-      resultText.textContent = scenario.result.text;
-      response.hidden = false;
-      liveStatus.textContent = 'Request complete. ' + scenario.status + '. ' + scenario.result.title + ': ' + scenario.result.text;
-      sendBtn.disabled = false;
-      sendBtn.textContent = 'Send again';
-    }
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      runJourney();
-    });
-    resetBtn.addEventListener('click', resetJourney);
-    select.addEventListener('change', resetJourney);
-
-    resetJourney();
+    choices.addEventListener('change', showResponse);
+    showResponse();
   }
 
   // Course registration demo. All values stay in the browser.
@@ -302,7 +152,6 @@
         byId(key + 'Result').textContent = data.get(key);
       }
       form.hidden = true;
-      confirmation.hidden = false;
       confirmation.querySelector('h4').focus();
     });
     confirmation.querySelector('button').addEventListener('click', () => {
@@ -315,235 +164,42 @@
     submit.disabled = false;
   }
 
-  /* ------------------------------------------------------------------------
-     Chapter 3a — CSS box model laboratory.
-     Real CSS properties are applied to a real element, then the browser's
-     own layout measurements are used to fill the readouts.
-     ------------------------------------------------------------------------ */
+  // CSS box model preview
   function initBoxModel() {
     const box = byId('bmBox');
     if (!box) return;
 
-    const content = byId('bmContent');
     const stage = byId('bmStage');
-    const sizingInputs = [...document.querySelectorAll('input[name="bmSizing"]')];
-    const controls = {
-      width: { input: byId('bmWidth'), out: byId('bmWidthOut') },
-      padding: { input: byId('bmPadding'), out: byId('bmPaddingOut') },
-      border: { input: byId('bmBorder'), out: byId('bmBorderOut') },
-      margin: { input: byId('bmMargin'), out: byId('bmMarginOut') }
-    };
-    const stat = {
-      declared: byId('bmDeclared'),
-      content: byId('bmContentWidth'),
-      border: byId('bmBorderWidth'),
-      total: byId('bmTotalWidth')
-    };
-    const formula = byId('bmFormula');
-    const reset = byId('bmReset');
-    const DEFAULTS = { width: 200, padding: 16, border: 4, margin: 10, sizing: 'border-box' };
-
-    function updateBox() {
-      const width = Number(controls.width.input.value);
-      const padding = Number(controls.padding.input.value);
-      const border = Number(controls.border.input.value);
-      const margin = Number(controls.margin.input.value);
-      const sizingInput = sizingInputs.find((input) => input.checked);
-      const sizing = sizingInput ? sizingInput.value : 'border-box';
-
-      box.style.boxSizing = sizing;
-      box.style.width = width + 'px';
-      box.style.padding = padding + 'px';
-      box.style.borderWidth = border + 'px';
-      box.style.margin = margin + 'px';
-
-      controls.width.out.textContent = width + ' px';
-      controls.padding.out.textContent = padding + ' px';
-      controls.border.out.textContent = border + ' px';
-      controls.margin.out.textContent = margin + ' px';
-
-      // Measure what the browser actually laid out.
-      const contentWidth = Math.round(content.getBoundingClientRect().width);
-      const borderBoxWidth = Math.round(box.getBoundingClientRect().width);
-      const totalWidth = borderBoxWidth + 2 * margin;
-
-      stat.declared.textContent = width + ' px';
-      stat.content.textContent = contentWidth + ' px';
-      stat.border.textContent = borderBoxWidth + ' px';
-      stat.total.textContent = totalWidth + ' px';
-
-      if (sizing === 'border-box') {
-        formula.textContent = 'border-box: content = ' + width + ' − 2 × (' + padding + ' + ' + border + ') = ' + contentWidth
-          + ' px. The border box stays ' + borderBoxWidth + ' px wide.';
-      } else {
-        formula.textContent = 'content-box: content = ' + contentWidth + ' px. Border box = ' + width + ' + 2 × ('
-          + padding + ' + ' + border + ') = ' + borderBoxWidth + ' px.';
+    const controls = { bmWidth: 'width', bmPadding: 'padding', bmBorder: 'borderWidth', bmMargin: 'margin' };
+    for (const [id, property] of Object.entries(controls)) {
+      const input = byId(id);
+      function update() {
+        box.style[property] = input.value + 'px';
+        byId(id + 'Out').textContent = input.value + ' px';
+        stage.setAttribute('aria-label', 'Box preview with ' + box.style.width + ' width, ' +
+          box.style.padding + ' padding, ' + box.style.borderWidth + ' border and ' + box.style.margin + ' margin.');
       }
-
-      if (stage) {
-        stage.setAttribute('aria-label', 'Box model preview using ' + sizing + ' with a ' + width
-          + ' pixel declared width: content ' + contentWidth + ' pixels, border box ' + borderBoxWidth
-          + ' pixels, total space ' + totalWidth + ' pixels including margin.');
-      }
+      input.addEventListener('input', update);
+      update();
     }
-
-    Object.values(controls).forEach(({ input }) => input.addEventListener('input', updateBox));
-    sizingInputs.forEach((input) => input.addEventListener('change', updateBox));
-    reset.addEventListener('click', () => {
-      controls.width.input.value = DEFAULTS.width;
-      controls.padding.input.value = DEFAULTS.padding;
-      controls.border.input.value = DEFAULTS.border;
-      controls.margin.input.value = DEFAULTS.margin;
-      sizingInputs.forEach((input) => { input.checked = input.value === DEFAULTS.sizing; });
-      updateBox();
-    });
-
-    updateBox();
   }
 
-  /* ------------------------------------------------------------------------
-     Chapter 3b — CSS specificity duel.
-     Each round is written into an iframe, so the browser itself resolves the
-     cascade. We read the winning colour back with getComputedStyle.
-     ------------------------------------------------------------------------ */
-  function initDuel() {
-    const frame = byId('duelFrame');
-    if (!frame) return;
-
-    const COLOURS = { brick: '#b4451f', cobalt: '#2551b8', forest: '#0e5a45' };
-    const RGB = {
-      'rgb(180, 69, 31)': 'brick',
-      'rgb(37, 81, 184)': 'cobalt',
-      'rgb(14, 90, 69)': 'forest'
-    };
-    const LABELS = { brick: 'Brick #B4451F', cobalt: 'Cobalt #2551B8', forest: 'Forest #0E5A45' };
-
-    const ROUNDS = [
-      {
-        html: '<p class="note" id="target">Which colour applies?</p>',
-        css: '.note { color: #2551b8; }\np { color: #b4451f; }',
-        answer: 'cobalt',
-        explain: '.note scores (0,1,0) because it uses one class selector. p scores (0,0,1) with one type selector. A class beats an element even when the element rule comes later.'
-      },
-      {
-        html: '<p class="note" id="target">Which colour applies?</p>',
-        css: '#target { color: #0e5a45; }\np.note { color: #b4451f; }\n.note { color: #2551b8; }',
-        answer: 'forest',
-        explain: '#target scores (1,0,0) — one ID. p.note (0,1,1) and .note (0,1,0) are both weaker, even though they appear later. An inline style attribute would beat the ID unless a rule used !important.'
-      },
-      {
-        html: '<div class="card">\n  <p id="target">Which colour applies?</p>\n</div>',
-        css: '.card { color: #2551b8; }\np { color: #b4451f; }',
-        answer: 'brick',
-        explain: 'The paragraph has its own p rule, so it is painted Brick. The Cobalt value on .card is only inherited by children that have no colour rule of their own — inherited values carry no specificity.'
-      }
-    ];
-
-    const stepEl = byId('duelStep');
-    const scoreEl = byId('duelScore');
-    const cssEl = byId('duelCss');
-    const htmlEl = byId('duelHtml');
-    const optionsEl = byId('duelOptions');
-    const feedback = byId('duelFeedback');
-    const nextBtn = byId('duelNext');
-    const restartBtn = byId('duelRestart');
-
-    let index = 0;
-    let score = 0;
-    let answered = false;
-
-    function computedWinner(fallback) {
-      try {
-        const doc = frame.contentDocument;
-        const target = doc && doc.getElementById('target');
-        if (target) {
-          const rgb = getComputedStyle(target).color;
-          if (RGB[rgb]) return RGB[rgb];
-        }
-      } catch (error) {
-        /* If the iframe cannot be read, fall back to the known answer. */
-      }
-      return fallback;
-    }
-
-    function loadRound() {
-      const round = ROUNDS[index];
-      answered = false;
-      stepEl.textContent = 'Round ' + (index + 1) + ' of ' + ROUNDS.length;
-      scoreEl.textContent = 'Score: ' + score;
-      cssEl.textContent = round.css;
-      htmlEl.textContent = 'HTML: ' + round.html;
-      frame.title = 'Live preview for cascade round ' + (index + 1);
-
-      frame.srcdoc = '<!doctype html><html lang="en"><head><meta charset="utf-8"><style>'
-        + 'html,body{height:100%;margin:0}body{display:grid;place-items:center;padding:12px;box-sizing:border-box;'
-        + 'font:700 1.15rem/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fffdf8;color:#16211d;text-align:center}'
-        + round.css + '</style></head><body>' + round.html + '</body></html>';
-
-      optionsEl.querySelectorAll('.duel-opt').forEach((button) => {
-        button.disabled = false;
-        button.classList.remove('is-correct', 'is-wrong');
+  /* Chapter 3b — Selector specificity */
+  function initColourExample() {
+    const lab = byId('lab-specificity');
+    if (!lab) return;
+    const buttons = lab.querySelectorAll('[data-colour]');
+    const image = lab.querySelector('img');
+    buttons.forEach((button, index) => {
+      const colour = button.dataset.colour;
+      button.style.setProperty('--swatch', colour);
+      button.addEventListener('click', () => {
+        buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        lab.style.setProperty('--note-colour', colour);
+        image.src = image.parentElement.href = 'assets/colour-' + index + '.png';
+        image.alt = '.note { color: ' + colour + '; } p { color: #333333; }';
       });
-      feedback.className = 'duel-feedback';
-      feedback.textContent = '';
-      nextBtn.hidden = true;
-      restartBtn.hidden = true;
-    }
-
-    function chooseColour(button) {
-      if (answered) return;
-      answered = true;
-      const round = ROUNDS[index];
-      const chosen = button.dataset.color;
-      const computed = computedWinner(round.answer);
-      const correct = chosen === computed;
-      if (correct) score += 1;
-      scoreEl.textContent = 'Score: ' + score;
-
-      optionsEl.querySelectorAll('.duel-opt').forEach((option) => {
-        option.disabled = true;
-        if (option.dataset.color === computed) option.classList.add('is-correct');
-      });
-      if (!correct) button.classList.add('is-wrong');
-
-      feedback.className = 'duel-feedback ' + (correct ? 'is-correct' : 'is-wrong');
-      feedback.textContent = '';
-      const strong = document.createElement('strong');
-      strong.textContent = (correct ? 'Correct — ' : 'Not quite — ') + LABELS[computed] + ' wins.';
-      feedback.append(strong, document.createTextNode(' ' + round.explain));
-
-      if (index === ROUNDS.length - 1) {
-        restartBtn.hidden = false;
-        nextBtn.hidden = true;
-        restartBtn.focus();
-      } else {
-        nextBtn.hidden = false;
-        nextBtn.focus();
-      }
-    }
-
-    function focusFirstOption() {
-      const first = optionsEl.querySelector('.duel-opt');
-      if (first) first.focus();
-    }
-
-    optionsEl.addEventListener('click', (event) => {
-      const button = event.target.closest('.duel-opt');
-      if (button) chooseColour(button);
     });
-    nextBtn.addEventListener('click', () => {
-      if (index < ROUNDS.length - 1) index += 1;
-      loadRound();
-      focusFirstOption();
-    });
-    restartBtn.addEventListener('click', () => {
-      index = 0;
-      score = 0;
-      loadRound();
-      focusFirstOption();
-    });
-
-    loadRound();
   }
 
   /* ------------------------------------------------------------------------
@@ -561,455 +217,243 @@
     const radios = [...document.querySelectorAll('input[name="layoutMode"]')];
     const codeEl = byId('layoutCode');
     const computedEl = byId('layoutComputed');
-    const items = [...demo.querySelectorAll('.layout-item')];
+    const descriptions = {
+      flex: {
+        288: 'Each item fills its own row.',
+        410: 'Two items per row.',
+        552: 'Three items share the first row. Bootstrap fills the second.'
+      },
+      'grid-2': 'Two equal columns in both rows.',
+      'grid-auto': {
+        288: 'Two items per row.',
+        410: 'Three columns. Bootstrap occupies the first column of the second row.',
+        552: 'All four items fit on one row.'
+      }
+    };
 
     function updateLayout() {
-      const selected = radios.find((radio) => radio.checked);
-      const mode = selected ? selected.value : 'flex';
-      demo.dataset.layout = mode;
-      codeEl.textContent = CSS_SNIPPETS[mode] || CSS_SNIPPETS.flex;
-      const display = getComputedStyle(demo).display;
-      const rows = new Set(items.map((item) => item.offsetTop)).size;
-      computedEl.textContent = 'Computed display: ' + display + ' — ' + items.length + ' items across ' + rows
-        + (rows === 1 ? ' row.' : ' rows.');
+      const mode = radios.find(radio => radio.checked)?.value || 'flex';
+      const available = demo.parentElement.parentElement.clientWidth;
+      const width = available >= 512 ? 552 : available >= 380 ? 410 : 288;
+      const preview = 'assets/result-' + mode + '-' + width + '.png';
+      if (demo.getAttribute('src') !== preview) {
+        demo.src = preview;
+        demo.parentElement.href = preview;
+        const detail = mode === 'grid-2' ? descriptions[mode] : descriptions[mode][width];
+        demo.alt = 'HTML, CSS, JavaScript and Bootstrap. ' + detail;
+      }
+      const screenshot = 'assets/layout-' + mode + '.png';
+      if (codeEl.getAttribute('src') !== screenshot) {
+        codeEl.src = screenshot;
+        codeEl.parentElement.href = screenshot;
+        codeEl.alt = CSS_SNIPPETS[mode];
+      }
+      computedEl.textContent = 'Chrome preview · ' + width + ' px container';
     }
 
-    radios.forEach((radio) => radio.addEventListener('change', updateLayout));
-    window.addEventListener('resize', updateLayout);
+    radios.forEach(radio => radio.addEventListener('change', updateLayout));
+    new ResizeObserver(updateLayout).observe(demo.parentElement.parentElement);
     updateLayout();
   }
 
-  /* ------------------------------------------------------------------------
-     Chapter 4 — Bootstrap breakpoint meter, theme switch and modal content.
-     Bootstrap's own bundle handles the modal; we only fill in its text.
-     ------------------------------------------------------------------------ */
+  // Each capture has a half-line inset above and below the code.
+  function highlight(lab, first, last = first) {
+    const shot = lab.querySelector('.lesson-shot');
+    const lines = shot.querySelector('img').alt.split('\n').length + 1;
+    shot.style.setProperty('--line-top', (first - 0.5) * 100 / lines + '%');
+    shot.style.setProperty('--line-height', first ? (last - first + 1) * 100 / lines + '%' : '0');
+  }
+
   function initBootstrapLab() {
-    const sandbox = byId('bsSandbox');
-    if (!sandbox) return;
-
-    const meter = byId('bpMeter');
-    const readout = byId('bpReadout');
-    const pills = meter ? [...meter.querySelectorAll('[data-bp]')] : [];
-    const BREAKPOINTS = [
-      { key: 'xs', min: 0 },
-      { key: 'sm', min: 576 },
-      { key: 'md', min: 768 },
-      { key: 'lg', min: 992 },
-      { key: 'xl', min: 1200 },
-      { key: 'xxl', min: 1400 }
-    ];
-
-    function updateMeter() {
-      const width = window.innerWidth;
-      let current = BREAKPOINTS[0];
-      BREAKPOINTS.forEach((bp) => { if (width >= bp.min) current = bp; });
-
-      pills.forEach((pill) => {
-        const active = pill.dataset.bp === current.key;
-        pill.classList.toggle('text-bg-primary', active);
-        pill.classList.toggle('text-bg-light', !active);
-        pill.classList.toggle('border', !active);
-        if (active) pill.setAttribute('aria-current', 'true');
-        else pill.removeAttribute('aria-current');
+    const grid = byId('lesson-grid');
+    if (!grid) return;
+    const stylesheet = '<link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">';
+    function options(lab, select) {
+      const buttons = lab.querySelectorAll('.heading-options button');
+      buttons.forEach((button, i) => button.onclick = () => {
+        buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+        select(i);
       });
+      select(0);
+    }
 
-      const perRow = width >= 992 ? 4 : width >= 576 ? 2 : 1;
-      const span = 12 / perRow;
-      if (readout) {
-        readout.textContent = width + ' px viewport — ' + current.key
-          + ' breakpoint. Every card uses col-12 col-sm-6 col-lg-3: here each spans ' + span
-          + ' of 12 columns, so ' + perRow + (perRow === 1 ? ' card sits' : ' cards sit') + ' on each row.';
+    const frame = grid.querySelector('iframe');
+    const viewport = frame.parentElement;
+    function fit() {
+      const scale = Math.min(1, viewport.clientWidth / frame.width);
+      frame.style.transform = 'scale(' + scale + ')';
+      const height = frame.contentDocument?.body?.offsetHeight;
+      if (height) {
+        frame.height = height;
+        viewport.style.height = Math.ceil(height * scale) + 'px';
       }
     }
+    frame.onload = fit;
+    new ResizeObserver(fit).observe(viewport);
+    frame.srcdoc = '<!doctype html>' + stylesheet +
+      '<style>body{padding:8px;font-size:max(16px,3.1vw)}.row>div{padding:1em 0;text-align:center;background:#f3f1eb;background-clip:padding-box;border-inline:4px solid transparent}</style>' +
+      grid.querySelector('img').alt;
+    options(grid, i => {
+      frame.width = [375, 768, 1024][i];
+      frame.style.width = frame.width + "px";
+      grid.querySelector(".lesson-shot").style.setProperty("--token-width", i ? "14%" : "10.5%");
+      const rule = ['col-12', 'col-sm-6', 'col-lg-3'][i];
+      grid.querySelector('output').textContent = frame.width + ' px · ' + rule + ' · ' + ['1 column','2 columns','4 columns'][i];
+      highlight(grid, 2);
+      grid.querySelector('.lesson-shot').style.setProperty('--column', [0, 7, 16][i]);
+      fit();
+    });
 
-    updateMeter();
-    window.addEventListener('resize', updateMeter);
+    const forms = byId('lesson-plain');
+    const image = forms.querySelector('img');
+    const plain = image.alt;
+    const styled = forms.querySelector('template').innerHTML;
+    const formFrame = forms.querySelector('iframe');
+    const message = forms.querySelector('output');
+    formFrame.onload = () => {
+      const form = formFrame.contentDocument.querySelector('form');
+      if (!form) return;
+      form.onsubmit = event => {
+        event.preventDefault();
+        message.textContent = 'Valid email. No subscription was sent.';
+      };
+      form.oninput = () => message.textContent = '';
+    };
+    options(forms, i => {
+      const email = formFrame.contentDocument?.querySelector('input')?.value || '';
+      image.src = image.parentElement.href = 'assets/lesson-' + (i ? 'styled' : 'plain') + '-0.png';
+      image.alt = i ? styled : plain;
+      message.textContent = '';
+      formFrame.srcdoc = '<!doctype html>' + (i ? stylesheet : '') +
+        '<style>body{margin:0}</style>' + image.alt;
+      formFrame.addEventListener('load', () => {
+        formFrame.contentDocument.querySelector('input').value = email;
+      }, {once:true});
+      highlight(forms, 2, i ? 7 : 4);
+    });
 
-    const themeBtn = byId('bsThemeToggle');
-    if (themeBtn) {
-      themeBtn.addEventListener('click', () => {
-        const makeDark = sandbox.getAttribute('data-bs-theme') !== 'dark';
-        sandbox.setAttribute('data-bs-theme', makeDark ? 'dark' : 'light');
-        themeBtn.setAttribute('aria-pressed', String(makeDark));
-        themeBtn.textContent = makeDark ? 'Switch to light theme' : 'Switch to dark theme';
-      });
-    }
-
-    const modal = byId('sessionModal');
-    if (modal) {
-      modal.addEventListener('show.bs.modal', (event) => {
-        const trigger = event.relatedTarget;
-        const data = trigger && trigger.dataset ? trigger.dataset : {};
-        byId('sessionModalTitle').textContent = data.title || 'Taster session';
-        byId('sessionModalLevel').textContent = data.level || 'All levels';
-        byId('sessionModalTime').textContent = data.time || 'See timetable';
-        byId('sessionModalRoom').textContent = data.room || 'Studio A';
-        byId('sessionModalSummary').textContent = data.summary || 'Details for this taster session.';
-      });
-    }
-
-    // Extra Bootstrap plugins shown in the component gallery.
-    const toastBtn = byId('bsToastBtn');
-    const toastEl = byId('bsToast');
-    if (toastBtn && toastEl && window.bootstrap && window.bootstrap.Toast) {
-      toastBtn.addEventListener('click', () => {
-        window.bootstrap.Toast.getOrCreateInstance(toastEl).show();
-      });
-    }
-    const tipTrigger = sandbox.querySelector('[data-bs-toggle="tooltip"]');
-    if (tipTrigger && window.bootstrap && window.bootstrap.Tooltip) {
-      new window.bootstrap.Tooltip(tipTrigger);
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     Chapter 5a — Revision planner with localStorage.
-     State lives in one array (tasks). render() rebuilds the list from it, and
-     save() writes the same array to localStorage as JSON.
-     ------------------------------------------------------------------------ */
-  function initPlanner() {
-    const form = byId('taskForm');
-    if (!form) return;
-
-    const STORAGE_KEY = 'cet138.planner.v1';
-    const input = byId('taskInput');
-    const errorEl = byId('taskError');
-    const list = byId('taskList');
-    const empty = byId('taskEmpty');
-    const countEl = byId('taskCount');
-    const progress = byId('taskProgress');
-    const bar = byId('taskProgressBar');
-    const filterBtns = [...document.querySelectorAll('[data-filter]')];
-    const clearBtn = byId('clearDone');
-    const resetBtn = byId('taskReset');
-    const statusEl = byId('taskStatus');
-    const jsonEl = byId('taskJson');
-
-    const TRASH_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg>';
-
-    function makeId() {
-      return 't-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
-    }
-
-    function starterTasks() {
-      return [
-        { id: makeId(), text: 'Revise the CSS box model', done: true },
-        { id: makeId(), text: 'Try the HTML form validation lab', done: false },
-        { id: makeId(), text: 'Read about JavaScript events', done: false }
-      ];
-    }
-
-    function isTaskArray(value) {
-      return Array.isArray(value) && value.every((task) =>
-        task && typeof task.id === 'string' && typeof task.text === 'string' && typeof task.done === 'boolean');
-    }
-
-    function setStatus(message, tone) {
-      if (!statusEl) return;
-      statusEl.textContent = message;
-      if (tone) statusEl.dataset.tone = tone;
-      else delete statusEl.dataset.tone;
-    }
-
-    function loadTasks() {
-      let raw = null;
-      try {
-        raw = window.localStorage.getItem(STORAGE_KEY);
-      } catch (error) {
-        return starterTasks();
-      }
-      if (raw === null) {
-        const seeded = starterTasks();
-        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded)); } catch (error) { /* ignore */ }
-        return seeded;
-      }
-      try {
-        const parsed = JSON.parse(raw);
-        if (isTaskArray(parsed)) return parsed;
-        throw new Error('Unexpected stored format');
-      } catch (error) {
-        return starterTasks();
-      }
-    }
-
-    let tasks = loadTasks();
-    let filter = 'all';
-
-    function save() {
-      if (jsonEl) jsonEl.textContent = JSON.stringify(tasks, null, 2);
-      try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-        setStatus('Saved in this browser.');
-      } catch (error) {
-        setStatus('Storage is unavailable — changes last for this visit.', 'error');
-      }
-    }
-
-    function render() {
-      const visible = tasks.filter((task) =>
-        filter === 'all' || (filter === 'active' ? !task.done : task.done));
-
-      list.textContent = '';
-      visible.forEach((task) => {
-        const item = document.createElement('li');
-        item.className = 'task-item' + (task.done ? ' is-done' : '');
-        item.dataset.id = task.id;
-
-        const label = document.createElement('label');
-        label.className = 'task-check';
-        const checkbox = document.createElement('input');
-        checkbox.type = 'checkbox';
-        checkbox.checked = task.done;
-        checkbox.dataset.action = 'toggle';
-        const text = document.createElement('span');
-        text.className = 'task-text';
-        text.textContent = task.text;
-        label.append(checkbox, text);
-
-        const remove = document.createElement('button');
-        remove.type = 'button';
-        remove.className = 'task-delete';
-        remove.dataset.action = 'delete';
-        remove.setAttribute('aria-label', 'Delete task: ' + task.text);
-        remove.title = 'Delete task';
-        remove.innerHTML = TRASH_ICON;
-
-        item.append(label, remove);
-        list.append(item);
-      });
-
-      const done = tasks.filter((task) => task.done).length;
-      const active = tasks.length - done;
-      if (countEl) countEl.textContent = active + (active === 1 ? ' active task' : ' active tasks') + ' · ' + done + ' done';
-      if (empty) {
-        empty.hidden = visible.length !== 0;
-        if (tasks.length === 0) empty.textContent = 'No tasks yet. Add one above to get started.';
-        else if (filter === 'active') empty.textContent = 'Nothing left to do — every task is ticked off.';
-        else empty.textContent = 'No completed tasks yet. Tick one off when it is done.';
-      }
-
-      const percent = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
-      if (bar) bar.style.transform = 'scaleX(' + (percent / 100) + ')';
-      if (progress) {
-        progress.setAttribute('aria-valuenow', String(percent));
-        progress.setAttribute('aria-valuetext', done + ' of ' + tasks.length + ' tasks done');
-      }
-      if (clearBtn) clearBtn.disabled = done === 0;
-      filterBtns.forEach((button) => {
-        button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
-      });
-    }
-
-    form.addEventListener('submit', (event) => {
+    const dialog = byId('registration');
+    const lesson = byId('lesson-dialog');
+    dialog.addEventListener('show.bs.modal', () => highlight(lesson, 1, 4));
+    lesson.querySelectorAll('.faq').forEach(button => {
+      button.onclick = () => highlight(lesson, 6, 12);
+    });
+    dialog.querySelector('form').onsubmit = event => {
       event.preventDefault();
-      const text = input.value.trim().replace(/\s+/g, ' ');
-      if (text.length < 3) {
-        errorEl.textContent = 'Write at least 3 characters so the task is clear.';
-        input.focus();
-        return;
-      }
-      if (text.length > 80) {
-        errorEl.textContent = 'Keep tasks to 80 characters or fewer.';
-        input.focus();
-        return;
-      }
-      if (tasks.some((task) => task.text.toLowerCase() === text.toLowerCase())) {
-        errorEl.textContent = 'That task is already on your list.';
-        input.focus();
-        return;
-      }
-      tasks.unshift({ id: makeId(), text, done: false });
-      input.value = '';
-      errorEl.textContent = '';
-      if (filter === 'done') filter = 'all';
-      render();
-      save();
-      input.focus();
-    });
-
-    input.addEventListener('input', () => { errorEl.textContent = ''; });
-
-    // One change listener on the list handles every checkbox (event delegation).
-    list.addEventListener('change', (event) => {
-      const box = event.target.closest('input[data-action="toggle"]');
-      if (!box) return;
-      const item = box.closest('.task-item');
-      const task = item ? tasks.find((entry) => entry.id === item.dataset.id) : null;
-      if (!task) return;
-      task.done = box.checked;
-      render();
-      save();
-      const sameBox = list.querySelector('.task-item[data-id="' + task.id + '"] input[data-action="toggle"]');
-      if (sameBox) sameBox.focus();
-      else {
-        const pressed = filterBtns.find((button) => button.dataset.filter === filter);
-        if (pressed) pressed.focus();
-      }
-    });
-
-    list.addEventListener('click', (event) => {
-      const button = event.target.closest('button[data-action="delete"]');
-      if (!button) return;
-      const item = button.closest('.task-item');
-      if (!item) return;
-      tasks = tasks.filter((task) => task.id !== item.dataset.id);
-      render();
-      save();
-      const nextDelete = list.querySelector('button[data-action="delete"]');
-      if (nextDelete) nextDelete.focus();
-      else input.focus();
-    });
-
-    filterBtns.forEach((button) => {
-      button.addEventListener('click', () => {
-        filter = button.dataset.filter || 'all';
-        render();
-      });
-    });
-
-    clearBtn.addEventListener('click', () => {
-      tasks = tasks.filter((task) => !task.done);
-      render();
-      save();
-      input.focus();
-    });
-
-    resetBtn.addEventListener('click', () => {
-      tasks = starterTasks();
-      filter = 'all';
-      errorEl.textContent = '';
-      render();
-      save();
-      setStatus('Starter tasks restored and saved.');
-    });
-
-    render();
-    save();
+      lesson.querySelector('output').textContent = 'Practice registration complete.';
+      event.target.reset();
+      window.bootstrap.Modal.getInstance(dialog).hide();
+    };
   }
 
-  /* ------------------------------------------------------------------------
-     Chapter 5b — Event flow visualiser (capturing, bubbling, stopPropagation).
-     Both capture and bubble listeners are attached to the outer and middle
-     divs; each handler ignores calls that do not belong to the chosen mode.
-     The button only has one bubble listener, which runs at the target phase
-     in either mode.
-     ------------------------------------------------------------------------ */
-  function initEventFlow() {
-    const outer = byId('evOuter');
-    const middle = byId('evMiddle');
-    const button = byId('evButton');
-    const logEl = byId('evLog');
-    const explainEl = byId('evExplain');
-    const clearBtn = byId('evClear');
-    const stopBox = byId('evStop');
-    const modeRadios = [...document.querySelectorAll('input[name="evMode"]')];
-    if (!outer || !middle || !button || !logEl) return;
+  function initScriptExamples() {
+    const lab = byId('lesson-heading');
+    if (!lab) return;
+    const title = lab.querySelector('h4');
+    const [rename, paint, toggle, reset] = lab.querySelectorAll('button');
+    const initial = title.textContent;
+    rename.onclick = () => {
+      title.textContent = 'Registration open';
+      highlight(lab, 3, 5);
+    };
+    paint.onclick = () => {
+      title.style.color = '#0f72b8';
+      highlight(lab, 7, 9);
+    };
+    toggle.onclick = () => {
+      title.hidden = !title.hidden;
+      toggle.textContent = title.hidden ? 'Show' : 'Hide';
+      rename.disabled = paint.disabled = title.hidden;
+      highlight(lab, 11, 13);
+    };
+    reset.onclick = () => {
+      if (title.hidden) toggle.click();
+      title.textContent = initial;
+      title.style.color = '';
+      highlight(lab, 0);
+    };
 
-    const LABELS = { outer: 'outer div', middle: 'middle div', button: 'button' };
-    const zones = { outer, middle, button };
-    let entries = [];
-    let stopped = false;
-    let timer = null;
-
-    function currentMode() {
-      const checked = modeRadios.find((radio) => radio.checked);
-      return checked ? checked.value : 'bubble';
-    }
-
-    function flash(node) {
-      node.classList.add('is-fired');
-      window.setTimeout(() => node.classList.remove('is-fired'), 420);
-    }
-
-    function handleZone(event, name, listenerPhase) {
-      // Only the listener that belongs to the selected demonstration mode logs.
-      if (name !== 'button' && listenerPhase !== currentMode()) return;
-      entries.push({ name, target: name === 'button' });
-      flash(zones[name]);
-      if (name === 'middle' && stopBox && stopBox.checked) {
-        stopped = true;
-        event.stopPropagation();
+    const validation = byId('lesson-validate');
+    const form = validation.querySelector('form');
+    const [name, email] = form.querySelectorAll('input');
+    const feedback = form.querySelector('output');
+    function check(name, email) {
+      if (!name.value.trim()) {
+        return "Enter your name.";
       }
-      window.clearTimeout(timer);
-      timer = window.setTimeout(renderLog, 0);
-    }
-
-    function renderLog() {
-      const mode = currentMode();
-      logEl.textContent = '';
-
-      if (entries.length === 0) {
-        const hint = document.createElement('li');
-        hint.className = 'ev-log-empty';
-        hint.textContent = 'No event yet. Click the button to trace its path.';
-        logEl.append(hint);
-      } else {
-        entries.forEach((entry, position) => {
-          const item = document.createElement('li');
-          item.className = 'ev-entry';
-          const order = document.createElement('span');
-          order.className = 'ev-order';
-          order.textContent = String(position + 1);
-          const name = document.createElement('strong');
-          name.textContent = LABELS[entry.name];
-          const phase = document.createElement('span');
-          phase.className = 'ev-phase';
-          phase.textContent = entry.target ? 'target phase' : (mode === 'capture' ? 'capturing phase' : 'bubbling phase');
-          item.append(order, name, phase);
-          logEl.append(item);
-        });
-
-        if (stopped) {
-          const note = document.createElement('li');
-          note.className = 'ev-stop';
-          note.textContent = mode === 'capture'
-            ? 'stopPropagation() ran in the middle div: the event never reached the button.'
-            : 'stopPropagation() ran in the middle div: the event never reached the outer div.';
-          logEl.append(note);
-        }
+      if (!email.value) {
+        return "Enter your email address.";
       }
+      if (email.validity.typeMismatch) {
+        return "Check your email address.";
+      }
+      return "Registration complete.";
+    }
+    form.oninput = () => {
+      feedback.textContent = '';
+      [name, email].forEach(field => field.removeAttribute('aria-invalid'));
+      highlight(validation, 0);
+    };
+    form.onsubmit = event => {
+      event.preventDefault();
+      feedback.textContent = check(name, email);
+      const line = !name.value.trim() ? 2 : !email.value ? 5 : email.validity.typeMismatch ? 8 : 11;
+      highlight(validation, line, line === 11 ? line : line + 2);
+      if (line !== 11) {
+        const field = line === 2 ? name : email;
+        field.setAttribute('aria-invalid', 'true');
+        field.focus();
+      }
+    };
 
-      if (explainEl) {
-        if (entries.length === 0) {
-          explainEl.textContent = mode === 'capture'
-            ? 'Capture mode selected: listeners run from the outside in (outer div → middle div → button). Click the button to test it.'
-            : 'Bubbling mode selected: listeners run from the target outwards (button → middle div → outer div). Click the button to test it.';
-        } else if (stopped && mode === 'capture') {
-          explainEl.textContent = 'Capturing travels from the outside in. The outer div fired first, then the middle div called stopPropagation() — so the button never received the click.';
-        } else if (stopped) {
-          explainEl.textContent = 'Bubbling travels from the target outwards. The button fired first, then the middle div called stopPropagation() — so the outer div never received the event.';
-        } else if (mode === 'capture') {
-          explainEl.textContent = 'Capture listeners run from the outside in: outer div → middle div → button. The button is reached last, at its target phase.';
-        } else {
-          explainEl.textContent = 'The event starts at the button (target phase) and bubbles outwards: button → middle div → outer div. This default flow is what makes event delegation on a parent element possible.';
-        }
+    const basket = byId('lesson-basket');
+    const list = basket.querySelector('.basket-lines');
+    let cart;
+    function change(item, amount) {
+      item.qty = Math.max(1, item.qty + amount);
+      highlight(basket, 1, 4);
+      render();
+    }
+    function remove(item) {
+      cart = cart.filter(row => row !== item);
+      highlight(basket, 6, 9);
+      render();
+    }
+    function total() {
+      return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    }
+    function render() {
+      const focus = [...list.querySelectorAll('button')].indexOf(document.activeElement);
+      list.replaceChildren();
+      if (!cart.length) list.textContent = 'Your cart is empty.';
+      for (const item of cart) {
+        const row = document.createElement('div');
+        row.className = 'basket-row';
+        row.innerHTML = '<div><strong></strong><small></small></div><div class="quantity"><button>−</button><span></span><button>+</button></div><button>Remove</button>';
+        row.querySelector('strong').textContent = item.name;
+        row.querySelector('small').textContent = '£' + item.price + ' each';
+        row.querySelector('span').textContent = item.qty;
+        const [minus, plus, drop] = row.querySelectorAll('button');
+        [minus, plus, drop].forEach((button,i) => button.setAttribute('aria-label', ['Decrease ','Increase ','Remove '][i] + item.name));
+        minus.disabled = item.qty === 1;
+        minus.onclick = () => change(item, -1);
+        plus.onclick = () => change(item, 1);
+        drop.onclick = () => remove(item);
+        list.append(row);
+      }
+      basket.querySelector('output').textContent = '£' + total().toFixed(2);
+      if (focus >= 0) {
+        const next = list.querySelectorAll('button')[focus];
+        (next?.disabled ? next.parentElement.querySelector("button:last-child") : next || restore).focus();
       }
     }
-
-    // Registered first: resets the trace before any logging handler runs, because
-    // a capture listener on the outer div is reached before every other handler.
-    outer.addEventListener('click', () => {
-      entries = [];
-      stopped = false;
-    }, true);
-
-    outer.addEventListener('click', (event) => handleZone(event, 'outer', 'capture'), true);
-    outer.addEventListener('click', (event) => handleZone(event, 'outer', 'bubble'), false);
-    middle.addEventListener('click', (event) => handleZone(event, 'middle', 'capture'), true);
-    middle.addEventListener('click', (event) => handleZone(event, 'middle', 'bubble'), false);
-    button.addEventListener('click', (event) => handleZone(event, 'button', 'bubble'), false);
-
-    function resetTrace() {
-      entries = [];
-      stopped = false;
-      renderLog();
-    }
-
-    modeRadios.forEach((radio) => radio.addEventListener('change', resetTrace));
-    if (stopBox) stopBox.addEventListener('change', resetTrace);
-    if (clearBtn) clearBtn.addEventListener('click', resetTrace);
-
-    renderLog();
+    const restore = basket.querySelector('.restore-cart');
+    restore.onclick = () => {
+      cart = [{name:'Notebook', price:6, qty:1}, {name:'Pencil set', price:3, qty:2}];
+      highlight(basket, 11, 14);
+      render();
+    };
+    restore.onclick();
   }
 
   /* ------------------------------------------------------------------------
@@ -1022,7 +466,7 @@
     if (!preview) return;
 
     const PRESETS = {
-      emerald: { base: '#0e5f48', strong: '#0a4535', soft: '#d9ebe2', name: 'Emerald' },
+      blue: { base: '#0f72b8', strong: '#0a4f80', soft: '#d9ecfb', name: 'Blue' },
       cobalt: { base: '#2551b8', strong: '#1a3b8a', soft: '#dbe5fb', name: 'Cobalt' },
       terracotta: { base: '#b4451f', strong: '#843014', soft: '#f6e1d4', name: 'Terracotta' },
       plum: { base: '#6f42c1', strong: '#52309a', soft: '#eadff8', name: 'Plum' }
@@ -1057,9 +501,33 @@
       return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
     };
 
+    // VS Code captures have a 14px top inset and 28px lines at 3x resolution.
+    const context = codeEl.getContext('2d');
+    const shots = Array.from({ length: 13 }, (_, index) => {
+      const image = new Image();
+      image.src = 'assets/tokens-' + index + '.png';
+      return image;
+    });
+    let renderId = 0;
+    async function renderSnippet(accent, radius, scale) {
+      const id = ++renderId;
+      const base = shots[radius / 2];
+      const colours = shots[accent];
+      const type = shots[Math.round((scale - 0.9) * 20)];
+      await Promise.all([base.decode(), colours.decode(), type.decode()]);
+      if (id !== renderId) return;
+      context.drawImage(base, 0, 0);
+      function copyLines(image, first, count) {
+        const y = 42 + (first - 1) * 84;
+        context.drawImage(image, 0, y, codeEl.width, count * 84, 0, y, codeEl.width, count * 84);
+      }
+      copyLines(colours, 2, 2);
+      copyLines(type, 5, 1);
+    }
+
     function updateTokens() {
       const checked = accentInputs.find((input) => input.checked) || accentInputs[0];
-      const preset = PRESETS[checked.value] || PRESETS.emerald;
+      const preset = PRESETS[checked.value] || PRESETS.blue;
       const radius = Number(radiusInput.value);
       const scale = Number(scaleInput.value) / 100;
 
@@ -1075,7 +543,8 @@
       outputs.scaleReadout.textContent = scale.toFixed(2);
       outputs.contrast.textContent = contrast(preset.base, PAPER).toFixed(1) + ' : 1';
 
-      codeEl.textContent = [
+      renderSnippet(Object.keys(PRESETS).indexOf(checked.value), radius, scale);
+      codeEl.setAttribute('aria-label', [
         '.card {',
         '  --accent: ' + preset.base + ';',
         '  --accent-strong: ' + preset.strong + ';',
@@ -1088,14 +557,14 @@
         '  border-radius: calc(var(--radius) * 0.65);',
         '  background: var(--accent);',
         '}'
-      ].join('\n');
+      ].join('\n'));
     }
 
     accentInputs.forEach((input) => input.addEventListener('change', updateTokens));
     radiusInput.addEventListener('input', updateTokens);
     scaleInput.addEventListener('input', updateTokens);
     resetBtn.addEventListener('click', () => {
-      accentInputs.forEach((input) => { input.checked = input.value === 'emerald'; });
+      accentInputs.forEach((input) => { input.checked = input.value === 'blue'; });
       radiusInput.value = '14';
       scaleInput.value = '100';
       updateTokens();
@@ -1183,11 +652,11 @@
     const pageFile = window.location.pathname.split('/').pop() || 'index.html';
 
     const ITEMS = [
-      { group: 'Projects', title: 'Request Journey', meta: 'Full stack development · live demo', href: 'full-stack.html', keywords: 'request journey full stack api http json server database client fetch validation 400 401 404' },
-      { group: 'Projects', title: 'HTML Foundations', meta: 'HTML · tags, forms, tables', href: 'html.html', keywords: 'html foundations workshop booking tags elements attributes forms tables validation labels fieldsets accessibility semantics native ticket' },
-      { group: 'Projects', title: 'CSS Lab', meta: 'CSS · 4 live demos', href: 'css.html', keywords: 'css box model specificity flexbox grid design tokens custom properties layout cascade contrast' },
-      { group: 'Projects', title: 'Bootstrap Sandbox', meta: 'Bootstrap 5.3 · live demo', href: 'bootstrap.html', keywords: 'bootstrap grid modal tabs accordion dropdown toast tooltip alert dark theme breakpoints responsive' },
-      { group: 'Projects', title: 'Revision Planner', meta: 'JavaScript · 2 live demos', href: 'javascript.html', keywords: 'javascript revision planner localstorage event flow bubble capture tasks json storage' },
+      { group: 'Projects', title: 'Full stack', meta: 'Full stack development · live demo', href: 'full-stack.html', keywords: 'request journey full stack api http json server database client fetch validation 400 401 404' },
+      { group: 'Projects', title: 'HTML', meta: 'HTML · tags, forms, tables', href: 'html.html', keywords: 'html foundations registration course heading paragraph tags elements attributes forms tables validation labels fieldsets accessibility semantics timetable rowspan colspan ticket' },
+      { group: 'Projects', title: 'CSS', meta: 'CSS · 4 live demos', href: 'css.html', keywords: 'css box model specificity flexbox grid design tokens custom properties layout cascade contrast' },
+      { group: 'Projects', title: 'Bootstrap', meta: 'Bootstrap 5.3 · 3 live demos', href: 'bootstrap.html', keywords: 'bootstrap grid modal forms collapse registration breakpoints responsive' },
+      { group: 'Projects', title: 'JavaScript', meta: 'JavaScript · 3 live demos', href: 'javascript.html', keywords: 'javascript DOM form validation shopping cart revision planner localstorage event flow bubble capture tasks json storage' },
       { group: 'Portfolio', title: 'Selected work', meta: 'Home · five projects', href: 'index.html#topics', keywords: 'selected work projects showcase cards home' },
       { group: 'Portfolio', title: 'Skills in use', meta: 'Home · what this site demonstrates', href: 'index.html#skills', keywords: 'skills built with demonstrated evidence html css bootstrap javascript full stack' },
       { group: 'Portfolio', title: 'How I build', meta: 'Home · approach', href: 'index.html#how', keywords: 'approach how i build process semantic design system behaviour' },
@@ -1493,10 +962,9 @@
   initBooking();
   initHtmlLesson();
   initBoxModel();
-  initDuel();
+  initColourExample();
   initLayoutDemo();
   initTokenLab();
   initBootstrapLab();
-  initPlanner();
-  initEventFlow();
+  initScriptExamples();
 })();

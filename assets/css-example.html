@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A notice before and after styling</title>
+<style>
+body { margin:0; padding:24px; font:18px/1.4 system-ui,sans-serif; color:#19222a; }
+section { max-width:460px; margin-inline:auto; }
+section + section { margin-top:20px; }
+section small { display:block; margin-bottom:10px; color:#525b64; font:500 14px/1.4 system-ui,sans-serif; }
+p { margin:0; }
+</style>
+<style>.notice {
+  background: #d9ecfb;
+  color: #0a4f80;
+  border-left: 4px solid #0f72b8;
+  padding: 16px;
+  border-radius: 6px;
+}</style>
+</head>
+<body>
+<section><small>Without the class</small><p>Registration is open.</p></section>
+<section><small>With .notice</small><p class="notice">Registration is open.</p></section>
+</body>
+</html>

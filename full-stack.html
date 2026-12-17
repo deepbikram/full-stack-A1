@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Full stack — Request Journey case study · Deep Bikram Thapa Chhetri</title>
-  <meta name="description" content="Request Journey is an interactive full stack development case study: follow one API request through the browser, server and database, with validation, errors and JSON responses.">
+  <title>Full Stack Development · Deep Bikram Thapa Chhetri</title>
+  <meta name="description" content="Explore full stack development. Follow one API request through the browser, server and database, with validation, errors and JSON responses.">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -50,416 +50,274 @@
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol>
               <li><a href="index.html">Home</a></li>
-              <li aria-current="page">Request Journey</li>
+              <li aria-current="page">Full stack</li>
             </ol>
           </nav>
-          <h1 id="chapter-title">Request Journey</h1>
-          <p class="lede">Request Journey is an interactive case study in full stack development: it follows one API request from the browser, through the server, to the database and back. Follow the steps to see where each layer validates, decides and stores — and what happens when a request is rejected.</p>
+          <h1 id="chapter-title">Full Stack Development</h1>
+          <p class="lede">Follow a participant lookup from the browser to a database and back. Compare a successful request with a missing record, an invalid ID and a guest edit.</p>
         </div>
-
-        <aside class="chapter-plate" aria-label="Case study at a glance">
-          <p class="plate-title">Request Journey</p>
-          <dl class="plate-readings">
-    <div><dt>Layers</dt><dd>Client · server · database</dd></div>
-    <div><dt>Request traced</dt><dd>5 steps end to end</dd></div>
-    <div><dt>Working demo</dt><dd>Request journey simulator</dd></div>
-          </dl>
+        <aside class="hero-code chapter-sample" aria-label="full stack development example">
+          <img src="assets/full-stack-hero.png" width="1866" height="1008" alt="Code for a participant lookup" fetchpriority="high">
         </aside>
       </div>
     </section>
 
-    <div class="chapter-subnav">
+    <div class="chapter-subnav html-contents">
       <div class="wrap">
         <nav class="page-toc" aria-label="On this page">
-        <a href="#demo">Try it live</a>
-        <a href="#how">How it's built</a>
-        <a href="#idea">The idea</a>
-        <a href="#terms">Notes</a>
+        <a href="#idea"><span class="toc-label">Concept</span></a>
+        <a href="#how"><span class="toc-label">Implementation</span></a>
+        <a href="#demo"><span class="toc-label">Demonstration</span></a>
+        <a href="#terms"><span class="toc-label">Reference</span></a>
         </nav>
       </div>
     </div>
 
-    <!-- 01 The big idea -->
-        <!-- 01 Try it live -->
-<section class="chapter-section chapter-section--tint" tabindex="-1" id="demo" aria-labelledby="demo-title">
+    <section class="chapter-section html-concept" tabindex="-1" id="idea" aria-labelledby="idea-title">
       <div class="wrap flow">
         <header class="section-head">
-          <p class="kicker">01 · Try it live</p>
-          <h2 id="demo-title">Follow one request through the stack</h2>
-          <p class="section-lede">This simulator models a small results portal for a cycling event. Pick a request, select <strong>Send request</strong>, and watch where the work happens — and where a request gets stopped.</p>
+          <p class="kicker">01 · Concept</p>
+          <h2 id="idea-title">What is full stack development?</h2>
+          <p class="section-lede"><strong>Full stack development</strong> connects the interface people use with the server logic and data storage behind it.</p>
         </header>
+        <div class="concept-definitions">
+          <p>The <strong>front end</strong> runs in the browser. It collects an ID, requests a participant’s details and displays the result.</p>
+          <p>The <strong>back end</strong> handles requests through an application programming interface (API). It checks the input and decides which operations are allowed.</p>
+          <p>The <strong>database</strong> stores records. In this example, participant 42 is Maya Gurung. Her distance and power readings come from the same record.</p>
+        </div>
+        <div class="html-intro">
+          <h3>Let’s see an example</h3>
+          <figure class="html-map snippet-shot">
+            <figcaption>HTTP request and response <a href="assets/full-stack-0.png">Enlarge ↗</a></figcaption>
+            <a class="map-image" href="assets/full-stack-0.png" aria-label="Enlarge participant.http screenshot">
+              <img src="assets/full-stack-0.png" width="1866" height="924" loading="lazy" alt="participant.http in VS Code">
+            </a>
+            <pre class="snippet-text"><code>GET /api/participants/42 HTTP/1.1
+Host: example.org
+Accept: application/json
 
-        <div class="browser">
-          <div class="lab-body">
-            <div class="lab-intro">
-              <h3>Request journey simulator</h3>
-              <p class="lab-tip"><strong>What to try:</strong> send the valid request first. Then choose the malformed ID (<code>abc</code>) and notice that the database is skipped completely. Finally try the unauthenticated edit and compare which layer rejects it.</p>
-            </div>
+HTTP/1.1 200 OK
+Content-Type: application/json
 
-            <form class="journey-controls" id="journeyForm">
-              <div class="field">
-                <label for="reqScenario">Choose a request</label>
-                <select id="reqScenario" name="scenario" class="control">
-                  <option value="ok">Find participant 42 — GET /api/participants/42 (valid)</option>
-                  <option value="missing">Look up participant 999 — GET /api/participants/999 (not found)</option>
-                  <option value="invalid">Send a malformed ID — GET /api/participants/abc (bad input)</option>
-                  <option value="unauthorised">Edit a score as a guest — PATCH /api/participants/42 (not logged in)</option>
-                </select>
-              </div>
-              <button class="btn-site btn-site--accent" type="submit" id="reqSend">Send request</button>
-              <button class="btn-site" type="button" id="reqReset">Reset</button>
-            </form>
+{ "id": 42, "firstName": "Maya",
+  "lastName": "Gurung", "distanceKm": 18.4,
+  "powerW": 212 }</code></pre>
+          </figure>
+          <figure class="html-map">
+            <figcaption>Browser preview <a href="assets/full-stack-example.html" target="_blank" rel="noopener">Open in new tab ↗</a></figcaption>
+            <a class="map-image" href="assets/full-stack-preview.png">
+              <img src="assets/full-stack-preview.png" width="1440" height="636" loading="lazy" alt="Participant 42, Maya Gurung, appears with a distance of 18.4 km and power of 212 W.">
+            </a>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-            <div class="journey-board">
-              <ol class="path" id="reqPath" aria-label="Three layers of the request path">
-                <li class="path-node" data-node="browser">
-                  <span class="path-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-                  </span>
-                  <div><strong>Browser</strong><small>Client · HTML, CSS, JavaScript</small></div>
-                  <span class="path-state" data-state>Idle</span>
-                </li>
-                <li class="path-node" data-node="server">
-                  <span class="path-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6" rx="1.6"/><rect x="4" y="14" width="16" height="6" rx="1.6"/><path d="M8 7h.01M8 17h.01M12 7h4M12 17h4"/></svg>
-                  </span>
-                  <div><strong>Server</strong><small>Back end · routes, auth, validation</small></div>
-                  <span class="path-state" data-state>Idle</span>
-                </li>
-                <li class="path-node" data-node="database">
-                  <span class="path-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
-                  </span>
-                  <div><strong>Database</strong><small>Storage · tables, queries, records</small></div>
-                  <span class="path-state" data-state>Idle</span>
-                </li>
-              </ol>
+    <section class="chapter-section" tabindex="-1" id="how" aria-labelledby="how-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">02 · Implementation</p>
+          <h2 id="how-title">How do the front end and back end communicate?</h2>
+          <p class="section-lede">The browser sends an <strong>HTTP request</strong> for a participant’s record. The server checks the ID, queries the database and sends a response. The simulator models this exchange locally in JavaScript.</p>
+        </header>
+        <div class="html-step">
+          <div>
+            <h3>What does the browser send?</h3>
+            <p>To find participant 42, a client can send a <code>GET</code> request to <code>/api/participants/42</code>. The ID in the path identifies the record.</p>
+            <p>The browser waits for the response. A missing record still produces an HTTP response, so the client checks <code>response.ok</code> before using the data.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/full-stack-1.png" aria-label="Enlarge client.js screenshot">
+              <img src="assets/full-stack-1.png" width="1866" height="924" loading="lazy" alt="client.js in VS Code">
+            </a>
+            <pre class="snippet-text"><code>async function loadParticipant(id) {
+  const response = await fetch(
+    "/api/participants/" + id
+  );
 
-              <div class="console" aria-label="Simulated API console">
-                <div class="console-head"><span>API console</span><span>simulation</span></div>
-                <div class="console-request">
-                  <span class="console-method" id="reqMethod" data-method="GET">GET</span>
-                  <span id="reqPathText">/api/participants/42</span>
-                </div>
-                <p class="console-empty" id="reqEmpty">Choose a request above and select <strong>Send request</strong>. Each step will appear here and light up the layer that handles it.</p>
-                <ol class="console-log" id="reqLog" aria-label="Request trace"></ol>
-                <div class="console-response" id="reqResponse" hidden>
-                  <div class="console-response-top">
-                    <span class="status-pill" id="reqStatus" data-tone="ok">200 OK</span>
-                    <span class="console-type" id="reqType">Content-Type: application/json</span>
-                  </div>
-                  <pre class="console-json" id="reqJson" aria-label="Response body"></pre>
-                  <div class="console-result">
-                    <span class="console-result-icon" id="reqResultIcon" aria-hidden="true">OK</span>
-                    <div>
-                      <strong id="reqResultTitle">Participant found</strong>
-                      <span id="reqResultText">The browser renders the participant card.</span>
-                    </div>
-                  </div>
-                </div>
-                <p class="console-note">Simulated locally with JavaScript — no network request is sent. The three layers mirror what a real client, server and database would do.</p>
-              </div>
-            </div>
-            <p class="visually-hidden" id="reqLiveStatus" role="status" aria-live="polite"></p>
+  if (!response.ok) {
+    throw new Error("HTTP " + response.status);
+  }
+  return response.json();
+}</code></pre>
+          </div>
+        </div>
+        <div class="html-step">
+          <div>
+            <h3>Why check the ID on the server?</h3>
+            <p>A request can reach a server without going through the form. This route accepts positive whole numbers and rejects <code>abc</code> before querying the database.</p>
+            <p>An edit needs separate checks. The server must identify the user and check whether they are allowed to change the record.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/full-stack-2.png" aria-label="Enlarge server.js screenshot">
+              <img src="assets/full-stack-2.png" width="1866" height="924" loading="lazy" alt="server.js in VS Code">
+            </a>
+            <pre class="snippet-text"><code>function validId(value) {
+  return /^[1-9][0-9]*$/.test(value)
+    &amp;&amp; Number.isSafeInteger(Number(value));
+}
+
+if (!validId(req.params.id)) {
+  return res.status(400).json({
+    error: "Invalid participant ID"
+  });
+}</code></pre>
+          </div>
+        </div>
+        <div class="html-step">
+          <div>
+            <h3>How does the database find a participant?</h3>
+            <p>The server passes the validated ID separately from the SQL. In this PostgreSQL example, <code>$1</code> represents that parameter.</p>
+            <p>A matching row supplies the participant’s name and ride data. If no row matches, the server can return <code>404 Not Found</code>.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/full-stack-3.png" aria-label="Enlarge participant.sql screenshot">
+              <img src="assets/full-stack-3.png" width="1866" height="420" loading="lazy" alt="participant.sql in VS Code">
+            </a>
+            <pre class="snippet-text"><code>SELECT id, first_name, last_name,
+       distance_km, power_w
+FROM participant
+WHERE id = $1;</code></pre>
+          </div>
+        </div>
+        <div class="html-step">
+          <div>
+            <h3>How does the response become visible?</h3>
+            <p>The API converts the database row to JSON. The browser reads the fields and updates the page with the participant’s name.</p>
+            <p>This JavaScript module shows a fallback if the request fails. The simulator also exposes the status code and response body.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/full-stack-4.png" aria-label="Enlarge render.js screenshot">
+              <img src="assets/full-stack-4.png" width="1866" height="840" loading="lazy" alt="render.js in VS Code">
+            </a>
+            <pre class="snippet-text"><code>const result = document.querySelector("#result");
+
+try {
+  const rider = await loadParticipant(42);
+  result.textContent =
+    rider.firstName + " " + rider.lastName;
+} catch (error) {
+  result.textContent = "Could not load rider.";
+}</code></pre>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 02 How it's built -->
-<section class="chapter-section" tabindex="-1" id="how" aria-labelledby="how-title">
+    <section class="chapter-section" tabindex="-1" id="demo" aria-labelledby="demo-title">
       <div class="wrap flow">
         <header class="section-head">
-          <p class="kicker">02 · How it's built</p>
-          <h2 id="how-title">From a click to a rendered result</h2>
-          <p class="section-lede">The simulator follows the same sequence as a real data-driven page. Here is what happens at each step, and the code that does it.</p>
+          <p class="kicker">03 · Demonstration</p>
+          <h2 id="demo-title">Looking up a participant</h2>
+          <p class="section-lede">Choose a request to see how the simulated API handles it.</p>
         </header>
 
-        <div class="split">
-          <div class="prose">
-            <h3>The six-step request lifecycle</h3>
-            <ol>
-              <li><strong>The browser builds an HTTP request.</strong> It includes a method (<code>GET</code> to read, <code>POST</code> to create, <code>PATCH</code> or <code>PUT</code> to update, <code>DELETE</code> to remove), a URL, headers and sometimes a body.</li>
-              <li><strong>The server routes the request.</strong> It matches the method and path to a handler, such as <code>GET /api/participants/:id</code>.</li>
-              <li><strong>The server authenticates and validates.</strong> Is this user allowed to do this? Is the ID a positive whole number? Bad input is rejected straight away with a <code>400</code>, before any query runs.</li>
-              <li><strong>The server queries the database.</strong> It sends a parameterised SQL query. The database returns matching rows, or none.</li>
-              <li><strong>The server sends a response.</strong> A status code, headers and a body — often JSON, such as <code>{"id": 42, "powerW": 212}</code>.</li>
-              <li><strong>The browser checks and renders.</strong> The <code>fetch</code> promise resolves; the script checks the status, parses the JSON and updates the page.</li>
-            </ol>
-          </div>
-
-          <div>
-            <pre class="code" tabindex="0" role="region" aria-label="Client-side JavaScript that requests a participant and renders the response"><code><span class="c">// Client-side JavaScript running in the browser</span>
-<span class="k">async function</span> loadParticipant(id) {
-  <span class="k">const</span> response = <span class="k">await</span> fetch(<span class="s">`/api/participants/${id}`</span>, {
-    headers: { Accept: <span class="s">'application/json'</span> }
-  });
-
-  <span class="k">if</span> (!response.ok) {
-    <span class="c">// 404, 400 and 401 arrive here too</span>
-    <span class="k">throw new</span> Error(<span class="s">`Request failed: ${response.status}`</span>);
-  }
-
-  <span class="k">const</span> participant = <span class="k">await</span> response.json();
-  renderParticipant(participant);
-}</code></pre>
-            <p class="code-caption">fetch returns a Promise. await pauses this function until the response arrives, without freezing the rest of the page.</p>
-            <div class="callout"><strong>Remember:</strong> <code>fetch</code> only rejects on network failures. A <code>404</code> or <code>500</code> still resolves normally — that is why the script checks <code>response.ok</code> itself.</div>
+        <div class="request-study">
+          <fieldset id="journeyForm">
+            <legend>Request</legend>
+            <label><input type="radio" name="scenario" value="ok" checked> Find participant 42</label>
+            <label><input type="radio" name="scenario" value="missing"> Find participant 999</label>
+            <label><input type="radio" name="scenario" value="invalid"> Try “abc” as the ID</label>
+            <label><input type="radio" name="scenario" value="unauthorised"> Edit a reading as a guest</label>
+          </fieldset>
+          <div class="request-result">
+            <h3>Response</h3>
+            <div aria-live="polite" aria-atomic="true">
+              <code id="reqPathText"></code>
+              <strong id="reqStatus"></strong>
+              <p id="reqResultText"></p>
+            </div>
+            <details>
+              <summary>View JSON</summary>
+              <pre id="reqJson"></pre>
+            </details>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="split">
-          <div>
-            <pre class="code" tabindex="0" role="region" aria-label="Server-side route in Express-style Node.js with validation and a parameterised SQL query"><code><span class="c">// Server-side route (Express-style Node.js)</span>
-app.get(<span class="s">'/api/participants/:id'</span>, requireAdmin, <span class="k">async</span> (req, res) =&gt; {
-  <span class="k">const</span> id = Number(req.params.id);
-
-  <span class="c">// 1. Validate before touching the database</span>
-  <span class="k">if</span> (!Number.isInteger(id) || id &lt; <span class="s">1</span>) {
-    <span class="k">return</span> res.status(<span class="s">400</span>).json({ error: <span class="s">'id must be a positive integer'</span> });
-  }
-
-  <span class="c">// 2. Bound parameter (?) — never string concatenation</span>
-  <span class="k">const</span> [rows] = <span class="k">await</span> db.query(
-    <span class="s">'SELECT id, first_name, last_name, distance_km, power_w '</span> +
-    <span class="s">'FROM participant WHERE id = ?'</span>,
-    [id]
-  );
-
-  <span class="c">// 3. No row? The resource does not exist</span>
-  <span class="k">if</span> (rows.length === <span class="s">0</span>) {
-    <span class="k">return</span> res.status(<span class="s">404</span>).json({ error: <span class="s">'participant not found'</span> });
-  }
-
-  res.json(rows[0]); <span class="c">// 200 OK with JSON by default</span>
-});</code></pre>
-          </div>
-          <div class="prose">
-            <h3>Why the server repeats the checks</h3>
-            <p>The browser form already checked that the ID is a number — so why check again? Because everything that runs in the browser can be changed or bypassed. A user can edit the HTML, send a request from a terminal tool, or simply type a different URL.</p>
-            <p>The server is the <strong>trust boundary</strong>. It must assume every request is untrusted until it has been checked. The database is the last line of defence: constraints such as <code>NOT NULL</code>, <code>CHECK</code> and foreign keys protect the data even if a bug slips through.</p>
-            <ul>
-              <li><code>2xx</code> — success, e.g. <code>200 OK</code>, <code>201 Created</code></li>
-              <li><code>4xx</code> — the client’s request is wrong, e.g. <code>400</code>, <code>401</code>, <code>404</code></li>
-              <li><code>5xx</code> — the server failed unexpectedly, e.g. <code>500</code></li>
-            </ul>
-          </div>
-        </div>
-
-        <div>
-          <h3>Where should each check live?</h3>
-          <div class="table-wrap">
-            <table>
-              <caption>Full stack validation: the browser gives quick feedback, while the server and database protect the system.</caption>
+    <section class="chapter-section" tabindex="-1" id="terms" aria-labelledby="terms-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">04 · Reference</p>
+          <h2 id="terms-title">Full stack terminology</h2>
+          <p class="section-lede">Use these tables to look up the terms and examples from this chapter.</p>
+        </header>
+        <div class="html-reference topic-reference">
+          <div class="term-group">
+            <h3>Application layers</h3>
+            <table aria-label="Application layers">
               <thead>
-                <tr>
-                  <th scope="col">Check</th>
-                  <th scope="col">Browser (front end)</th>
-                  <th scope="col">Server (back end)</th>
-                  <th scope="col">Database</th>
-                </tr>
-              </thead>
+              <tr><th scope="col">Term</th><th scope="col">What it means</th></tr>
+            </thead>
               <tbody>
-                <tr>
-                  <th scope="row">Name and email are filled in correctly</th>
-                  <td>Yes — instant, helpful feedback</td>
-                  <td>Yes — required; never trusted from the client</td>
-                  <td><code>NOT NULL</code> and length limits as a safety net</td>
-                </tr>
-                <tr>
-                  <th scope="row">Only an admin may edit a score</th>
-                  <td>Hide the button from guests (convenience only)</td>
-                  <td>Yes — check the session and role on every request</td>
-                  <td>Separate database accounts and permissions</td>
-                </tr>
-                <tr>
-                  <th scope="row">Power output and distance are sensible positive numbers</th>
-                  <td>Number inputs with <code>min</code> and <code>step</code></td>
-                  <td>Yes — validate the request body before updating</td>
-                  <td><code>CHECK</code> constraints or appropriate column types</td>
-                </tr>
-                <tr>
-                  <th scope="row">The participant exists</th>
-                  <td>Not applicable</td>
-                  <td>Yes — zero rows becomes a <code>404</code> response</td>
-                  <td>Primary key lookup; foreign keys protect linked records</td>
-                </tr>
+                <tr><th scope="row">Front end</th><td>The client-side part of an application that runs in the user’s web browser — structure, styling and behaviour.</td></tr>
+                <tr><th scope="row">Back end</th><td>The server-side part that receives requests, applies business rules, authenticates users and sends responses.</td></tr>
+                <tr><th scope="row">Full stack developer</th><td>Someone who can work across the front end, back end and database, and understands how the layers connect.</td></tr>
               </tbody>
             </table>
           </div>
-          <div class="callout"><strong>About this project:</strong> this portfolio is a static site — it has no server or database of its own. The simulator above models the three layers in JavaScript so you can see the request flow offline. A real application would replace the simulation with the <code>fetch</code> call and server route shown on this page.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 The idea -->
-<section class="chapter-section" tabindex="-1" id="idea" aria-labelledby="idea-title">
-      <div class="wrap flow">
-        <header class="section-head">
-          <p class="kicker">03 · The idea</p>
-          <h2 id="idea-title">What is full stack development?</h2>
-          <p class="section-lede">A web application is built in layers. Each layer has one main job, and each one passes carefully shaped data to the next. “Full stack” simply means the whole set of layers that make an application work.</p>
-        </header>
-
-        <dl class="roles" aria-label="The three front-end technologies">
-          <div class="role"><dt>HTML</dt><dd>Structure and meaning — the skeleton and the labels</dd></div>
-          <div class="role"><dt>CSS</dt><dd>Presentation — colours, spacing, layout</dd></div>
-          <div class="role"><dt>JavaScript</dt><dd>Behaviour — responding to input, updating the page</dd></div>
-        </dl>
-
-        <div class="split">
-          <div class="prose">
-            <p>The word <strong>stack</strong> describes the collection of technologies that work together to run an application. The pattern is almost always the same: a <strong>front end</strong> that runs in the visitor’s browser, a <strong>back end</strong> that runs on a server, and a <strong>database</strong> that stores the data.</p>
-            <p>A <strong>full stack developer</strong> is comfortable across all three layers. They might spend most of their time in one area — many developers specialise in the front end or the back end — but they understand enough about the other layers to design features end to end, debug problems wherever they appear, and communicate clearly with the rest of the team.</p>
-            <p>Imagine a cycling event portal where an admin updates a participant’s power output. The browser presents the form and sends the new value; the server checks that the person is signed in and that the number is sensible; the database stores the change and confirms it. If any layer does its job badly, the whole feature fails.</p>
-            <div class="callout"><strong>The key idea:</strong> each layer has a clear responsibility, and trust should never travel upwards. The browser is helpful, but it is under the user’s control — so the server and database must check important rules again.</div>
-          </div>
-
-          <figure class="figure-card">
-            <svg viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of one HTTP request moving from the browser to the server to the database, and the JSON response returning to the browser.">
-              <rect x="124" y="8" width="172" height="56" rx="12" fill="#edf4f0" stroke="#0e5a45" stroke-width="2"/>
-              <text x="210" y="32" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#16211d">Browser</text>
-              <text x="210" y="49" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#586861">Front end · interface</text>
-
-              <rect x="124" y="122" width="172" height="56" rx="12" fill="#fffdf8" stroke="#16211d" stroke-width="2"/>
-              <text x="210" y="146" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#16211d">Server</text>
-              <text x="210" y="163" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#586861">Back end · rules &amp; API</text>
-
-              <rect x="124" y="236" width="172" height="56" rx="12" fill="#fffdf8" stroke="#16211d" stroke-width="2"/>
-              <text x="210" y="260" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#16211d">Database</text>
-              <text x="210" y="277" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#586861">Storage · tables</text>
-
-              <path d="M196 64v54m0 0-5-8m5 8 5-8M196 178v54m0 0-5-8m5 8 5-8" stroke="#0e5a45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M226 236v-54m0 0-5 8m5-8 5 8M226 122V68m0 0-5 8m5-8 5 8" stroke="#16211d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="180" y="98" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#0a4233">GET</text>
-              <text x="242" y="98" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#16211d">200 OK</text>
-              <text x="180" y="212" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#0a4233">SELECT</text>
-              <text x="242" y="212" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#16211d">1 row</text>
-            </svg>
-            <figcaption>One round trip. The request moves down the stack; the response travels back up as data the interface can display.</figcaption>
-          </figure>
-        </div>
-
-        <div class="info-grid">
-          <article class="info-card">
-            <span class="info-card-tag">Layer 01 · Client side</span>
-            <h3>Front end</h3>
-            <p>Everything the visitor sees and touches in the browser: layout, styling, buttons, forms, animations and accessibility — the three technologies above, plus frameworks such as React or Vue on larger projects.</p>
-            <ul>
-              <li>Renders the interface and responds to input</li>
-              <li>Gives fast feedback, e.g. “enter a valid email”</li>
-              <li>Sends requests to the server and renders the reply</li>
-            </ul>
-          </article>
-
-          <article class="info-card">
-            <span class="info-card-tag">Layer 02 · Server side</span>
-            <h3>Back end</h3>
-            <p>The program running on a server that receives HTTP requests, applies the application’s rules and sends responses. Visitors never see this code directly.</p>
-            <p><strong>Common choices:</strong> JavaScript with Node.js and Express, Python with Django or Flask, PHP with Laravel, Java with Spring, C# with .NET, or Ruby on Rails.</p>
-            <ul>
-              <li>Routes requests and checks who the user is</li>
-              <li>Validates data again before trusting it</li>
-              <li>Talks to the database and returns HTML or JSON</li>
-            </ul>
-          </article>
-
-          <article class="info-card">
-            <span class="info-card-tag">Layer 03 · Storage</span>
-            <h3>Database</h3>
-            <p>A structured store of information that survives after a request ends, so the same data can be read, updated or deleted later.</p>
-            <p><strong>Relational (SQL):</strong> MySQL, PostgreSQL and SQLite keep data in tables with rows, columns and relationships. <strong>NoSQL</strong> stores such as MongoDB keep flexible documents instead.</p>
-            <ul>
-              <li>Stores records permanently and consistently</li>
-              <li>Enforces constraints such as keys and data types</li>
-              <li>Answers queries written by the server, never by the browser</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 Notes -->
-<section class="chapter-section" tabindex="-1" id="terms" aria-labelledby="terms-title">
-      <div class="wrap flow">
-        <header class="section-head">
-          <p class="kicker">04 · Notes</p>
-          <h2 id="terms-title">Key terms at a glance</h2>
-          <p class="section-lede">The vocabulary of full stack development, written as short definitions you can revisit before an interview.</p>
-        </header>
-
-        <div class="table-wrap">
-          <table>
-            <caption>Key terms used in this project</caption>
-            <thead>
+          <div class="term-group">
+            <h3>Requests and responses</h3>
+            <table aria-label="Requests and responses">
+              <thead>
               <tr><th scope="col">Term</th><th scope="col">What it means</th></tr>
             </thead>
-            <tbody>
-              <tr><th scope="row">Front end</th><td>The client-side part of an application that runs in the user’s web browser — structure, styling and behaviour.</td></tr>
-              <tr><th scope="row">Back end</th><td>The server-side part that receives requests, applies business rules, authenticates users and sends responses.</td></tr>
-              <tr><th scope="row">Full stack developer</th><td>Someone who can work across the front end, back end and database, and understands how the layers connect.</td></tr>
-              <tr><th scope="row">HTTP</th><td>The protocol browsers and servers use to exchange requests and responses. Each message has a method, headers and optionally a body.</td></tr>
-              <tr><th scope="row">API</th><td>An <em>application programming interface</em> — a defined set of URLs and rules a client uses to ask a server for data or actions.</td></tr>
-              <tr><th scope="row">JSON</th><td><em>JavaScript Object Notation</em>, a lightweight text format for structured data such as objects, arrays, strings and numbers.</td></tr>
-              <tr><th scope="row">Status code</th><td>A three-digit number in a response. <code>2xx</code> means success, <code>4xx</code> a client problem, <code>5xx</code> a server problem.</td></tr>
-              <tr><th scope="row">SQL</th><td><em>Structured Query Language</em>, used to create, read, update and delete data in relational databases.</td></tr>
-              <tr><th scope="row">Parameterised query</th><td>A query with placeholders such as <code>?</code> whose values are supplied separately. This prevents SQL injection.</td></tr>
-              <tr><th scope="row">ORM</th><td><em>Object–Relational Mapper</em> — a library that lets server code work with database tables as objects instead of writing raw SQL.</td></tr>
-            </tbody>
-          </table>
+              <tbody>
+                <tr><th scope="row">HTTP</th><td>The protocol browsers and servers use to exchange requests and responses. A request includes a method such as GET. A response includes a status code such as 200.</td></tr>
+                <tr><th scope="row">API</th><td>An <em>application programming interface</em> — a defined set of URLs and rules a client uses to ask a server for data or actions.</td></tr>
+                <tr><th scope="row">JSON</th><td><em>JavaScript Object Notation</em>, a lightweight text format for structured data such as objects, arrays, strings and numbers.</td></tr>
+                <tr><th scope="row">Status code</th><td>A three-digit number in a response. <code>2xx</code> means success, <code>4xx</code> a client problem, <code>5xx</code> a server problem.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="term-group">
+            <h3>Data access</h3>
+            <table aria-label="Data access">
+              <thead>
+              <tr><th scope="col">Term</th><th scope="col">What it means</th></tr>
+            </thead>
+              <tbody>
+                <tr><th scope="row">SQL</th><td><em>Structured Query Language</em>, used to create, read, update and delete data in relational databases.</td></tr>
+                <tr><th scope="row">Parameterised query</th><td>A query with placeholders such as <code>?</code> whose values are supplied separately. This keeps input values separate from the query instructions.</td></tr>
+                <tr><th scope="row">ORM</th><td><em>Object–Relational Mapper</em> — a library that lets server code work with database tables as objects instead of writing raw SQL.</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-
-        <div class="info-grid info-grid--two">
-          <article class="info-card">
-            <span class="info-card-tag">Watch out</span>
-            <h3>Common pitfalls</h3>
+        <div class="lesson-notes">
+          <details>
+            <summary>References and further reading</summary>
             <ul>
-              <li><strong>Trusting browser checks for security.</strong> Hiding an admin button does not stop someone sending the request directly.</li>
-              <li><strong>Building SQL with string concatenation.</strong> User input must be bound as parameters, never pasted into a query string.</li>
-              <li><strong>Doing everything in one layer.</strong> Putting business rules only in the browser makes them easy to bypass; putting them only in the UI makes them hard to reuse.</li>
-              <li><strong>Ignoring response status codes.</strong> Always check whether a request succeeded before trying to render its data.</li>
-              <li><strong>Assuming “full stack” means expert in everything.</strong> It is a T-shaped skill set: broad understanding across layers plus depth in one or two.</li>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview">HTTP overview</a></li>
+              <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">Using Fetch</a></li>
             </ul>
-          </article>
-          <article class="info-card">
-            <span class="info-card-tag">In one sentence</span>
-            <h3>Remember this</h3>
-            <p>A full stack developer connects the user’s screen to the data behind it — designing the interface, writing the server logic and shaping the database, while keeping each layer responsible for the checks it can be trusted to make.</p>
-            <p>When you look at any web feature, ask three questions: <strong>What does the user see and do? What rules must the server enforce? What data must be stored or retrieved?</strong> Those three answers map directly to the browser, the server and the database.</p>
-            <a class="lab-link" href="#demo">Try the request journey again ↑</a>
-          </article>
+          </details>
         </div>
       </div>
     </section>
 
-
-        <nav class="chapter-pager" aria-label="Project navigation">
-          <a class="pager-link pager-link--prev" href="index.html">
-            <span class="pager-label">← Previous</span>
-            <span class="pager-title">Portfolio home</span>
-          </a>
-          <a class="pager-link pager-link--home" href="index.html#topics"><span class="pager-title">All projects</span></a>
-          <a class="pager-link pager-link--next" href="html.html">
-            <span class="pager-label">Next project →</span>
-            <span class="pager-title">02 · HTML Foundations</span>
-          </a>
-        </nav>
+    <nav class="wrap project-links" aria-label="Project navigation">
+      <a href="index.html" rel="prev" aria-label="Previous page, Home"><span aria-hidden="true">←</span> Home</a>
+      <a href="index.html#topics">All projects</a>
+      <a href="html.html" rel="next" aria-label="Next page, HTML">HTML <span aria-hidden="true">→</span></a>
+    </nav>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
         <a class="footer-brand" href="index.html">Deep Bikram Thapa Chhetri</a>
-        <p class="footer-text">Full-stack development portfolio, built for CET138 Assignment 1 at ISMT College Butwal. Five projects, each explained and demonstrated with a working example.</p>
+        <p class="footer-text">Full-stack development portfolio, built for CET138 Assignment 1 at ISMT College Butwal.</p>
       </div>
       <div>
         <p class="footer-heading">Case studies</p>
         <ul class="footer-links">
-          <li><a href="full-stack.html">01 · Request Journey</a></li>
-          <li><a href="html.html">02 · HTML Foundations</a></li>
-          <li><a href="css.html">03 · CSS Lab</a></li>
-          <li><a href="bootstrap.html">04 · Bootstrap Sandbox</a></li>
-          <li><a href="javascript.html">05 · Revision Planner</a></li>
+          <li><a href="full-stack.html">01 · Full stack</a></li>
+          <li><a href="html.html">02 · HTML</a></li>
+          <li><a href="css.html">03 · CSS</a></li>
+          <li><a href="bootstrap.html">04 · Bootstrap</a></li>
+          <li><a href="javascript.html">05 · JavaScript</a></li>
         </ul>
       </div>
       <div class="footer-meta">
@@ -471,7 +329,7 @@ app.get(<span class="s">'/api/participants/:id'</span>, requireAdmin, <span clas
       </div>
     </div>
     <div class="wrap footer-base">
-      <span>© 2026 Deep Bikram Thapa Chhetri · Built with HTML, CSS, JavaScript and Bootstrap 5.3.3</span>
+      <span>© 2026 Deep Bikram Thapa Chhetri</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>

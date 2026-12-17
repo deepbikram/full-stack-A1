@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HTML Foundations case study · Deep Bikram Thapa Chhetri</title>
-  <meta name="description" content="HTML Foundations starts from tags and elements, then builds up to semantic landmarks, an accessible booking form with native validation, and data tables.">
+  <title>HTML Fundamentals · Deep Bikram Thapa Chhetri</title>
+  <meta name="description" content="Explore HTML headings, course registration and a weekly timetable through three interactive examples.">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -50,11 +50,11 @@
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <ol>
               <li><a href="index.html">Home</a></li>
-              <li aria-current="page">HTML Foundations</li>
+              <li aria-current="page">HTML</li>
             </ol>
           </nav>
-          <h1 id="chapter-title">HTML Foundations</h1>
-          <p class="lede">I used HTML to organise this portfolio, link its chapters and build a workshop booking form. You can edit the markup and test the form below.</p>
+          <h1 id="chapter-title">HTML Fundamentals</h1>
+          <p class="lede">See how I used HTML to organise this portfolio. Try changing a heading, validating a registration form and merging cells in a timetable.</p>
         </div>
 
         <aside class="hero-code" aria-label="HTML document open in an editor">
@@ -69,7 +69,7 @@
         <a href="#idea"><span class="toc-label">Concept</span></a>
         <a href="#how"><span class="toc-label">Implementation</span></a>
         <a href="#demo"><span class="toc-label">Demonstration</span></a>
-        <a href="#terms"><span class="toc-label">HTML tags</span></a>
+        <a href="#terms"><span class="toc-label">Reference</span></a>
         </nav>
       </div>
     </div>
@@ -117,8 +117,8 @@
       <div class="wrap flow">
         <header class="section-head">
           <p class="kicker">02 · Implementation</p>
-          <h2 id="how-title">How is HTML used in web development?</h2>
-          <p class="section-lede">I used <strong>semantic HTML</strong> to describe the purpose of each part of this portfolio. The examples below show how those choices affect navigation, form validation and access to workshop data.</p>
+          <h2 id="how-title">How is a web page structured?</h2>
+          <p class="section-lede">I used <strong>semantic HTML</strong> to group navigation links, organise sections with headings and connect form labels to their fields.</p>
         </header>
         <div class="html-step">
           <div>
@@ -143,8 +143,8 @@
         <div class="html-step">
           <div>
             <h3>HTML forms and user input</h3>
-            <p>Each field in the workshop form has a visible label. I matched the label’s <code>for</code> attribute to the input’s <code>id</code> so clicking “Email address” focuses the field.</p>
-            <p>The <code>name</code> attribute identifies the field in the form data. Here, <code>name="email"</code> lets the preview script retrieve the address, while <code>autocomplete="email"</code> helps the browser suggest a saved address.</p>
+            <p>Each field in the <a href="#lab-booking">course registration form</a> has a visible label. I matched the label’s <code>for</code> attribute to the input’s <code>id</code> so clicking “Email address” focuses the field.</p>
+            <p>The <code>name</code> attribute identifies the field in the form data. Here, <code>name="email"</code> lets the confirmation script retrieve the address, while <code>autocomplete="email"</code> helps the browser suggest a saved address.</p>
           </div>
           <div class="snippet-shot">
             <a class="map-image" href="assets/code-email.png" aria-label="Enlarge email code screenshot">
@@ -161,8 +161,8 @@
         <div class="html-step">
           <div>
             <h3>Form validation and grouped controls</h3>
-            <p>I grouped the ticket options in a <code>fieldset</code> and used a <code>legend</code> to name the group. All options share <code>name="ticket"</code>, so choosing Guest clears Student.</p>
-            <p>The <code>required</code> attribute makes the browser check that one option is selected. Each button has a distinct <code>value</code> that identifies the chosen ticket. <a href="#lab-booking">Test the form</a>.</p>
+            <p>In this separate ticket example, I grouped the options in a <code>fieldset</code> and used a <code>legend</code> to name the group. All options share <code>name="ticket"</code>, so choosing Guest clears Student.</p>
+            <p>The <code>required</code> attribute makes the browser check that one option is selected. Each button has a distinct <code>value</code> that identifies the chosen ticket.</p>
           </div>
           <div class="snippet-shot">
             <a class="map-image" href="assets/code-tickets.png" aria-label="Enlarge tickets code screenshot">
@@ -184,7 +184,7 @@
         <div class="html-step">
           <div>
             <h3>HTML tables and data organisation</h3>
-            <p>The <code>caption</code> names the timetable. Header cells identify the session and the quantity, so a reader can interpret <strong>12</strong> as the number of seats for HTML forms.</p>
+            <p>The <code>caption</code> names the table “Workshop sessions”. Header cells identify the session and the quantity, so a reader can interpret <strong>12</strong> as the number of seats for HTML forms.</p>
             <p>I used <code>scope="row"</code> for session names and <code>scope="col"</code> for column headings. These associations help screen readers announce the context of a cell. <a href="#lab-tables">View the class timetable</a>.</p>
           </div>
           <div class="snippet-shot">
@@ -304,7 +304,7 @@
             <div class="lab-head">
               <p class="lab-eyebrow">Example 03</p>
               <h3>Weekly timetable · Merging cells</h3>
-              <p>Monday’s lab lasts two hours and lunch happens at the same time every day. Toggle the two attributes to see how many table cells each arrangement needs.</p>
+              <p>Monday’s lab lasts two hours and lunch happens at the same time every day. Toggle each option to see which cells merge and how the HTML changes.</p>
             </div>
             <div class="lab-body">
               <div class="example-controls">
@@ -373,7 +373,7 @@
 <section class="chapter-section" tabindex="-1" id="terms" aria-labelledby="terms-title">
       <div class="wrap flow">
         <header class="section-head">
-          <p class="kicker">04 · HTML tags</p>
+          <p class="kicker">04 · Reference</p>
           <h2 id="terms-title">Common HTML tags and where to use them</h2>
           <p class="section-lede">An <strong>element</strong> describes a part of the page. An <strong>attribute</strong> adds information or changes how that element behaves. For example, <code>&lt;a&gt;</code> creates a link when its <code>href</code> supplies a destination.</p>
         </header>
@@ -424,12 +424,13 @@
                   <tr><th scope="row"><code>&lt;form&gt;</code></th> <td>Groups controls for submission</td> <td>Around the fields in a contact form</td></tr>
                   <tr><th scope="row"><code>&lt;label&gt;</code></th> <td>Names a form control</td> <td>Beside the email field, linked by matching <code>for</code> and <code>id</code> values</td></tr>
                   <tr><th scope="row"><code>&lt;input&gt;</code></th> <td>Accepts a value</td> <td>For an email address using <code>type="email"</code></td></tr>
+                  <tr><th scope="row"><code>&lt;select&gt;</code></th> <td>Offers a list of options</td> <td>For the course menu in the registration form</td></tr>
                   <tr><th scope="row"><code>&lt;button&gt;</code></th> <td>Triggers an action</td> <td>At the end of a form to submit it</td></tr>
                   <tr><th scope="row"><code>&lt;table&gt;</code></th> <td>Organises data into rows and columns</td> <td>For a weekly timetable</td></tr>
                   <tr><th scope="row"><code>&lt;caption&gt;</code></th> <td>Gives a table a title</td> <td>Inside the table, before the rows</td></tr>
                   <tr><th scope="row"><code>&lt;tr&gt;</code></th> <td>Defines a table row</td> <td>For one lesson in the timetable</td></tr>
                   <tr><th scope="row"><code>&lt;th&gt;</code></th> <td>Identifies a row or column</td> <td>For a column heading such as “Time”</td></tr>
-                  <tr><th scope="row"><code>&lt;td&gt;</code></th> <td>Holds a data value</td> <td>For a lesson time such as “10:00”</td></tr>
+                  <tr><th scope="row"><code>&lt;td&gt;</code></th> <td>Holds a data value</td> <td>For a class such as “CSS Grid”</td></tr>
                 </tbody>
               </table>
             </div>
@@ -438,14 +439,15 @@
               <dl class="html-gloss">
                 <div><dt><code>lang</code></dt><dd>Declare the language of the page or a passage for assistive technology.</dd></div>
                 <div><dt><code>id · class</code></dt><dd>Give an element a unique identifier or assign reusable class names.</dd></div>
-                <div><dt><code>href</code></dt><dd>Specify a link destination. A value of #demo jumps to the section with id="demo".</dd></div>
+                <div><dt><code>href</code></dt><dd>Specify a link destination. A value of <code>#demo</code> jumps to the section with <code>id="demo"</code>.</dd></div>
                 <div><dt><code>src · alt</code></dt><dd>Specify the source of an image and its text alternative.</dd></div>
                 <div><dt><code>for</code></dt><dd>Connect a label to the control with the matching id.</dd></div>
-                <div><dt><code>type</code></dt><dd>Choose how an input behaves. For example, type="email" checks the format of an address.</dd></div>
+                <div><dt><code>type</code></dt><dd>Choose how an input behaves. For example, <code>type="email"</code> checks the format of an address.</dd></div>
                 <div><dt><code>name · value</code></dt><dd>Identify a field and the data it contributes to a form.</dd></div>
                 <div><dt><code>required</code></dt><dd>Require a value or selection before the form can be submitted.</dd></div>
                 <div><dt><code>minlength · maxlength</code></dt><dd>Set lower and upper limits on text length.</dd></div>
                 <div><dt><code>autocomplete</code></dt><dd>Tell the browser what kind of saved information to suggest.</dd></div>
+                <div><dt><code>rowspan · colspan</code></dt><dd>Extend a cell across rows or columns, as in the <a href="#lab-tables">weekly timetable</a>.</dd></div>
                 <div><dt><code>scope</code></dt><dd>Indicate whether a table header applies to a row or column.</dd></div>
               </dl>
             </div>
@@ -466,33 +468,27 @@
     </section>
 
 
-        <nav class="chapter-pager" aria-label="Project navigation">
-          <a class="pager-link pager-link--prev" href="full-stack.html">
-            <span class="pager-label">← Previous project</span>
-            <span class="pager-title">01 · Request Journey</span>
-          </a>
-          <a class="pager-link pager-link--home" href="index.html#topics"><span class="pager-title">All projects</span></a>
-          <a class="pager-link pager-link--next" href="css.html">
-            <span class="pager-label">Next project →</span>
-            <span class="pager-title">03 · CSS Lab</span>
-          </a>
-        </nav>
+    <nav class="wrap project-links" aria-label="Project navigation">
+      <a href="full-stack.html" rel="prev" aria-label="Previous project, Full stack"><span aria-hidden="true">←</span> Full stack</a>
+      <a href="index.html#topics">All projects</a>
+      <a href="css.html" rel="next" aria-label="Next project, CSS">CSS <span aria-hidden="true">→</span></a>
+    </nav>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
         <a class="footer-brand" href="index.html">Deep Bikram Thapa Chhetri</a>
-        <p class="footer-text">Full-stack development portfolio, built for CET138 Assignment 1 at ISMT College Butwal. Five projects, each explained and demonstrated with a working example.</p>
+        <p class="footer-text">Full-stack development portfolio, built for CET138 Assignment 1 at ISMT College Butwal.</p>
       </div>
       <div>
         <p class="footer-heading">Case studies</p>
         <ul class="footer-links">
-          <li><a href="full-stack.html">01 · Request Journey</a></li>
-          <li><a href="html.html">02 · HTML Foundations</a></li>
-          <li><a href="css.html">03 · CSS Lab</a></li>
-          <li><a href="bootstrap.html">04 · Bootstrap Sandbox</a></li>
-          <li><a href="javascript.html">05 · Revision Planner</a></li>
+          <li><a href="full-stack.html">01 · Full stack</a></li>
+          <li><a href="html.html">02 · HTML</a></li>
+          <li><a href="css.html">03 · CSS</a></li>
+          <li><a href="bootstrap.html">04 · Bootstrap</a></li>
+          <li><a href="javascript.html">05 · JavaScript</a></li>
         </ul>
       </div>
       <div class="footer-meta">
@@ -504,7 +500,7 @@
       </div>
     </div>
     <div class="wrap footer-base">
-      <span>© 2026 Deep Bikram Thapa Chhetri · Built with HTML, CSS, JavaScript and Bootstrap 5.3.3</span>
+      <span>© 2026 Deep Bikram Thapa Chhetri</span>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
