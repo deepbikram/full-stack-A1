@@ -657,9 +657,7 @@
       { group: 'Projects', title: 'CSS', meta: 'CSS · 4 live demos', href: 'css.html', keywords: 'css box model specificity flexbox grid design tokens custom properties layout cascade contrast' },
       { group: 'Projects', title: 'Bootstrap', meta: 'Bootstrap 5.3 · 3 live demos', href: 'bootstrap.html', keywords: 'bootstrap grid modal forms collapse registration breakpoints responsive' },
       { group: 'Projects', title: 'JavaScript', meta: 'JavaScript · 3 live demos', href: 'javascript.html', keywords: 'javascript DOM form validation shopping cart revision planner localstorage event flow bubble capture tasks json storage' },
-      { group: 'Portfolio', title: 'Selected work', meta: 'Home · five projects', href: 'index.html#topics', keywords: 'selected work projects showcase cards home' },
-      { group: 'Portfolio', title: 'Skills in use', meta: 'Home · what this site demonstrates', href: 'index.html#skills', keywords: 'skills built with demonstrated evidence html css bootstrap javascript full stack' },
-      { group: 'Portfolio', title: 'How I build', meta: 'Home · approach', href: 'index.html#how', keywords: 'approach how i build process semantic design system behaviour' },
+      { group: 'Portfolio', title: 'Chapters', meta: 'Home · 14 demos', href: 'index.html#topics', keywords: 'selected work projects skills demonstrations approach examples' },
       { group: 'Portfolio', title: 'About me', meta: 'Home · background', href: 'index.html#about', keywords: 'about background education bio contact deep bikram' },
       { group: 'Elsewhere', title: 'GitHub', meta: 'github.com/deepbikram', href: 'https://github.com/deepbikram', keywords: 'github code source external', external: true }
     ];

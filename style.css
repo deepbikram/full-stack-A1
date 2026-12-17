@@ -4426,3 +4426,50 @@ dialog.cmdk::backdrop { background: rgba(10, 14, 12, 0.58); -webkit-backdrop-fil
 .basket-total { font-weight: 600; }
 .lesson-output .basket-total output:not(:empty) { margin: 0; font-size: inherit; }
 .restore-cart, .basket-row > button { border: 0; padding: 4px 0; background: transparent; font: inherit; color: var(--accent-strong); text-decoration: underline; cursor: pointer; }
+
+/* Portfolio index */
+.page-home .home-hero-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 31%);
+  padding-block: clamp(40px, 5vw, 76px);
+}
+.page-home .author-frame { width: 100%; aspect-ratio: 4 / 5; border-radius: 12px; }
+.portfolio-label, .chapter-number {
+  font: 500 .82rem/1.5 var(--font-mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.portfolio-label { color: #9ad7f6; margin-bottom: 20px; }
+.page-home .home-hero h1 { font-size: clamp(3.5rem, 7.4vw, 7.1rem); }
+.page-home .home-hero .lede { max-width: 52ch; }
+.page-home .home-hero .actions { align-items: center; gap: 24px; }
+.source-link { color: var(--cream); text-decoration: underline; text-underline-offset: 5px; }
+.source-link:hover { color: #9ad7f6; }
+.chapter-index { padding-block: clamp(36px, 5vw, 72px); scroll-margin-top: var(--header-h); }
+.chapter-index > header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding-bottom: 22px; }
+.chapter-index h2, .chapter-entry h3 { font: 400 clamp(2.5rem, 4.5vw, 4rem)/1.08 var(--font-display); letter-spacing: -.02em; margin: 0; }
+.chapter-index p { color: var(--ink-soft); margin: 0; }
+.chapter-entry {
+  display: grid; grid-template-columns: 3% 1fr 38%; gap: 3%;
+  padding-block: clamp(32px, 4vw, 54px); border-top: 1px solid var(--line-strong, #b6b1a5);
+  align-items: center;
+}
+.chapter-number { color: var(--accent-strong); align-self: start; padding-top: 10px; }
+.chapter-entry h3 { font-size: clamp(2rem, 3.5vw, 3.15rem); }
+.chapter-entry h3 a { color: inherit; text-decoration: none; }
+.chapter-entry h3 span { font: 400 .55em/1 var(--font-body); vertical-align: middle; }
+.chapter-entry h3 a:hover, .chapter-entry h3 span { color: var(--accent); }
+.chapter-entry p { margin-block: 14px 20px; max-width: 55ch; line-height: 1.65; }
+.chapter-entry ul { display: flex; gap: 8px 20px; flex-wrap: wrap; padding: 0; margin: 0; list-style: none; }
+.chapter-entry li a { font-size: .94rem; color: var(--accent-strong); text-decoration: underline; text-underline-offset: 4px; }
+.chapter-entry li a:hover { color: var(--ink); }
+.chapter-sample img { width: 100%; display: block; border-radius: 10px; }
+#demo .browser[id] { scroll-margin-top: calc(var(--header-h) + 80px); }
+@media (max-width: 760px) {
+  .page-home .home-hero-grid { grid-template-columns: 1fr; gap: 20px; }
+  .page-home .author-frame { grid-row: 1; width: 104px; aspect-ratio: 1; border-radius: 50%; }
+  .page-home .home-hero .actions { flex-direction: row; flex-wrap: wrap; gap: 16px; }
+  .page-home .home-hero .actions .btn-site { width: auto; }
+  .chapter-entry { grid-template-columns: 1fr; gap: 14px; }
+  .chapter-number { padding: 0; }
+  .chapter-sample { margin-top: 10px; }
+}
