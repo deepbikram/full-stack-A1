@@ -6,26 +6,26 @@
   <title>Bootstrap Framework · Deep Bikram Thapa Chhetri</title>
   <meta name="description" content="Explore the Bootstrap grid, form classes, modals and collapsible answers.">
   <meta name="color-scheme" content="light">
-  <link rel="icon" href="assets/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="icon" href="assets/favicon.ico?v=logo2" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=logo2">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=logo2">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=logo2">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=logo2">
   <meta name="theme-color" content="#121413">
   <script>document.documentElement.classList.add('js');</script>
   <!-- Bootstrap loads first, then the site stylesheet so our own rules can win where they overlap. -->
   <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
-  <link rel="stylesheet" href="style.css?v=1b45a47f244f">
+  <link rel="stylesheet" href="style.css?v=bc750a4b2b54">
   <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
-  <script src="main.js?v=016ff9a7a8bb" defer></script>
+  <script src="main.js?v=30a8e20ca44c" defer></script>
 </head>
 <body class="page page-bootstrap" id="top" data-page="bootstrap">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header" data-header>
     <div class="wrap header-inner">
-      <a class="brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri — home">
-        <span class="brand-name">Deep Bikram<span class="brand-dot" aria-hidden="true">.</span></span>
+      <a class="brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri, home">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" aria-hidden="true" width="34" height="34">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle aria-label="Open menu">
         <span class="nav-toggle-bars" aria-hidden="true"></span>
@@ -57,11 +57,9 @@
             </ol>
           </nav>
           <h1 id="chapter-title">Bootstrap Framework</h1>
-          <p class="lede">Resize a Bootstrap grid, compare two versions of a form and open a workshop registration dialog.</p>
+          <p class="lede">I used Bootstrap to lay out workshop sessions and build a registration form. The grid adapts to the screen width, while the modal lets visitors register without leaving the page.</p>
         </div>
-        <aside class="hero-code chapter-sample" aria-label="Bootstrap example">
-          <img src="assets/bootstrap-hero.png" width="1866" height="1092" alt="Code for two session columns" fetchpriority="high">
-        </aside>
+        <img class="hero-code" src="assets/bootstrap-breakpoints.png" width="1560" height="954" alt="The same four subjects appear in one column at 390px, two at 768px and four at 1024px." fetchpriority="high">
       </div>
     </section>
 
@@ -84,12 +82,12 @@
           <p class="section-lede"><strong>Bootstrap</strong> is a front-end framework that provides CSS classes and JavaScript components for building responsive web pages.</p>
         </header>
         <div class="concept-definitions">
-          <p>The <strong>grid</strong> divides a row into 12 columns. A card can take the full row on a phone and share it with three other cards on a larger screen.</p>
-          <p>A <strong>utility class</strong> makes a small change. For example, <code>p-3</code> adds padding on all four sides.</p>
+          <p>Bootstrap’s default <strong>grid</strong> divides a row into 12 columns. A card can take the full row on a phone and share it with three other cards on a larger screen <a href="https://getbootstrap.com/docs/5.3/layout/grid/">(Bootstrap team, n.d.-a)</a>.</p>
+          <p>A <strong>utility class</strong> applies a specific style. For example, <code>p-3</code> adds padding on all four sides.</p>
           <p>A <strong>component</strong> combines styles and structure. Below, <code>btn</code> provides the button shape and <code>btn-primary</code> adds the primary colour.</p>
         </div>
         <div class="html-intro">
-          <h3>Let’s see an example</h3>
+          <h3>Styling a button with Bootstrap</h3>
           <figure class="html-map snippet-shot">
             <figcaption>HTML with Bootstrap <a href="assets/bootstrap-0.png">Enlarge ↗</a></figcaption>
             <a class="map-image" href="assets/bootstrap-0.png" aria-label="Enlarge button.html screenshot">
@@ -165,7 +163,7 @@
         <div class="html-step">
           <div>
             <h3>How does a button open a dialog?</h3>
-            <p>Bootstrap’s JavaScript looks for the modal whose ID matches <code>data-bs-target</code>. The CSS handles its appearance.</p>
+            <p>Bootstrap’s JavaScript looks for the modal whose ID matches <code>data-bs-target</code>. The CSS handles its appearance <a href="https://getbootstrap.com/docs/5.3/components/modal/">(Bootstrap team, n.d.-b)</a>.</p>
             <p>The registration example below uses the same pattern with <code>#registration</code> as its target.</p>
           </div>
           <div class="snippet-shot">
@@ -307,6 +305,11 @@ function switchTheme() {
             </div>
           </div>
         </div>
+        <div class="lesson-notes" id="evaluation">
+          <h3>Evaluation</h3>
+          <p>In the screenshot, the four subjects occupy four rows at 390px and one row at 1024px. I made that change with column classes while keeping the reading order the same at both widths.</p>
+          <p>The form comparison also shows a limit of the framework. The classes give the fields consistent spacing and borders, but I still need to provide meaningful labels and decide how to handle invalid entries. For the rest of the portfolio I used custom CSS to control the typography and spacing directly.</p>
+        </div>
       </div>
     </section>
 
@@ -315,7 +318,7 @@ function switchTheme() {
         <header class="section-head">
           <p class="kicker">04 · Reference</p>
           <h2 id="terms-title">Bootstrap classes and components</h2>
-          <p class="section-lede">Use these tables to look up the terms and examples from this chapter.</p>
+          <p class="section-lede">These classes control the grid, spacing and interactive components used in the workshop examples.</p>
         </header>
         <div class="html-reference topic-reference">
           <div class="term-group">
@@ -356,7 +359,7 @@ function switchTheme() {
               <tbody>
                 <tr><th scope="row">CSS custom property</th><td>A variable such as <code>--bs-primary</code> that Bootstrap 5 exposes and that can be overridden to theme components.</td></tr>
                 <tr><th scope="row">Colour mode</th><td>Bootstrap 5.3’s light and dark themes, switched for a subtree with <code>data-bs-theme="light"</code> or <code>"dark"</code>.</td></tr>
-                <tr><th scope="row">Bundle</th><td><code>bootstrap.bundle.min.js</code> — Bootstrap’s JavaScript plugins plus the Popper positioning library in one file.</td></tr>
+                <tr><th scope="row">Bundle</th><td><code>bootstrap.bundle.min.js</code> includes Bootstrap’s JavaScript plugins and the Popper positioning library.</td></tr>
               </tbody>
             </table>
           </div>
@@ -365,17 +368,17 @@ function switchTheme() {
           <details>
             <summary>References and further reading</summary>
             <ul>
-              <li><a href="https://getbootstrap.com/docs/5.3/layout/grid/">Bootstrap grid</a></li>
-              <li><a href="https://getbootstrap.com/docs/5.3/components/modal/">Modal component</a></li>
+              <li>Bootstrap team (n.d.-a). <a href="https://getbootstrap.com/docs/5.3/layout/grid/">Grid system, Bootstrap 5.3</a>. Accessed 17 December 2026.</li>
+              <li>Bootstrap team (n.d.-b). <a href="https://getbootstrap.com/docs/5.3/components/modal/">Modal, Bootstrap 5.3</a>. Accessed 17 December 2026.</li>
             </ul>
           </details>
         </div>
       </div>
     </section>
 
-    <nav class="wrap project-links" aria-label="Project navigation">
+    <nav class="wrap project-links" aria-label="Chapter navigation">
       <a href="css.html" rel="prev" aria-label="Previous page, CSS"><span aria-hidden="true">←</span> CSS</a>
-      <a href="index.html#topics">All projects</a>
+      <a href="index.html#topics">All chapters</a>
       <a href="javascript.html" rel="next" aria-label="Next page, JavaScript">JavaScript <span aria-hidden="true">→</span></a>
     </nav>
   </main>
@@ -383,17 +386,19 @@ function switchTheme() {
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <a class="footer-brand" href="index.html">Deep Bikram Thapa Chhetri</a>
+        <a class="footer-brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri, home">
+          <img class="footer-mark" src="assets/favicon.svg" alt="" aria-hidden="true" width="34" height="34">
+        </a>
         <p class="footer-text">Full-stack development portfolio, built for CET138 Assignment 1 at ISMT College Butwal.</p>
       </div>
       <div>
         <p class="footer-heading">Case studies</p>
         <ul class="footer-links">
-          <li><a href="full-stack.html">01 · Full stack</a></li>
-          <li><a href="html.html">02 · HTML</a></li>
-          <li><a href="css.html">03 · CSS</a></li>
-          <li><a href="bootstrap.html">04 · Bootstrap</a></li>
-          <li><a href="javascript.html">05 · JavaScript</a></li>
+          <li><a href="html.html">01 · HTML</a></li>
+          <li><a href="css.html">02 · CSS</a></li>
+          <li><a href="bootstrap.html">03 · Bootstrap</a></li>
+          <li><a href="javascript.html">04 · JavaScript</a></li>
+          <li><a href="full-stack.html">05 · Full stack</a></li>
         </ul>
       </div>
       <div class="footer-meta">
@@ -401,7 +406,6 @@ function switchTheme() {
         <p><strong>BSc (Hons) Computer Systems Engineering</strong></p>
         <p>ISMT College Butwal · University of Sunderland</p>
         <p>Butwal, Nepal</p>
-        <p><a href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer">github.com/deepbikram ↗</a></p>
       </div>
     </div>
     <div class="wrap footer-base">

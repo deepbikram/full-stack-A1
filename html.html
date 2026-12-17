@@ -6,23 +6,23 @@
   <title>HTML Fundamentals · Deep Bikram Thapa Chhetri</title>
   <meta name="description" content="Explore HTML headings, course registration and a weekly timetable through three interactive examples.">
   <meta name="color-scheme" content="light">
-  <link rel="icon" href="assets/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="icon" href="assets/favicon.ico?v=logo2" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=logo2">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=logo2">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=logo2">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=logo2">
   <meta name="theme-color" content="#121413">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="style.css?v=1b45a47f244f">
-  <script src="main.js?v=016ff9a7a8bb" defer></script>
+  <link rel="stylesheet" href="style.css?v=bc750a4b2b54">
+  <script src="main.js?v=411079a85239" defer></script>
 </head>
 <body class="page page-html" id="top" data-page="html">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header" data-header>
     <div class="wrap header-inner">
-      <a class="brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri — home">
-        <span class="brand-name">Deep Bikram<span class="brand-dot" aria-hidden="true">.</span></span>
+      <a class="brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri, home">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" aria-hidden="true" width="34" height="34">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle aria-label="Open menu">
         <span class="nav-toggle-bars" aria-hidden="true"></span>
@@ -54,12 +54,10 @@
             </ol>
           </nav>
           <h1 id="chapter-title">HTML Fundamentals</h1>
-          <p class="lede">See how I used HTML to organise this portfolio. Try changing a heading, validating a registration form and merging cells in a timetable.</p>
+          <p class="lede">I used HTML to organise this portfolio into chapters. The examples show how headings give a page structure, labels identify form controls and table headers give meaning to individual cells.</p>
         </div>
 
-        <aside class="hero-code" aria-label="HTML document open in an editor">
-          <img src="assets/html-hero.jpg" alt="Close-up of HTML anchor and list markup on a dark screen" width="1260" height="708" loading="eager" fetchpriority="high">
-        </aside>
+        <img class="hero-code" src="assets/html-basics.png" width="2190" height="1404" alt="HTML document with a title, portfolio heading, paragraph and link to the CSS page." fetchpriority="high">
       </div>
     </section>
 
@@ -84,13 +82,13 @@
         </header>
 
         <div class="concept-definitions">
-          <p><strong>Hypertext</strong> is text that contains links to other pages or to sections of the same page. For example, the Demonstration link above takes you straight to the HTML examples.</p>
+          <p><strong>Hypertext</strong> is text that contains links to other pages or to sections of the same page. For example, the Demonstration link leads to the HTML examples.</p>
           <p><strong>A markup language</strong> uses tags to describe what content means. The <code>&lt;h1&gt;</code> tag identifies a main heading, while <code>&lt;p&gt;</code> marks a paragraph.</p>
-          <p><strong>A web page</strong> is a document that a browser displays. HTML provides its structure, CSS controls its appearance, and JavaScript adds interactive behaviour.</p>
+          <p><strong>A web page</strong> is a document that a browser displays. HTML provides its structure, CSS controls its appearance, and JavaScript adds interactive behaviour <a href="https://html.spec.whatwg.org/multipage/">(WHATWG, 2026c)</a>.</p>
         </div>
 
         <div class="html-intro">
-          <h3>Let’s see an example</h3>
+          <h3>Structure of a portfolio page</h3>
           <figure class="html-map">
             <figcaption>HTML structure <a href="assets/html-structure.png">Enlarge ↗</a></figcaption>
             <a class="map-image" href="assets/html-structure.png" aria-label="Open the HTML structure diagram at full size">
@@ -123,7 +121,7 @@
         <div class="html-step">
           <div>
             <h3>Semantic HTML and page structure</h3>
-            <p>I grouped the chapter links in <code>&lt;nav&gt;</code> and placed the lesson in <code>&lt;main&gt;</code>. These landmarks let screen reader users move directly to the navigation or the main content.</p>
+            <p>I grouped the chapter links in <code>&lt;nav&gt;</code> and placed the chapter content in <code>&lt;main&gt;</code>. These landmarks let screen reader users move directly to the navigation or the main content.</p>
             <p>The headings describe the page outline. I used <code>h1</code> for the page title, <code>h2</code> for each section and <code>h3</code> for topics within a section.</p>
           </div>
           <div class="snippet-shot">
@@ -143,7 +141,7 @@
         <div class="html-step">
           <div>
             <h3>HTML forms and user input</h3>
-            <p>Each field in the <a href="#lab-booking">course registration form</a> has a visible label. I matched the label’s <code>for</code> attribute to the input’s <code>id</code> so clicking “Email address” focuses the field.</p>
+            <p>Each field in the <a href="#lab-booking">course registration form</a> has a visible label. I matched the label’s <code>for</code> attribute to the input’s <code>id</code> so clicking “Email address” focuses the field <a href="https://html.spec.whatwg.org/multipage/forms.html">(WHATWG, 2026b)</a>.</p>
             <p>The <code>name</code> attribute identifies the field in the form data. Here, <code>name="email"</code> lets the confirmation script retrieve the address, while <code>autocomplete="email"</code> helps the browser suggest a saved address.</p>
           </div>
           <div class="snippet-shot">
@@ -184,7 +182,7 @@
         <div class="html-step">
           <div>
             <h3>HTML tables and data organisation</h3>
-            <p>The <code>caption</code> names the table “Workshop sessions”. Header cells identify the session and the quantity, so a reader can interpret <strong>12</strong> as the number of seats for HTML forms.</p>
+            <p>The <code>caption</code> names the table “Workshop sessions”. Header cells identify the session and the quantity, so a reader can interpret <strong>12</strong> as the number of seats for HTML forms <a href="https://html.spec.whatwg.org/multipage/tables.html">(WHATWG, 2026d)</a>.</p>
             <p>I used <code>scope="row"</code> for session names and <code>scope="col"</code> for column headings. These associations help screen readers announce the context of a cell. <a href="#lab-tables">View the class timetable</a>.</p>
           </div>
           <div class="snippet-shot">
@@ -286,7 +284,7 @@
                   </form>
                   <div id="confirmation" hidden>
                     <h4 tabindex="-1">Form submitted successfully</h4>
-                    <p>This demo keeps your details on this page. No registration was sent.</p>
+                    <p>Your details remain in this browser. No registration has been sent.</p>
                     <dl>
                       <dt>Full name</dt><dd id="nameResult"></dd>
                       <dt>Email address</dt><dd id="emailResult"></dd>
@@ -366,6 +364,11 @@
             </div>
           </div>
         </div>
+        <div class="lesson-notes" id="evaluation">
+          <h3>Evaluation</h3>
+          <p>Clicking “Email address” moves the cursor into the field. That behaviour depends on matching the label’s <code>for</code> attribute to the input’s <code>id</code>. Placing the words beside the field would give a similar appearance without creating the same association.</p>
+          <p>In the validation stage, the browser flags an empty required field or an incomplete email address. It cannot establish who owns the address. A registration service would need to check submissions on the server and verify ownership separately.</p>
+        </div>
       </div>
     </section>
 
@@ -389,9 +392,9 @@
                 <tbody>
                   <tr><th scope="row"><code>&lt;title&gt;</code></th> <td>Names the page in the browser tab</td> <td>Inside the head of each page</td></tr>
                   <tr><th scope="row"><code>&lt;header&gt;</code></th> <td>Introduces a page or section</td> <td>At the top of a portfolio, around the name and logo</td></tr>
-                  <tr><th scope="row"><code>&lt;nav&gt;</code></th> <td>Groups navigation links</td> <td>In the menu linking to each lesson</td></tr>
-                  <tr><th scope="row"><code>&lt;main&gt;</code></th> <td>Contains the main content</td> <td>Around the lesson and its exercises</td></tr>
-                  <tr><th scope="row"><code>&lt;section&gt;</code></th> <td>Groups content on one topic</td> <td>Around a demo and its instructions</td></tr>
+                  <tr><th scope="row"><code>&lt;nav&gt;</code></th> <td>Groups navigation links</td> <td>In the menu linking to each chapter</td></tr>
+                  <tr><th scope="row"><code>&lt;main&gt;</code></th> <td>Contains the main content</td> <td>Around the chapter and its exercises</td></tr>
+                  <tr><th scope="row"><code>&lt;section&gt;</code></th> <td>Groups content on one topic</td> <td>Around a demonstration and its instructions</td></tr>
                   <tr><th scope="row"><code>&lt;footer&gt;</code></th> <td>Provides closing information</td> <td>At the end of a page, around contact details</td></tr>
                 </tbody>
               </table>
@@ -403,11 +406,11 @@
                   <tr><th scope="col">Tag</th><th scope="col">What it does</th><th scope="col">Where to use it</th></tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row"><code>&lt;h1&gt;</code></th> <td>Marks the top-level heading</td> <td>For the title of a lesson</td></tr>
-                  <tr><th scope="row"><code>&lt;h2&gt;</code></th> <td>Marks a second-level heading</td> <td>For a topic within the lesson</td></tr>
+                  <tr><th scope="row"><code>&lt;h1&gt;</code></th> <td>Marks the top-level heading</td> <td>For the title of a chapter</td></tr>
+                  <tr><th scope="row"><code>&lt;h2&gt;</code></th> <td>Marks a second-level heading</td> <td>For a topic within the chapter</td></tr>
                   <tr><th scope="row"><code>&lt;p&gt;</code></th> <td>Defines a paragraph</td> <td>For the introduction below a heading</td></tr>
                   <tr><th scope="row"><code>&lt;a&gt;</code></th> <td>Creates a link with <code>href</code></td> <td>In a contents list linking to a section</td></tr>
-                  <tr><th scope="row"><code>&lt;img&gt;</code></th> <td>Embeds an image</td> <td>For a project screenshot with descriptive <code>alt</code> text</td></tr>
+                  <tr><th scope="row"><code>&lt;img&gt;</code></th> <td>Embeds an image</td> <td>For a screenshot with descriptive <code>alt</code> text</td></tr>
                   <tr><th scope="row"><code>&lt;ul&gt;</code></th> <td>Groups items when order does not matter</td> <td>For a list of skills</td></tr>
                   <tr><th scope="row"><code>&lt;ol&gt;</code></th> <td>Groups items in a specific order</td> <td>For step-by-step instructions</td></tr>
                   <tr><th scope="row"><code>&lt;li&gt;</code></th> <td>Marks one list item</td> <td>Inside a list, for each skill or step</td></tr>
@@ -457,10 +460,10 @@
           <details>
             <summary>References and further reading</summary>
             <ul>
-              <li><a href="https://html.spec.whatwg.org/multipage/">WHATWG HTML Living Standard</a></li>
-              <li><a href="https://html.spec.whatwg.org/multipage/semantics.html">Document metadata and titles</a></li>
-              <li><a href="https://html.spec.whatwg.org/multipage/forms.html">Forms, labels and controls</a></li>
-              <li><a href="https://html.spec.whatwg.org/multipage/tables.html">Tables, captions and headers</a></li>
+              <li>WHATWG (2026a). <a href="https://html.spec.whatwg.org/multipage/semantics.html">Document metadata</a>. Accessed 17 December 2026.</li>
+              <li>WHATWG (2026b). <a href="https://html.spec.whatwg.org/multipage/forms.html">Forms</a>. Accessed 17 December 2026.</li>
+              <li>WHATWG (2026c). <a href="https://html.spec.whatwg.org/multipage/">HTML Living Standard</a>. Accessed 17 December 2026.</li>
+              <li>WHATWG (2026d). <a href="https://html.spec.whatwg.org/multipage/tables.html">Tabular data</a>. Accessed 17 December 2026.</li>
             </ul>
           </details>
         </div>
@@ -468,27 +471,29 @@
     </section>
 
 
-    <nav class="wrap project-links" aria-label="Project navigation">
-      <a href="full-stack.html" rel="prev" aria-label="Previous project, Full stack"><span aria-hidden="true">←</span> Full stack</a>
-      <a href="index.html#topics">All projects</a>
-      <a href="css.html" rel="next" aria-label="Next project, CSS">CSS <span aria-hidden="true">→</span></a>
+    <nav class="wrap project-links" aria-label="Chapter navigation">
+      <a href="index.html" rel="prev" aria-label="Previous page, Home"><span aria-hidden="true">←</span> Home</a>
+      <a href="index.html#topics">All chapters</a>
+      <a href="css.html" rel="next" aria-label="Next page, CSS">CSS <span aria-hidden="true">→</span></a>
     </nav>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <a class="footer-brand" href="index.html">Deep Bikram Thapa Chhetri</a>
+        <a class="footer-brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri, home">
+          <img class="footer-mark" src="assets/favicon.svg" alt="" aria-hidden="true" width="34" height="34">
+        </a>
         <p class="footer-text">Full-stack development portfolio, built for CET138 Assignment 1 at ISMT College Butwal.</p>
       </div>
       <div>
         <p class="footer-heading">Case studies</p>
         <ul class="footer-links">
-          <li><a href="full-stack.html">01 · Full stack</a></li>
-          <li><a href="html.html">02 · HTML</a></li>
-          <li><a href="css.html">03 · CSS</a></li>
-          <li><a href="bootstrap.html">04 · Bootstrap</a></li>
-          <li><a href="javascript.html">05 · JavaScript</a></li>
+          <li><a href="html.html">01 · HTML</a></li>
+          <li><a href="css.html">02 · CSS</a></li>
+          <li><a href="bootstrap.html">03 · Bootstrap</a></li>
+          <li><a href="javascript.html">04 · JavaScript</a></li>
+          <li><a href="full-stack.html">05 · Full stack</a></li>
         </ul>
       </div>
       <div class="footer-meta">
@@ -496,7 +501,6 @@
         <p><strong>BSc (Hons) Computer Systems Engineering</strong></p>
         <p>ISMT College Butwal · University of Sunderland</p>
         <p>Butwal, Nepal</p>
-        <p><a href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer">github.com/deepbikram ↗</a></p>
       </div>
     </div>
     <div class="wrap footer-base">

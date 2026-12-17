@@ -4,25 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CSS Fundamentals · Deep Bikram Thapa Chhetri</title>
-  <meta name="description" content="Explore CSS through four examples including a box model calculator, a selector colour demo, a Flexbox versus Grid playground and a live design-token editor.">
+  <meta name="description" content="Four interactive examples illustrate the CSS box model, selector specificity, Flexbox, Grid and custom properties.">
   <meta name="color-scheme" content="light">
-  <link rel="icon" href="assets/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="icon" href="assets/favicon.ico?v=logo2" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=logo2">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=logo2">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=logo2">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=logo2">
   <meta name="theme-color" content="#121413">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="style.css?v=1b45a47f244f">
-  <script src="main.js?v=016ff9a7a8bb" defer></script>
+  <link rel="stylesheet" href="style.css?v=bc750a4b2b54">
+  <script src="main.js?v=30a8e20ca44c" defer></script>
 </head>
 <body class="page page-css" id="top" data-page="css">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header" data-header>
     <div class="wrap header-inner">
-      <a class="brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri — home">
-        <span class="brand-name">Deep Bikram<span class="brand-dot" aria-hidden="true">.</span></span>
+      <a class="brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri, home">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" aria-hidden="true" width="34" height="34">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle aria-label="Open menu">
         <span class="nav-toggle-bars" aria-hidden="true"></span>
@@ -54,11 +54,9 @@
             </ol>
           </nav>
           <h1 id="chapter-title">CSS Fundamentals</h1>
-          <p class="lede">Change the size of a box, compare competing rules and see how the same cards fit into different layouts.</p>
+          <p class="lede">A small change to a CSS rule can alter the layout of an entire page. I examine how the browser resolves competing rules and calculates a box’s width, then compare two ways of arranging the same cards.</p>
         </div>
-        <aside class="hero-code chapter-sample" aria-label="CSS example">
-          <img src="assets/css-hero.png" width="1866" height="1008" alt="Code for a responsive gallery" fetchpriority="high">
-        </aside>
+        <img class="hero-code" src="assets/css-box-model.png" width="1232" height="856" alt="Chrome DevTools shows 160 × 18 pixels of content with 16px padding, a 4px border and 10px margin." fetchpriority="high">
       </div>
     </section>
 
@@ -83,10 +81,10 @@
         <div class="concept-definitions">
           <p>A <strong>selector</strong> chooses what to style. The selector <code>.notice</code> matches any element with the class <code>notice</code>.</p>
           <p>A <strong>declaration</strong> pairs a property with a value. For example, <code>padding: 16px</code> adds space inside the notice on every side.</p>
-          <p>The <strong>cascade</strong> decides which declaration applies when several rules set the same property.</p>
+          <p>The <strong>cascade</strong> determines which declaration applies when several rules set the same property <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference">(MDN contributors, 2025a)</a>.</p>
         </div>
         <div class="html-intro">
-          <h3>Let’s see an example</h3>
+          <h3>Styling a notice</h3>
           <figure class="html-map snippet-shot">
             <figcaption>CSS rule <a href="assets/css-0.png">Enlarge ↗</a></figcaption>
             <a class="map-image" href="assets/css-0.png" aria-label="Enlarge style.css screenshot">
@@ -120,7 +118,7 @@
         <div class="html-step">
           <div>
             <h3>How wide is a 200px box?</h3>
-            <p>With <code>border-box</code>, the padding and border fit inside the declared width. Subtract 32px of padding and 8px of border to get 160px of content.</p>
+            <p>With <code>border-box</code>, the padding and border fit inside the declared width. Subtract 32px of padding and 8px of border to get 160px of content <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model">(MDN contributors, 2025b)</a>.</p>
             <p>Change to <code>content-box</code> and the content alone is 200px wide. The border now spans 240px. The margin stays outside in both cases.</p>
           </div>
           <div class="snippet-shot">
@@ -184,7 +182,7 @@
           <div>
             <h3>How can several controls share a style?</h3>
             <p>Custom properties give reusable values a name. The button inherits <code>--accent</code> and <code>--radius</code> from its container.</p>
-            <p>Changing either value on the container updates every descendant that uses it. The last example lets you try different colours and corner sizes.</p>
+            <p>Changing either value on the container updates every descendant that uses it. I used this approach to keep the controls consistent when the accent colour or corner radius changes.</p>
           </div>
           <div class="snippet-shot">
             <a class="map-image" href="assets/css-4.png" aria-label="Enlarge theme.css screenshot">
@@ -210,7 +208,7 @@
         <header class="section-head">
           <p class="kicker">03 · Demonstration</p>
           <h2 id="demo-title">How does the browser apply CSS?</h2>
-          <p class="section-lede">Change a CSS value and see how the browser renders it.</p>
+          <p class="section-lede">Adjust one value at a time and compare the result with the corresponding CSS rule.</p>
         </header>
         <div class="lab-stack">
           <!-- Lab 01: Box model -->
@@ -294,7 +292,7 @@
             <div class="lab-head">
               <p class="lab-eyebrow">Example 03</p>
               <h3>Flexbox and Grid</h3>
-              <p>Switch layouts to see where Bootstrap lands and how much space it takes up.</p>
+              <p>Compare the position and width of the fourth item, labelled Bootstrap, in each layout.</p>
             </div>
             <div class="lab-body">
               <div class="layout-grid">
@@ -338,7 +336,7 @@
                       <span class="tp-dot" aria-hidden="true"></span>
                     </div>
                     <h4 class="tp-title">Accessible by default</h4>
-                    <p class="tp-text">One set of custom properties drives colour, shape and type. Change a token and every component updates with it.</p>
+                    <p class="tp-text">The heading and buttons share custom properties. Changing a value updates the elements that use it.</p>
                     <label class="tp-label" for="tpInput">Email address</label>
                     <input class="tp-input" id="tpInput" type="email" placeholder="ada@example.com">
                     <div class="tp-actions">
@@ -369,7 +367,7 @@
                   </div>
 
                   <dl class="token-readout" aria-live="polite">
-                    <div><dt>Accent on paper</dt><dd id="tpContrast">—</dd></div>
+                    <div><dt>Accent contrast</dt><dd id="tpContrast">Pending</dd></div>
                     <div><dt>Radius token</dt><dd id="tpRadiusReadout">14 px</dd></div>
                     <div><dt>Type scale</dt><dd id="tpScaleReadout">1.00</dd></div>
                   </dl>
@@ -381,6 +379,11 @@
             </div>
           </div>
         </div>
+        <div class="lesson-notes" id="evaluation">
+          <h3>Evaluation</h3>
+          <p>With a declared width of 200px, the example leaves 160px for content after padding and borders. I chose <code>border-box</code> because it keeps the outer width of the card predictable when I adjust the padding.</p>
+          <p>The difference between Flexbox and Grid is clearest when the fourth card wraps. A flexible item can fill the remaining row, whereas a grid item stays aligned with the column above it. I prefer Flexbox for controls that can wrap and Grid for cards that need to line up across rows.</p>
+        </div>
       </div>
     </section>
 
@@ -389,7 +392,7 @@
         <header class="section-head">
           <p class="kicker">04 · Reference</p>
           <h2 id="terms-title">CSS properties and selectors</h2>
-          <p class="section-lede">Use these tables to look up the terms and examples from this chapter.</p>
+          <p class="section-lede">The examples distinguish the size of a box from the rules that determine its appearance and position.</p>
         </header>
         <div class="html-reference topic-reference">
           <div class="term-group">
@@ -401,7 +404,7 @@
               <tbody>
                 <tr><th scope="row">Selector</th><td>The part of a rule that chooses which elements to style, e.g. <code>.card</code>, <code>#main</code>, <code>a:hover</code> or <code>[aria-invalid="true"]</code>.</td></tr>
                 <tr><th scope="row">Declaration</th><td>A single <code>property: value;</code> pair inside a rule’s braces.</td></tr>
-                <tr><th scope="row">Specificity</th><td>A score based on the selector types used: inline styles, IDs, classes/attributes/pseudo-classes, and elements/pseudo-elements.</td></tr>
+                <tr><th scope="row">Specificity</th><td>The weight of a selector. The browser compares counts of IDs first, then classes, attributes and pseudo-classes, then element names and pseudo-elements.</td></tr>
                 <tr><th scope="row">Cascade</th><td>The algorithm that combines origin and importance, specificity and source order to decide which declaration wins.</td></tr>
                 <tr><th scope="row">Inheritance</th><td>How certain properties (mostly text-related) flow from a parent element to its children unless the child has its own rule.</td></tr>
               </tbody>
@@ -441,17 +444,17 @@
           <details>
             <summary>References and further reading</summary>
             <ul>
-              <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics">CSS styling basics</a></li>
-              <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference">CSS reference</a></li>
+              <li>MDN contributors (2025a). <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference">CSS reference</a>. Accessed 17 December 2026.</li>
+              <li>MDN contributors (2025b). <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model">The box model</a>. Accessed 17 December 2026.</li>
             </ul>
           </details>
         </div>
       </div>
     </section>
 
-    <nav class="wrap project-links" aria-label="Project navigation">
+    <nav class="wrap project-links" aria-label="Chapter navigation">
       <a href="html.html" rel="prev" aria-label="Previous page, HTML"><span aria-hidden="true">←</span> HTML</a>
-      <a href="index.html#topics">All projects</a>
+      <a href="index.html#topics">All chapters</a>
       <a href="bootstrap.html" rel="next" aria-label="Next page, Bootstrap">Bootstrap <span aria-hidden="true">→</span></a>
     </nav>
   </main>
@@ -459,17 +462,19 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <a class="footer-brand" href="index.html">Deep Bikram Thapa Chhetri</a>
+        <a class="footer-brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri, home">
+          <img class="footer-mark" src="assets/favicon.svg" alt="" aria-hidden="true" width="34" height="34">
+        </a>
         <p class="footer-text">Full-stack development portfolio, built for CET138 Assignment 1 at ISMT College Butwal.</p>
       </div>
       <div>
         <p class="footer-heading">Case studies</p>
         <ul class="footer-links">
-          <li><a href="full-stack.html">01 · Full stack</a></li>
-          <li><a href="html.html">02 · HTML</a></li>
-          <li><a href="css.html">03 · CSS</a></li>
-          <li><a href="bootstrap.html">04 · Bootstrap</a></li>
-          <li><a href="javascript.html">05 · JavaScript</a></li>
+          <li><a href="html.html">01 · HTML</a></li>
+          <li><a href="css.html">02 · CSS</a></li>
+          <li><a href="bootstrap.html">03 · Bootstrap</a></li>
+          <li><a href="javascript.html">04 · JavaScript</a></li>
+          <li><a href="full-stack.html">05 · Full stack</a></li>
         </ul>
       </div>
       <div class="footer-meta">
@@ -477,7 +482,6 @@
         <p><strong>BSc (Hons) Computer Systems Engineering</strong></p>
         <p>ISMT College Butwal · University of Sunderland</p>
         <p>Butwal, Nepal</p>
-        <p><a href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer">github.com/deepbikram ↗</a></p>
       </div>
     </div>
     <div class="wrap footer-base">

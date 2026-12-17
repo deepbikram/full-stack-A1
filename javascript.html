@@ -6,23 +6,23 @@
   <title>JavaScript Fundamentals · Deep Bikram Thapa Chhetri</title>
   <meta name="description" content="Use JavaScript to update a heading, validate a form and calculate a shopping cart total.">
   <meta name="color-scheme" content="light">
-  <link rel="icon" href="assets/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="icon" href="assets/favicon.ico?v=logo2" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=logo2">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=logo2">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png?v=logo2">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=logo2">
   <meta name="theme-color" content="#121413">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="style.css?v=1b45a47f244f">
-  <script src="main.js?v=016ff9a7a8bb" defer></script>
+  <link rel="stylesheet" href="style.css?v=bc750a4b2b54">
+  <script src="main.js?v=30a8e20ca44c" defer></script>
 </head>
 <body class="page page-javascript" id="top" data-page="javascript">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header" data-header>
     <div class="wrap header-inner">
-      <a class="brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri — home">
-        <span class="brand-name">Deep Bikram<span class="brand-dot" aria-hidden="true">.</span></span>
+      <a class="brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri, home">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" aria-hidden="true" width="34" height="34">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle aria-label="Open menu">
         <span class="nav-toggle-bars" aria-hidden="true"></span>
@@ -54,11 +54,9 @@
             </ol>
           </nav>
           <h1 id="chapter-title">JavaScript Fundamentals</h1>
-          <p class="lede">See how JavaScript responds to clicks, checks form entries and updates a shopping cart total.</p>
+          <p class="lede">When a customer changes a quantity, the shopping cart needs to display the new total. I use this example to explain how JavaScript handles a click, updates data and changes what appears on the page.</p>
         </div>
-        <aside class="hero-code chapter-sample" aria-label="JavaScript example">
-          <img src="assets/javascript-hero.png" width="1866" height="1008" alt="Code for filtering unfinished tasks" fetchpriority="high">
-        </aside>
+        <img class="hero-code" src="assets/javascript-console.png" width="1179" height="792" alt="Chrome Console shows button.click() increasing the completed task count from 0 to 1." fetchpriority="high">
       </div>
     </section>
 
@@ -82,11 +80,11 @@
         </header>
         <div class="concept-definitions">
           <p>A <strong>variable</strong> stores a value. In the counter below, <code>completed</code> starts at zero and increases with each click.</p>
-          <p>An <strong>event listener</strong> runs a function when something happens, such as a visitor clicking a button.</p>
+          <p>An <strong>event listener</strong> runs a function when something happens, such as a visitor clicking a button <a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener">(MDN contributors, 2026b)</a>.</p>
           <p>The <strong>Document Object Model (DOM)</strong> represents the page as objects. Updating a button’s <code>textContent</code> changes its label on screen.</p>
         </div>
         <div class="html-intro">
-          <h3>Let’s see an example</h3>
+          <h3>Counting completed tasks</h3>
           <figure class="html-map snippet-shot">
             <figcaption>JavaScript code <a href="assets/javascript-0.png">Enlarge ↗</a></figcaption>
             <a class="map-image" href="assets/javascript-0.png" aria-label="Enlarge count.js screenshot">
@@ -115,86 +113,81 @@ button.addEventListener("click", () =&gt; {
         <header class="section-head">
           <p class="kicker">02 · Implementation</p>
           <h2 id="how-title">How do web pages become interactive?</h2>
-          <p class="section-lede">These snippets use a revision planner to show how <strong>event listeners</strong> connect a click to a change in data. The shopping cart below uses the same approach to update quantities.</p>
+          <p class="section-lede">The shopping cart uses the same principle as the counter. A click changes a value, then JavaScript updates the page. The following extracts focus on the cart logic and omit the code that highlights the examples.</p>
         </header>
         <div class="html-step">
           <div>
-            <h3>How does the planner represent a task?</h3>
-            <p>Each task is an object with an ID, a description and a completion flag. The planner stores these objects in an array.</p>
-            <p>The ID distinguishes tasks with the same description. Ticking a checkbox changes the corresponding <code>done</code> value.</p>
+            <h3>How does the cart store each item?</h3>
+            <p>I used an array to keep the items in order. Each object holds a product name, a unit price in pounds and a quantity. The two pencil sets share one entry because they have the same price.</p>
+            <p>Keeping the unit price separate from the quantity means I can change the number of sets without changing the price of a single set.</p>
           </div>
           <div class="snippet-shot">
-            <a class="map-image" href="assets/javascript-1.png" aria-label="Enlarge task.js screenshot">
-              <img src="assets/javascript-1.png" width="1866" height="756" loading="lazy" alt="task.js in VS Code">
+            <a class="map-image" href="assets/cart-items.png" aria-label="Enlarge items.js screenshot">
+              <img src="assets/cart-items.png" width="2388" height="648" loading="lazy" alt="items.js in VS Code">
             </a>
-            <pre class="snippet-text"><code>const task = {
-  id: "task-1",
-  text: "Revise the box model",
-  done: false
-};
-
-const tasks = [task];
-task.done = true;</code></pre>
+            <pre class="snippet-text"><code>let cart = [
+  { name: 'Notebook', price: 6, qty: 1 },
+  { name: 'Pencil set', price: 3, qty: 2 }
+];</code></pre>
           </div>
         </div>
         <div class="html-step">
           <div>
-            <h3>How does a task appear on the page?</h3>
-            <p>The planner rebuilds the visible list when a task changes. This simplified loop creates one list item per task.</p>
-            <p>Using <code>textContent</code> keeps the description as plain text. A task called “Review &lt;h1&gt;” displays the tag exactly as typed.</p>
+            <h3>What happens when the quantity changes?</h3>
+            <p>I assigned a click handler to each quantity button. The plus button passes <code>1</code> to <code>change()</code> and the minus button passes <code>-1</code>. Both handlers refer to the item in their own row.</p>
+            <p>I disabled the minus button at one and used <code>Math.max()</code> to enforce the same minimum in the function. Removing an item is a separate action.</p>
           </div>
           <div class="snippet-shot">
-            <a class="map-image" href="assets/javascript-2.png" aria-label="Enlarge render.js screenshot">
-              <img src="assets/javascript-2.png" width="1866" height="756" loading="lazy" alt="render.js in VS Code">
+            <a class="map-image" href="assets/cart-quantity.png" aria-label="Enlarge quantity.js screenshot">
+              <img src="assets/cart-quantity.png" width="2388" height="1188" loading="lazy" alt="quantity.js in VS Code">
             </a>
-            <pre class="snippet-text"><code>const list = document.querySelector("#taskList");
-list.replaceChildren();
+            <pre class="snippet-text"><code>function change(item, amount) {
+  item.qty = Math.max(1, item.qty + amount);
+  render();
+}
 
-for (const task of tasks) {
-  const item = document.createElement("li");
-  item.textContent = task.text;
-  list.append(item);
+// Inside the loop for each row
+minus.disabled = item.qty === 1;
+minus.onclick = () =&gt; change(item, -1);
+plus.onclick = () =&gt; change(item, 1);</code></pre>
+          </div>
+        </div>
+        <div class="html-step">
+          <div>
+            <h3>How is the total calculated?</h3>
+            <p>For each item, I multiply the unit price by the quantity. The <code>reduce()</code> method adds each result to a running sum, starting at zero <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce">(MDN contributors, 2026a)</a>.</p>
+            <p>I calculate the total from the array each time the cart changes. Storing a second, separate total would mean updating it after every addition or removal.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/cart-total.png" aria-label="Enlarge total.js screenshot">
+              <img src="assets/cart-total.png" width="2388" height="864" loading="lazy" alt="total.js in VS Code">
+            </a>
+            <pre class="snippet-text"><code>function total() {
+  return cart.reduce(
+    (sum, item) =&gt; sum + item.price * item.qty,
+    0
+  );
 }</code></pre>
           </div>
         </div>
         <div class="html-step">
           <div>
-            <h3>Why do tasks survive a reload?</h3>
-            <p>Browser storage holds strings. <code>JSON.stringify()</code> converts the array to text and <code>JSON.parse()</code> reconstructs it on the next visit.</p>
-            <p>A planner should also check the saved data and handle unavailable storage. Saved tasks stay in this browser and do not sync between devices.</p>
+            <h3>How does the page reflect a removal?</h3>
+            <p>The <code>filter()</code> method creates a new array that excludes the selected item. I then call <code>render()</code> to rebuild the visible rows and update the total.</p>
+            <p>The <code>output</code> element displays the result to two decimal places. I use <code>textContent</code> to change the text while leaving the surrounding page in place.</p>
           </div>
           <div class="snippet-shot">
-            <a class="map-image" href="assets/javascript-3.png" aria-label="Enlarge storage.js screenshot">
-              <img src="assets/javascript-3.png" width="1866" height="588" loading="lazy" alt="storage.js in VS Code">
+            <a class="map-image" href="assets/cart-render.png" aria-label="Enlarge render.js screenshot">
+              <img src="assets/cart-render.png" width="2388" height="1080" loading="lazy" alt="render.js in VS Code">
             </a>
-            <pre class="snippet-text"><code>const key = "cet138.planner.v1";
-localStorage.setItem(key, JSON.stringify(tasks));
+            <pre class="snippet-text"><code>function remove(item) {
+  cart = cart.filter(row =&gt; row !== item);
+  render();
+}
 
-// On the next visit
-const saved = localStorage.getItem(key);
-const restored = saved ? JSON.parse(saved) : [];</code></pre>
-          </div>
-        </div>
-        <div class="html-step">
-          <div>
-            <h3>Which listener runs first?</h3>
-            <p>The final <code>true</code> registers a capture listener. When the nested button is clicked, the outer listener runs before the button’s own listener.</p>
-            <p>Remove that argument and the outer listener runs as the event bubbles back up.</p>
-          </div>
-          <div class="snippet-shot">
-            <a class="map-image" href="assets/javascript-4.png" aria-label="Enlarge events.js screenshot">
-              <img src="assets/javascript-4.png" width="1866" height="924" loading="lazy" alt="events.js in VS Code">
-            </a>
-            <pre class="snippet-text"><code>const outer = document.querySelector(".outer");
-const button = outer.querySelector("button");
-
-outer.addEventListener("click", () =&gt; {
-  console.log("Outer");
-}, true);
-
-button.addEventListener("click", () =&gt; {
-  console.log("Button");
-});</code></pre>
+// Inside render()
+const output = basket.querySelector('output');
+output.textContent = '£' + total().toFixed(2);</code></pre>
           </div>
         </div>
       </div>
@@ -211,7 +204,7 @@ button.addEventListener("click", () =&gt; {
             <div class="lab-head">
               <p class="lab-eyebrow">Example 01</p>
               <h3>DOM manipulation</h3>
-              <p>Change the heading, then hide and show it to see which changes the browser remembers.</p>
+              <p>Edit the heading, then hide and show it. Check whether its text and colour are preserved.</p>
             </div>
 
             <div class="heading-pair">
@@ -232,7 +225,7 @@ button.addEventListener("click", () =&gt; {
             <div class="lab-head">
               <p class="lab-eyebrow">Example 02</p>
               <h3>Form validation</h3>
-              <p>Try an empty name or an incomplete email address. Correct each field and submit again.</p>
+              <p>Leave the name blank or enter an incomplete email address. Correct the error and submit again. This example checks the entries locally and does not create an account.</p>
             </div>
 
             <div class="heading-pair">
@@ -279,6 +272,11 @@ button.addEventListener("click", () =&gt; {
             </div>
           </article>
         </div>
+        <div class="lesson-notes" id="evaluation">
+          <h3>Evaluation</h3>
+          <p>The cart starts at £12 for one notebook at £6 and two pencil sets at £3 each. Increasing the notebook quantity to two raises the total to £18. Removing every item leaves an empty array. The initial value I supplied to <code>reduce()</code> then gives a total of £0.00.</p>
+          <p>The cart keeps its data in memory, so reloading the page restores the sample items. This makes the example easy to repeat. In a shop, a customer would expect the cart to persist, and the server would need to confirm prices before taking payment.</p>
+        </div>
       </div>
     </section>
 
@@ -287,7 +285,7 @@ button.addEventListener("click", () =&gt; {
         <header class="section-head">
           <p class="kicker">04 · Reference</p>
           <h2 id="terms-title">JavaScript syntax and browser storage</h2>
-          <p class="section-lede">Use these tables to look up the terms and examples from this chapter.</p>
+          <p class="section-lede">The examples cover values, array methods and browser APIs, including the methods used in the shopping cart.</p>
         </header>
         <div class="html-reference topic-reference">
           <div class="term-group">
@@ -313,9 +311,9 @@ button.addEventListener("click", () =&gt; {
             </thead>
               <tbody>
                 <tr><th scope="row"><code>map</code></th><td><code>nums.map((n) =&gt; n * 10)</code></td><td>Returns a new array with the same length, each item transformed.</td></tr>
-                <tr><th scope="row"><code>filter</code></th><td><code>tasks.filter((t) =&gt; !t.done)</code></td><td>Returns a new array containing only the items that pass a test.</td></tr>
-                <tr><th scope="row"><code>find</code></th><td><code>tasks.find((t) =&gt; t.id === id)</code></td><td>Returns the first matching item, or <code>undefined</code> if none match.</td></tr>
-                <tr><th scope="row"><code>reduce</code></th><td><code>nums.reduce((sum, n) =&gt; sum + n, 0)</code></td><td>Combines all items into one value — a total, an object or a string.</td></tr>
+                <tr><th scope="row"><code>filter</code></th><td><code>cart.filter(item =&gt; item.qty &gt; 1)</code></td><td>Returns a new array containing only the items that pass a test.</td></tr>
+                <tr><th scope="row"><code>find</code></th><td><code>cart.find(item =&gt; item.name === name)</code></td><td>Returns the first matching item, or <code>undefined</code> if none match.</td></tr>
+                <tr><th scope="row"><code>reduce</code></th><td><code>nums.reduce((sum, n) =&gt; sum + n, 0)</code></td><td>Combines the items into a single value, such as the total cost of a cart.</td></tr>
                 <tr><th scope="row">Spread</th><td><code>[...topics, 'CSS']</code></td><td>Copies an array or object into a new one; useful for updates without mutation.</td></tr>
                 <tr><th scope="row">Destructuring</th><td><code>const { name, done } = task;</code></td><td>Unpacks properties from an object or items from an array into variables.</td></tr>
                 <tr><th scope="row">Optional chaining</th><td><code>user?.profile?.name</code></td><td>Returns <code>undefined</code> instead of throwing if a value along the chain is missing.</td></tr>
@@ -329,10 +327,10 @@ button.addEventListener("click", () =&gt; {
               <tr><th scope="col">Concept</th><th scope="col">Example</th><th scope="col">What it does</th></tr>
             </thead>
               <tbody>
-                <tr><th scope="row">JSON</th><td><code>JSON.stringify(tasks)</code> / <code>JSON.parse(text)</code></td><td>Converts data to a JSON string and back — needed for storage and APIs.</td></tr>
+                <tr><th scope="row">JSON</th><td><code>JSON.stringify(cart)</code> / <code>JSON.parse(text)</code></td><td>Converts data to JSON text and parses it back into a JavaScript value.</td></tr>
                 <tr><th scope="row"><code>try / catch</code></th><td><code>try { … } catch (error) { … }</code></td><td>Handles errors thrown at runtime so the rest of the page keeps working.</td></tr>
                 <tr><th scope="row"><code>async / await</code></th><td><code>const res = await fetch(url);</code></td><td>Waits for a Promise inside an async function without blocking the page.</td></tr>
-                <tr><th scope="row"><code>localStorage</code></th><td><code>localStorage.setItem(key, JSON.stringify(tasks))</code></td><td>Saves string data in the browser that persists across reloads and visits.</td></tr>
+                <tr><th scope="row"><code>localStorage</code></th><td><code>localStorage.setItem(key, JSON.stringify(cart))</code></td><td>Saves string data in the browser that persists across reloads and visits.</td></tr>
               </tbody>
             </table>
           </div>
@@ -341,35 +339,37 @@ button.addEventListener("click", () =&gt; {
           <details>
             <summary>References and further reading</summary>
             <ul>
-              <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">JavaScript guide</a></li>
-              <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling">Event bubbling</a></li>
+              <li>MDN contributors (2026a). <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce">Array.prototype.reduce()</a>. Accessed 17 December 2026.</li>
+              <li>MDN contributors (2026b). <a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener">EventTarget: addEventListener()</a>. Accessed 17 December 2026.</li>
             </ul>
           </details>
         </div>
       </div>
     </section>
 
-    <nav class="wrap project-links" aria-label="Project navigation">
+    <nav class="wrap project-links" aria-label="Chapter navigation">
       <a href="bootstrap.html" rel="prev" aria-label="Previous page, Bootstrap"><span aria-hidden="true">←</span> Bootstrap</a>
-      <a href="index.html#topics">All projects</a>
-      <a href="index.html" rel="next" aria-label="Next page, Home">Home <span aria-hidden="true">→</span></a>
+      <a href="index.html#topics">All chapters</a>
+      <a href="full-stack.html" rel="next" aria-label="Next page, Full stack">Full stack <span aria-hidden="true">→</span></a>
     </nav>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <a class="footer-brand" href="index.html">Deep Bikram Thapa Chhetri</a>
+        <a class="footer-brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri, home">
+          <img class="footer-mark" src="assets/favicon.svg" alt="" aria-hidden="true" width="34" height="34">
+        </a>
         <p class="footer-text">Full-stack development portfolio, built for CET138 Assignment 1 at ISMT College Butwal.</p>
       </div>
       <div>
         <p class="footer-heading">Case studies</p>
         <ul class="footer-links">
-          <li><a href="full-stack.html">01 · Full stack</a></li>
-          <li><a href="html.html">02 · HTML</a></li>
-          <li><a href="css.html">03 · CSS</a></li>
-          <li><a href="bootstrap.html">04 · Bootstrap</a></li>
-          <li><a href="javascript.html">05 · JavaScript</a></li>
+          <li><a href="html.html">01 · HTML</a></li>
+          <li><a href="css.html">02 · CSS</a></li>
+          <li><a href="bootstrap.html">03 · Bootstrap</a></li>
+          <li><a href="javascript.html">04 · JavaScript</a></li>
+          <li><a href="full-stack.html">05 · Full stack</a></li>
         </ul>
       </div>
       <div class="footer-meta">
@@ -377,7 +377,6 @@ button.addEventListener("click", () =&gt; {
         <p><strong>BSc (Hons) Computer Systems Engineering</strong></p>
         <p>ISMT College Butwal · University of Sunderland</p>
         <p>Butwal, Nepal</p>
-        <p><a href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer">github.com/deepbikram ↗</a></p>
       </div>
     </div>
     <div class="wrap footer-base">
