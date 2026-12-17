@@ -640,7 +640,7 @@
 
   /* ------------------------------------------------------------------------
      Command palette (Cmd/Ctrl+K or "/") · a keyboard-first quick switcher
-     for chapters and sections. Built on a native <dialog>, with a combobox /
+     for portfolio sections and topics. Built on a native <dialog>, with a combobox /
      listbox pattern, live filtering, arrow-key navigation and focus return.
      ------------------------------------------------------------------------ */
   function initCommandPalette() {
@@ -653,12 +653,12 @@
     const pageFile = window.location.pathname.split('/').pop() || 'index.html';
 
     const ITEMS = [
-      { group: 'Chapters', title: 'HTML', meta: 'HTML · tags, forms, tables', href: 'html.html', keywords: 'html foundations registration course heading paragraph tags elements attributes forms tables validation labels fieldsets accessibility semantics timetable rowspan colspan ticket' },
-      { group: 'Chapters', title: 'CSS', meta: 'CSS · 4 interactive examples', href: 'css.html', keywords: 'css box model specificity flexbox grid design tokens custom properties layout cascade contrast' },
-      { group: 'Chapters', title: 'Bootstrap', meta: 'Bootstrap 5.3 · 3 interactive examples', href: 'bootstrap.html', keywords: 'bootstrap grid modal forms collapse registration breakpoints responsive' },
-      { group: 'Chapters', title: 'JavaScript', meta: 'JavaScript · 3 interactive examples', href: 'javascript.html', keywords: 'javascript DOM form validation shopping cart quantity reduce array click localstorage json storage' },
-      { group: 'Chapters', title: 'Full stack', meta: 'Full stack development · request simulator', href: 'full-stack.html', keywords: 'request journey full stack api http json server database client fetch validation 400 401 404' },
-      { group: 'Portfolio', title: 'Chapters', meta: 'Home · 14 interactive examples', href: 'index.html#topics', keywords: 'portfolio chapters skills demonstrations approach examples' },
+      { group: 'Portfolio Sections', title: 'HTML', meta: 'HTML · tags, forms, tables', href: 'html.html', keywords: 'html foundations registration course heading paragraph tags elements attributes forms tables validation labels fieldsets accessibility semantics timetable rowspan colspan ticket' },
+      { group: 'Portfolio Sections', title: 'CSS', meta: 'CSS · 4 interactive examples', href: 'css.html', keywords: 'css box model specificity flexbox grid design tokens custom properties layout cascade contrast' },
+      { group: 'Portfolio Sections', title: 'Bootstrap', meta: 'Bootstrap 5.3 · 3 interactive examples', href: 'bootstrap.html', keywords: 'bootstrap grid modal forms collapse registration breakpoints responsive' },
+      { group: 'Portfolio Sections', title: 'JavaScript', meta: 'JavaScript · 3 interactive examples', href: 'javascript.html', keywords: 'javascript DOM form validation shopping cart quantity reduce array click localstorage json storage' },
+      { group: 'Portfolio Sections', title: 'Full stack', meta: 'Full stack development · request simulator', href: 'full-stack.html', keywords: 'request journey full stack api http json server database client fetch validation 400 401 404' },
+      { group: 'Portfolio', title: 'What I Learned', meta: 'Home · 14 interactive examples', href: 'index.html#topics', keywords: 'portfolio what learned sections skills demonstrations approach examples' },
       { group: 'Portfolio', title: 'About me', meta: 'Home · background', href: 'index.html#about', keywords: 'about background education bio contact deep bikram' },
       { group: 'Elsewhere', title: 'GitHub', meta: 'github.com/deepbikram', href: 'https://github.com/deepbikram', keywords: 'github code source external', external: true }
     ];
@@ -678,14 +678,14 @@
       ITEMS.splice(5, 0, ...onPage);
     }
 
-    const GROUP_ORDER = ['Chapters', 'On this page', 'Portfolio', 'Elsewhere'];
+    const GROUP_ORDER = ['Portfolio Sections', 'On this page', 'Portfolio', 'Elsewhere'];
     ITEMS.sort((a, b) => GROUP_ORDER.indexOf(a.group) - GROUP_ORDER.indexOf(b.group));
 
     const trigger = document.createElement('button');
     trigger.type = 'button';
     trigger.className = 'cmdk-trigger';
     trigger.setAttribute('data-cmdk-open', '');
-    trigger.setAttribute('aria-label', 'Search chapters and sections');
+    trigger.setAttribute('aria-label', 'Search portfolio sections and topics');
     trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.title = 'Search (' + shortcut + ')';
     trigger.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
@@ -702,10 +702,10 @@
     dialog.className = 'cmdk';
     dialog.setAttribute('aria-labelledby', 'cmdk-title');
     dialog.innerHTML = '<div class="cmdk-panel">'
-      + '<h2 class="visually-hidden" id="cmdk-title">Search chapters and sections</h2>'
+      + '<h2 class="visually-hidden" id="cmdk-title">Search portfolio sections and topics</h2>'
       + '<div class="cmdk-search">'
       + '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
-      + '<input id="cmdk-input" type="search" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="cmdk-list" aria-label="Search chapters and sections" placeholder="Search chapters, topics or sections…" autocomplete="off" autocapitalize="off" spellcheck="false">'
+      + '<input id="cmdk-input" type="search" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="cmdk-list" aria-label="Search portfolio sections and topics" placeholder="Search topics or sections…" autocomplete="off" autocapitalize="off" spellcheck="false">'
       + '<button type="button" class="cmdk-close" aria-label="Close search"><kbd>Esc</kbd></button>'
       + '</div>'
       + '<ul class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Search results"></ul>'
@@ -757,7 +757,7 @@
       if (!visible.length) {
         const empty = document.createElement('li');
         empty.className = 'cmdk-empty';
-        empty.textContent = 'No chapters or sections match “' + query.trim() + '”.';
+        empty.textContent = 'No portfolio sections or topics match “' + query.trim() + '”.';
         list.append(empty);
         setActive(-1);
         return;
