@@ -1,380 +1,474 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Full Stack Portfolio — CET138 ePortfolio</title>
-  <meta name="description" content="An ePortfolio for CET138 Full Stack Development: how the web is built, with working HTML, CSS, Bootstrap and JavaScript examples explained layer by layer.">
-  <meta name="color-scheme" content="dark light">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffb26b'/%3E%3Cpath d='M30 62l14-24M56 38l14 24M34 44h32' stroke='%23201207' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-  <script>
-    /* Runs before paint so the stored theme is applied without a flash. */
-    try {
-      var saved = localStorage.getItem("theme");
-      if (saved) document.documentElement.dataset.theme = saved;
-    } catch (e) {}
-  </script>
-  <link rel="stylesheet" href="assets/styles.css">
-  <script src="assets/main.js" defer></script>
+  <title>Deep Bikram Thapa Chhetri — Full-stack developer portfolio</title>
+  <meta name="description" content="Portfolio of Deep Bikram Thapa Chhetri, a Computer Systems Engineering student in Butwal, Nepal: five interactive web projects built with HTML, CSS, JavaScript and Bootstrap.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#121413">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="page page-home" id="top" data-page="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="site-head">
-    <div class="wrap">
-      <a class="brand" href="index.html"><span class="brand-mark">~/</span>portfolio</a>
-      <button class="icon-btn menu-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri — home">
+        <span class="brand-name">Deep Bikram<span class="brand-dot" aria-hidden="true">.</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
       </button>
-      <nav class="topnav" id="nav-menu" aria-label="Sections">
-        <a href="index.html" aria-current="page">Overview</a>
-        <a href="html.html">HTML</a>
-        <a href="css.html">CSS</a>
-        <a href="bootstrap.html">Bootstrap</a>
-        <a href="javascript.html">JavaScript</a>
-        <a href="report.html">Report</a>
-        <div class="topnav-actions">
-          <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"></button>
-        </div>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="full-stack.html">Full stack</a></li>
+        </ul>
+        <a class="nav-github" href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-
-    <!-- Hero ------------------------------------------------------------- -->
-    <section class="hero">
-      <div class="wrap">
-        <div>
-          <p class="kicker">Deep Bikram Thapa Chhetri · CET138</p>
-          <h1>Front end, back end, and the database <span class="dim">between them.</span></h1>
-          <p class="lead">
-            A working ePortfolio rather than a written one. Every section below explains a
-            technology and then lets you use it: semantic markup, cascade and layout,
-            pre-built components, and the DOM. If something is interactive, it is because
-            the code on that page is doing it.
-          </p>
-          <div class="btn-row">
-            <a class="button btn-primary" href="#layers">Start with the layers</a>
-            <a class="button" href="report.html">Read the written report</a>
+    <!-- Hero -->
+    <section class="home-hero" aria-labelledby="hero-title">
+      <div class="wrap home-hero-grid">
+        <div class="home-hero-copy">
+          <h1 id="hero-title">I build web interfaces<br>and the systems<br><span class="hl">behind them</span></h1>
+          <p class="lede">I’m Deep Bikram Thapa Chhetri, a Computer Systems Engineering student in Butwal, Nepal. This portfolio collects five projects I built to practise full-stack development — each one runs live in your browser with the code and reasoning behind it.</p>
+          <div class="actions">
+            <a class="btn-site btn-site--light" href="#topics">
+              View selected work
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+            <a class="btn-site btn-site--ghost" href="#skills">See the skills map</a>
           </div>
-          <div class="stat-row">
-            <div class="stat"><b>4</b><span>core technologies</span></div>
-            <div class="stat"><b>6</b><span>pages</span></div>
-            <div class="stat"><b>20+</b><span>working demos</span></div>
-            <div class="stat"><b>0</b><span>build steps</span></div>
-          </div>
+          <dl class="hero-stats" aria-label="Portfolio at a glance">
+            <div><dt>5</dt><dd>selected projects</dd></div>
+            <div><dt>9</dt><dd>live demos</dd></div>
+            <div><dt>0</dt><dd>external requests</dd></div>
+          </dl>
         </div>
 
-        <div class="panel">
-          <p class="kicker">one request</p>
-          <h3 class="mt-24">What happens when you press Enter</h3>
-          <p class="muted" style="font-size:.88rem;margin-top:6px;">
-            Every click on this site runs the same five steps, in miniature.
-          </p>
-          <div class="flow flow-col mt-24" aria-label="Request and response flow">
-            <span class="flow-node">browser</span>
-            <span class="flow-arrow">↓</span>
-            <span class="flow-node">frontend</span>
-            <span class="flow-arrow">↓</span>
-            <span class="flow-node">backend</span>
-            <span class="flow-arrow">↓</span>
-            <span class="flow-node">database</span>
-            <span class="flow-arrow">↓</span>
-            <span class="flow-node is-end">response</span>
+        <figure class="author-plate">
+          <div class="author-frame">
+            <img src="assets/deep.webp" alt="Portrait of Deep Bikram Thapa Chhetri" width="800" height="1025">
           </div>
-          <p class="demo-note">
-            On a static site such as this one the last three steps are skipped — the browser
-            receives files, not data. The report covers what changes when a server is involved.
-          </p>
+          <figcaption class="author-caption">
+            <div>
+              <p class="author-name">Deep Bikram Thapa Chhetri</p>
+            </div>
+            <span class="author-tag">Portfolio 2026</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Stack strip -->
+    <div class="stack-strip" aria-label="Built with">
+      <div class="wrap stack-strip-inner">
+        <span class="stack-label">Built with</span>
+        <ul class="stack-list">
+          <li>Semantic HTML</li>
+          <li>CSS Grid &amp; Flexbox</li>
+          <li>Vanilla JavaScript</li>
+          <li>Bootstrap 5.3.3</li>
+          <li>Self-hosted fonts</li>
+          <li>No build step</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Contents -->
+    <section class="home-section" id="topics" aria-labelledby="topics-title">
+      <div class="wrap">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="kicker">Selected work</p>
+            <h2 id="topics-title">Five projects, built and explained</h2>
+          </div>
+          <p class="section-lede">Each project is a live, working demo with the thinking and code behind it. Open a case study to try it, read how it works and check your understanding.</p>
+        </header>
+
+        <div class="work-grid">
+          <article class="work-card work-card--feature">
+            <div class="work-preview pv-console" aria-hidden="true">
+              <div class="pv-window">
+                <div class="pv-winbar">
+                  <span class="pv-dots"><i></i><i></i><i></i></span>
+                  <span class="pv-file">lab · request-journey</span>
+                  <span class="pv-live">Live · offline</span>
+                </div>
+                <div class="pv-console-body">
+                  <div class="pv-request">
+                    <span class="pv-method">GET</span>
+                    <span class="pv-path">/api/participants/42</span>
+                    <span class="pv-code">200 OK</span>
+                  </div>
+                  <div class="pv-layers">
+                    <div class="pv-layer is-active">
+                      <span class="pv-layer-num">01</span>
+                      <div><strong>Browser</strong><small>sends the request</small></div>
+                      <span class="pv-state">Sending</span>
+                    </div>
+                    <div class="pv-layer">
+                      <span class="pv-layer-num">02</span>
+                      <div><strong>Server</strong><small>validates and routes</small></div>
+                      <span class="pv-state">Checking</span>
+                    </div>
+                    <div class="pv-layer">
+                      <span class="pv-layer-num">03</span>
+                      <div><strong>Database</strong><small>returns one row</small></div>
+                      <span class="pv-state">Querying</span>
+                    </div>
+                  </div>
+                  <pre class="pv-json"><span class="pv-key">"id"</span>: 42, <span class="pv-key">"name"</span>: <span class="pv-str">"Maya Gurung"</span>, <span class="pv-key">"powerW"</span>: 212</pre>
+                </div>
+              </div>
+            </div>
+            <div class="work-body">
+              <p class="work-meta"><span>01</span><span>Full stack development</span><span class="work-count">1 demo</span></p>
+              <h3><a class="work-link" href="full-stack.html">Request Journey</a></h3>
+              <p class="work-summary">An interactive simulator that follows one API request from browser to server to database and back — including validation, 404s and unauthenticated edits.</p>
+              <ul class="work-tags">
+                <li>Request journey simulator</li>
+                <li>HTTP &amp; JSON</li>
+              </ul>
+              <a class="work-cta" href="full-stack.html#demo">Try live demo
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="work-card work-card--half">
+            <div class="work-preview pv-booking" aria-hidden="true">
+              <div class="pv-booking-inner">
+                <div class="pv-form">
+                  <span class="pv-label">Email address</span>
+                  <div class="pv-input">ada@example.com<span class="pv-tick"></span></div>
+                  <span class="pv-label">Ticket type</span>
+                  <div class="pv-choices"><span class="is-selected">Student</span><span>Guest</span></div>
+                  <div class="pv-mini-btn">Preview booking</div>
+                </div>
+                <div class="pv-ticket">
+                  <span class="pv-ticket-kicker">Booking preview</span>
+                  <strong>Ada Lovelace</strong>
+                  <span class="pv-ticket-row"><i>Session</i>CSS layouts — 11:30</span>
+                  <span class="pv-ticket-row"><i>Ticket</i>Student</span>
+                </div>
+              </div>
+            </div>
+            <div class="work-body">
+              <p class="work-meta"><span>02</span><span>HTML</span><span class="work-count">1 demo</span></p>
+              <h3><a class="work-link" href="html.html">HTML Foundations</a></h3>
+              <p class="work-summary">Starting from tags and elements: semantic landmarks, an accessible booking form with native validation, and data tables — with a live preview ticket assembled from the form data.</p>
+              <ul class="work-tags">
+                <li>Tags & semantics</li>
+                <li>Forms & tables</li>
+              </ul>
+              <a class="work-cta" href="html.html#demo">Try live demo
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-preview pv-css" aria-hidden="true">
+              <div class="pv-box-model">
+                <span class="pv-bm-label">margin</span>
+                <div class="pv-bm-border">
+                  <div class="pv-bm-padding">
+                    <div class="pv-bm-content">content<small>160 × 56 px</small></div>
+                  </div>
+                </div>
+              </div>
+              <div class="pv-readout"><span>Content width</span><strong>160 px</strong></div>
+            </div>
+            <div class="work-body">
+              <p class="work-meta"><span>03</span><span>CSS</span><span class="work-count">4 demos</span></p>
+              <h3><a class="work-link" href="css.html">CSS Lab</a></h3>
+              <p class="work-summary">Four browser-measured experiments in layout and the cascade: a box-model calculator, a specificity duel, a Flexbox-versus-Grid playground and a live design-token editor.</p>
+              <ul class="work-tags">
+                <li>Box model</li>
+                <li>Specificity duel</li>
+                <li>Flexbox vs Grid</li>
+                <li>Design tokens</li>
+              </ul>
+              <a class="work-cta" href="css.html#demo">Try live demo
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-preview pv-bootstrap" aria-hidden="true">
+              <div class="pv-bs-window">
+                <div class="pv-bs-bar">
+                  <span>col-12 col-sm-6 col-lg-3</span>
+                  <span class="pv-dots-mini"><i></i><i></i><i></i></span>
+                </div>
+                <div class="pv-bs-grid">
+                  <div class="pv-bs-card"><span class="pv-bs-badge">HTML</span><i></i><i></i></div>
+                  <div class="pv-bs-card"><span class="pv-bs-badge">CSS</span><i></i><i></i></div>
+                  <div class="pv-bs-card"><span class="pv-bs-badge">JS</span><i></i><i></i></div>
+                  <div class="pv-bs-card"><span class="pv-bs-badge">BS</span><i></i><i></i></div>
+                </div>
+                <div class="pv-bs-pills"><span>xs</span><span>sm</span><span>md</span><span class="is-on">lg</span><span>xl</span></div>
+              </div>
+            </div>
+            <div class="work-body">
+              <p class="work-meta"><span>04</span><span>Bootstrap</span><span class="work-count">1 demo</span></p>
+              <h3><a class="work-link" href="bootstrap.html">Bootstrap Sandbox</a></h3>
+              <p class="work-summary">A responsive 12-column grid, keyboard-aware modal, tabs, accordion, dropdown, toast, dismissible alert and scoped dark colour mode — built on a local copy of Bootstrap 5.3.3.</p>
+              <ul class="work-tags">
+                <li>Responsive grid</li>
+                <li>Tabs &amp; toast</li>
+                <li>Dark mode</li>
+              </ul>
+              <a class="work-cta" href="bootstrap.html#demo">Try live demo
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-preview pv-js" aria-hidden="true">
+              <div class="pv-planner">
+                <div class="pv-planner-head"><strong>Revision planner</strong><span>1 / 3 done</span></div>
+                <div class="pv-progress"><i></i></div>
+                <div class="pv-task is-done"><span class="pv-check"></span>Revise the CSS box model</div>
+                <div class="pv-task"><span class="pv-check"></span>Try the HTML form lab</div>
+                <div class="pv-task"><span class="pv-check"></span>Read about JavaScript events</div>
+                <div class="pv-planner-foot"><span>localStorage</span><span class="pv-saved">Saved</span></div>
+              </div>
+            </div>
+            <div class="work-body">
+              <p class="work-meta"><span>05</span><span>JavaScript</span><span class="work-count">2 demos</span></p>
+              <h3><a class="work-link" href="javascript.html">Revision Planner</a></h3>
+              <p class="work-summary">A localStorage task planner that keeps its state across reloads, plus an event-flow visualiser tracing capture, target and bubble phases.</p>
+              <ul class="work-tags">
+                <li>Revision planner</li>
+                <li>Event flow</li>
+              </ul>
+              <a class="work-cta" href="javascript.html#demo">Try live demo
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Layers ----------------------------------------------------------- -->
-    <section id="layers" aria-labelledby="layers-title">
+    <!-- Skills evidence map -->
+    <section class="home-section" id="skills" aria-labelledby="skills-title">
       <div class="wrap">
-        <p class="kicker">01 — the basics</p>
-        <h2 id="layers-title" class="mt-24">What full stack development actually means</h2>
-        <p class="lead mt-24">
-          A web application is three layers working together. “Full stack” means one
-          developer can work across all three rather than handing off at a boundary.
-        </p>
-
-        <div class="cols cols-3 mt-40">
-          <article class="panel">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 18v3M16 18v3"/></svg>
-            </div>
-            <h3>Frontend — the client</h3>
-            <p>
-              Everything the browser renders and the user touches. HTML supplies structure
-              and meaning, CSS supplies presentation, JavaScript supplies behaviour. This
-              layer runs on the user’s machine, so it can be inspected, edited and bypassed
-              — which is why it can never be trusted with security.
-            </p>
-            <p class="panel-tag">HTML · CSS · JS · React · Bootstrap</p>
-          </article>
-
-          <article class="panel">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.6"/><rect x="3" y="14" width="18" height="7" rx="1.6"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>
-            </div>
-            <h3>Backend — the server</h3>
-            <p>
-              The program that receives HTTP requests, enforces rules, talks to the
-              database and returns a response. It owns anything the user must not control:
-              authentication, pricing, permissions. It is the only layer the owner of the
-              data actually controls.
-            </p>
-            <p class="panel-tag">Node · Express · Django · Laravel · .NET</p>
-          </article>
-
-          <article class="panel">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg>
-            </div>
-            <h3>Database — the store</h3>
-            <p>
-              Durable storage that outlives the request. Relational databases such as
-              PostgreSQL store rows in tables with enforced relationships; document stores
-              such as MongoDB keep flexible JSON-like documents. The choice is a modelling
-              decision, not a fashion one.
-            </p>
-            <p class="panel-tag">PostgreSQL · MySQL · MongoDB · SQLite</p>
-          </article>
-        </div>
-
-        <div class="demo mt-40">
-          <div class="demo-head"><span class="demo-title">the layers, top to bottom</span></div>
-          <div class="demo-body">
-            <div class="layers">
-              <div class="layer">
-                <span class="layer-key">Layer 1</span>
-                <div>
-                  <h4>Browser</h4>
-                  <p>Parses HTML into the DOM, applies CSS, executes JavaScript, paints pixels.</p>
-                </div>
-              </div>
-              <div class="layer">
-                <span class="layer-key">Layer 2</span>
-                <div>
-                  <h4>Web server / application</h4>
-                  <p>Routes the URL, runs logic, decides what the response should contain.</p>
-                </div>
-              </div>
-              <div class="layer">
-                <span class="layer-key">Layer 3</span>
-                <div>
-                  <h4>Database</h4>
-                  <p>Stores and retrieves records; enforces types, keys and constraints.</p>
-                </div>
-              </div>
-            </div>
+        <header class="section-head section-head--split">
+          <div>
+            <p class="kicker">Skills in use</p>
+            <h2 id="skills-title">Built with, and demonstrated here</h2>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Lifecycle -------------------------------------------------------- -->
-    <section aria-labelledby="lifecycle-title">
-      <div class="wrap split">
-        <div>
-          <p class="kicker">02 — lifecycle</p>
-          <h2 id="lifecycle-title" class="mt-24">One page load, five steps</h2>
-          <p class="lead mt-24">
-            The request–response cycle is the whole architecture in miniature. Everything
-            else — caching, sessions, APIs — is a variation on it.
-          </p>
-          <div class="callout mt-24">
-            <p>
-              A <strong>200</strong> means success, <strong>301</strong> a permanent redirect,
-              <strong>404</strong> not found, <strong>500</strong> the server failed. Status
-              codes are how the three layers negotiate failure.
-            </p>
-          </div>
-        </div>
-
-        <ol class="steps">
-          <li>The user enters a URL. The browser resolves the domain through DNS and opens a TCP connection.</li>
-          <li>It sends an HTTP request — method, path, headers, and sometimes a body.</li>
-          <li>The server matches the route and runs the handler. If data is needed it queries the database.</li>
-          <li>The server responds with a status code, headers and a body — HTML, JSON, an image.</li>
-          <li>The browser parses the HTML, requests the CSS and JS it references, builds the DOM, and paints. JavaScript then takes over without a reload.</li>
+          <p class="section-lede">Every technology covered in the case studies is used in this site itself — not just described. Here is what to look for, and where to find it.</p>
+        </header>
+        <ol class="skill-list">
+          <li class="skill-row">
+            <span class="skill-num" aria-hidden="true">01</span>
+            <div class="skill-main">
+              <h3>Full stack thinking</h3>
+              <p>A four-scenario request journey simulator, client and server code samples, and a table showing where validation belongs across browser, server and database.</p>
+            </div>
+            <a class="skill-link" href="full-stack.html">Request Journey
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li class="skill-row">
+            <span class="skill-num" aria-hidden="true">02</span>
+            <div class="skill-main">
+              <h3>HTML</h3>
+              <p>Tags, elements and attributes first — then semantic landmarks, labelled form controls, native constraint validation, data tables with scope, ARIA live regions and keyboard-friendly disclosure.</p>
+            </div>
+            <a class="skill-link" href="html.html">HTML Foundations
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li class="skill-row">
+            <span class="skill-num" aria-hidden="true">03</span>
+            <div class="skill-main">
+              <h3>CSS</h3>
+              <p>Design tokens, custom properties, Grid and Flexbox, fluid <code>clamp()</code> type, self-hosted fonts, hover and focus states, reduced-motion support and four browser-measured labs.</p>
+            </div>
+            <a class="skill-link" href="css.html">CSS Lab
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li class="skill-row">
+            <span class="skill-num" aria-hidden="true">04</span>
+            <div class="skill-main">
+              <h3>Bootstrap 5.3</h3>
+              <p>A locally bundled mobile-first 12-column grid, modal, tabs, accordion, dropdown, toast, tooltip, dismissible alert and a scoped dark colour mode retinted to this site’s palette.</p>
+            </div>
+            <a class="skill-link" href="bootstrap.html">Bootstrap Sandbox
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
+          <li class="skill-row">
+            <span class="skill-num" aria-hidden="true">05</span>
+            <div class="skill-main">
+              <h3>JavaScript</h3>
+              <p>A <code>localStorage</code> task app with JSON validation, event delegation, capture and bubble tracing, a command palette, scrollspy and a state-driven request simulator.</p>
+            </div>
+            <a class="skill-link" href="javascript.html">Revision Planner
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </li>
         </ol>
       </div>
     </section>
 
-    <!-- Stacks ----------------------------------------------------------- -->
-    <section aria-labelledby="stacks-title">
+    <!-- Approach -->
+    <section class="home-section" id="how" aria-labelledby="how-title">
       <div class="wrap">
-        <p class="kicker">03 — combinations</p>
-        <h2 id="stacks-title" class="mt-24">Stacks you will meet</h2>
-        <p class="lead mt-24">
-          A “stack” is a combination that teams already know how to deploy. None of them is
-          objectively best; each trades convenience against control.
-        </p>
-
-        <div class="table-wrap mt-40">
-          <table>
-            <caption>Common full stack combinations</caption>
-            <thead>
-              <tr>
-                <th scope="col">Stack</th>
-                <th scope="col">Frontend</th>
-                <th scope="col">Backend</th>
-                <th scope="col">Data</th>
-                <th scope="col">Chosen when</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">LAMP</th>
-                <td>HTML, CSS, JS</td>
-                <td>PHP on Apache</td>
-                <td>MySQL</td>
-                <td>Cheap shared hosting, content sites, WordPress</td>
-              </tr>
-              <tr>
-                <th scope="row">MERN</th>
-                <td>React</td>
-                <td>Node with Express</td>
-                <td>MongoDB</td>
-                <td>One language across the whole app; JSON-shaped data</td>
-              </tr>
-              <tr>
-                <th scope="row">MEAN</th>
-                <td>Angular</td>
-                <td>Node with Express</td>
-                <td>MongoDB</td>
-                <td>Large structured teams that want Angular’s conventions</td>
-              </tr>
-              <tr>
-                <th scope="row">Django</th>
-                <td>Django templates or React</td>
-                <td>Python with Django</td>
-                <td>PostgreSQL</td>
-                <td>Data-heavy apps, an admin panel on day one</td>
-              </tr>
-              <tr>
-                <th scope="row">JAM</th>
-                <td>Static files on a CDN</td>
-                <td>Serverless functions, APIs</td>
-                <td>Hosted Postgres or a headless CMS</td>
-                <td>Speed and low cost; this portfolio is a small JAM site</td>
-              </tr>
-            </tbody>
-          </table>
+        <header class="section-head section-head--split">
+          <div>
+            <p class="kicker">Approach</p>
+            <h2 id="how-title">How I build for the web</h2>
+          </div>
+          <p class="section-lede">Every project starts with plain HTML, then a small CSS system, then just enough JavaScript to make it useful. Each one is tested, documented and works offline.</p>
+        </header>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>Semantic foundation</h3>
+            <p>I start with HTML that makes sense on its own: landmarks, labelled controls, sensible headings and native validation before any styling or scripting.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>A small design system</h3>
+            <p>Custom properties, a compact type and spacing scale, CSS Grid and Flexbox, and layouts that hold up from 320px to widescreen.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>Behaviour with guardrails</h3>
+            <p>Vanilla JavaScript with careful state, keyboard support, defensive error handling and attention to the edge cases — no frameworks needed.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Sections -------------------------------------------------------- -->
-    <section aria-labelledby="sections-title">
+    <!-- About -->
+    <section class="home-section" id="about" aria-labelledby="about-title">
       <div class="wrap">
-        <p class="kicker">04 — the portfolio</p>
-        <h2 id="sections-title" class="mt-24">Four technologies, four working pages</h2>
-        <p class="lead mt-24">
-          Each page states the concept, proves it with something you can operate, then shows
-          the code that does the work.
-        </p>
+        <header class="section-head section-head--split">
+          <div>
+            <p class="kicker">Background</p>
+            <h2 id="about-title">About me</h2>
+          </div>
+          <p class="section-lede">Computer Systems Engineering student at ISMT College Butwal, University of Sunderland — building for the web from Butwal, Nepal.</p>
+        </header>
 
-        <div class="cols cols-2 mt-40">
-          <a class="panel" href="html.html" style="text-decoration:none">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16l-1.5 16L12 22l-6.5-2z"/><path d="M8 9h8M8.5 13h7"/></svg>
-            </div>
-            <h3>HTML</h3>
-            <p>
-              Document structure, semantic landmarks, content elements, an accessible table
-              and a form that validates itself with no JavaScript at all.
-            </p>
-            <p class="panel-tag">Open the HTML page →</p>
-          </a>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>I’m Deep Bikram Thapa Chhetri, a Computer Systems Engineering student at ISMT College Butwal, affiliated with the University of Sunderland. I enjoy the part of web development where design meets logic — building interfaces that feel considered and understanding the server and database behind them.</p>
+            <p>This portfolio sits alongside my <strong>CET138 Full Stack Development (Assignment 1)</strong> written work as a working demonstration of the five topics on the module. Instead of describing the topics in isolation, it puts five working projects in one place: each one shows a topic in practice and is built from the same technologies it explains.</p>
+            <p>Everything is static and self-contained: open <code>index.html</code> in any modern browser and it works offline. The layouts use hand-written CSS Grid and Flexbox, the labs use plain JavaScript with the DOM and <code>localStorage</code>, and the Bootstrap project loads a locally bundled copy of Bootstrap 5.3.3.</p>
+            <div class="callout"><strong>How to review it:</strong> open any of the five case studies from Selected work. Each one has a live demo with a “How to use” guide, the code behind it and a reference section.</div>
+          </div>
 
-          <a class="panel" href="css.html" style="text-decoration:none">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4h16l-1.5 16L12 22l-6.5-2z"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+          <div class="spec-card" aria-label="Project specification">
+            <h3 class="visually-hidden">Project specification</h3>
+            <div class="spec-row">
+              <span class="spec-label">Author</span>
+              <span class="spec-value">Deep Bikram Thapa Chhetri</span>
             </div>
-            <h3>CSS</h3>
-            <p>
-              The cascade and specificity, the box model with live sliders, flexbox and grid
-              controls, container queries, custom properties and a real theme switch.
-            </p>
-            <p class="panel-tag">Open the CSS page →</p>
-          </a>
-
-          <a class="panel" href="bootstrap.html" style="text-decoration:none">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h5a2.5 2.5 0 010 5H8zM8 13h5.5a2.5 2.5 0 010 5H8z"/></svg>
+            <div class="spec-row">
+              <span class="spec-label">Module</span>
+              <span class="spec-value">CET138 Full Stack Development · Assignment 1</span>
             </div>
-            <h3>Bootstrap</h3>
-            <p>
-              The 12-column grid, breakpoints, components and utility classes — plus a
-              side-by-side of the same card hand-coded and framework-built.
-            </p>
-            <p class="panel-tag">Open the Bootstrap page →</p>
-          </a>
-
-          <a class="panel" href="javascript.html" style="text-decoration:none">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 9v5.5a1.5 1.5 0 01-3 0M14 10.5c0-.8.9-1.5 2-1.5s2 .6 2 1.5-2 1-2 2 1 1.5 2 1.5"/></svg>
+            <div class="spec-row">
+              <span class="spec-label">Structure</span>
+              <span class="spec-value">6 HTML pages, one shared stylesheet, one vanilla JavaScript file, no build step</span>
             </div>
-            <h3>JavaScript</h3>
-            <p>
-              The DOM and events: a counter, a disclosure, live validation, a to-do list
-              that survives a reload, filtering, promises and state.
-            </p>
-            <p class="panel-tag">Open the JavaScript page →</p>
-          </a>
+            <div class="spec-row">
+              <span class="spec-label">HTML</span>
+              <span class="spec-value">Semantic landmarks, labelled forms, native constraint validation, data tables with scope</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">CSS</span>
+              <span class="spec-value">Custom properties, Grid, Flexbox, <code>clamp()</code>, mobile-first media queries, focus and reduced-motion styles</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Bootstrap</span>
+              <span class="spec-value">v5.3.3 bundled locally in <code>vendor/bootstrap/</code> and used in the Bootstrap Sandbox</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">JavaScript</span>
+              <span class="spec-value">DOM APIs, event delegation, event phases, <code>localStorage</code> with JSON, defensive error handling, simulated async request</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Accessibility</span>
+              <span class="spec-value">Skip link, keyboard-operable controls, visible focus rings, live status messages, reduced-motion support</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-label">Offline</span>
+              <span class="spec-value">No build step, no CDN and no network requests — every asset, including the fonts, is in this folder</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-
-    <!-- How it is built ------------------------------------------------- -->
-    <section aria-labelledby="built-title">
-      <div class="wrap split">
-        <div>
-          <p class="kicker">05 — method</p>
-          <h2 id="built-title" class="mt-24">How this site is built</h2>
-          <p class="lead mt-24">
-            Three files do the work: one stylesheet, one script, and one HTML document per
-            section. No framework, no build step, no dependencies at runtime except on the
-            Bootstrap page, which vendors its own copy so it works offline.
-          </p>
-          <ul class="tags">
-            <li class="tag">semantic HTML</li>
-            <li class="tag">hand-written CSS</li>
-            <li class="tag">vanilla JavaScript</li>
-            <li class="tag">mobile first</li>
-            <li class="tag">keyboard accessible</li>
-            <li class="tag">prefers-reduced-motion</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <h3>Choices that cost nothing and earn marks</h3>
-          <ul class="steps mt-24">
-            <li>Every page has one <code>h1</code> and a logical heading order, so the document outline is readable without CSS.</li>
-            <li>Interactive demos expose state with <code>aria-expanded</code>, <code>aria-pressed</code> and <code>aria-live</code>, not just colour.</li>
-            <li>The theme is stored in <code>localStorage</code> and applied before first paint, so there is no flash.</li>
-            <li>Colour is defined once as custom properties; switching the theme swaps nine values rather than restyling every component.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <footer class="site-foot">
-    <div class="wrap">
-      <p>Built by <strong>Deep Bikram Thapa Chhetri</strong> · CET138 Full Stack Development ePortfolio</p>
-      <div class="foot-links">
-        <a href="report.html">Report</a>
-        <a href="html.html">HTML</a>
-        <a href="css.html">CSS</a>
-        <a href="bootstrap.html">Bootstrap</a>
-        <a href="javascript.html">JavaScript</a>
+  <footer class="site-footer">
+    <div class="footer-cta">
+      <div class="wrap footer-cta-inner">
+        <div>
+          <p class="kicker">Start here</p>
+          <h2>Five projects. Nine live demos.</h2>
+        </div>
+        <a class="btn-site btn-site--light" href="full-stack.html">
+          Open Request Journey
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
+    </div>
+    <div class="wrap footer-grid">
+      <div>
+        <a class="footer-brand" href="index.html">Deep Bikram Thapa Chhetri</a>
+        <p class="footer-text">Full-stack development portfolio, built for CET138 Assignment 1 at ISMT College Butwal. Five projects, each explained and demonstrated with a working example.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Case studies</p>
+        <ul class="footer-links">
+          <li><a href="full-stack.html">01 · Request Journey</a></li>
+          <li><a href="html.html">02 · HTML Foundations</a></li>
+          <li><a href="css.html">03 · CSS Lab</a></li>
+          <li><a href="bootstrap.html">04 · Bootstrap Sandbox</a></li>
+          <li><a href="javascript.html">05 · Revision Planner</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <p class="footer-heading">Education</p>
+        <p><strong>BSc (Hons) Computer Systems Engineering</strong></p>
+        <p>ISMT College Butwal · University of Sunderland</p>
+        <p>Butwal, Nepal</p>
+        <p><a href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer">github.com/deepbikram ↗</a></p>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>© 2026 Deep Bikram Thapa Chhetri · Built with HTML, CSS, JavaScript and Bootstrap 5.3.3</span>
+      <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 </body>

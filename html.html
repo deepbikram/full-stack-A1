@@ -1,514 +1,511 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HTML — Structure and Meaning | Full Stack Portfolio</title>
-  <meta name="description" content="A working HTML demonstration: document structure, semantic landmarks, accessible tables and a form that validates with no JavaScript.">
-  <meta name="color-scheme" content="dark light">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffb26b'/%3E%3Cpath d='M30 62l14-24M56 38l14 24M34 44h32' stroke='%23201207' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-  <script>
-    try {
-      var saved = localStorage.getItem("theme");
-      if (saved) document.documentElement.dataset.theme = saved;
-    } catch (e) {}
-  </script>
-  <link rel="stylesheet" href="assets/styles.css">
-  <script src="assets/main.js" defer></script>
+  <title>HTML Foundations case study · Deep Bikram Thapa Chhetri</title>
+  <meta name="description" content="HTML Foundations starts from tags and elements, then builds up to semantic landmarks, an accessible booking form with native validation, and data tables.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#121413">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="page page-html" id="top" data-page="html">
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="site-head">
-    <div class="wrap">
-      <a class="brand" href="index.html"><span class="brand-mark">~/</span>portfolio</a>
-      <button class="icon-btn menu-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri — home">
+        <span class="brand-name">Deep Bikram<span class="brand-dot" aria-hidden="true">.</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
       </button>
-      <nav class="topnav" id="nav-menu" aria-label="Sections">
-        <a href="index.html">Overview</a>
-        <a href="html.html" aria-current="page">HTML</a>
-        <a href="css.html">CSS</a>
-        <a href="bootstrap.html">Bootstrap</a>
-        <a href="javascript.html">JavaScript</a>
-        <a href="report.html">Report</a>
-        <div class="topnav-actions">
-          <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"></button>
-        </div>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="html.html" aria-current="page">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="full-stack.html">Full stack</a></li>
+        </ul>
+        <a class="nav-github" href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="page-head">
+    <!-- Chapter hero -->
+    <section class="chapter-hero" aria-labelledby="chapter-title">
+      <div class="wrap chapter-hero-grid">
+        <div class="chapter-hero-copy">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">Home</a></li>
+              <li aria-current="page">HTML Foundations</li>
+            </ol>
+          </nav>
+          <h1 id="chapter-title">HTML Foundations</h1>
+          <p class="lede">I used HTML to organise this portfolio, link its chapters and build a workshop booking form. You can edit the markup and test the form below.</p>
+        </div>
+
+        <aside class="hero-code" aria-label="HTML document open in an editor">
+          <img src="assets/html-hero.jpg" alt="Close-up of HTML anchor and list markup on a dark screen" width="1260" height="708" loading="eager" fetchpriority="high">
+        </aside>
+      </div>
+    </section>
+
+    <div class="chapter-subnav html-contents">
       <div class="wrap">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="index.html">Portfolio</a>
-          <span aria-hidden="true">/</span>
-          <span>HTML</span>
+        <nav class="page-toc" aria-label="On this page">
+        <a href="#idea"><span class="toc-label">Concept</span></a>
+        <a href="#how"><span class="toc-label">Implementation</span></a>
+        <a href="#demo"><span class="toc-label">Demonstration</span></a>
+        <a href="#terms"><span class="toc-label">HTML tags</span></a>
         </nav>
-        <p class="kicker">Section 02</p>
-        <h1>HTML describes the meaning of content, not its appearance</h1>
-        <p class="lead">
-          HyperText Markup Language is a way of labelling content so that a browser, a
-          screen reader and a search engine can all understand the same document. The
-          demonstrations below are real elements rendered by this page — every one of them
-          still works with CSS switched off.
-        </p>
-        <ul class="tags">
-          <li class="tag tag-accent">structure</li>
-          <li class="tag">semantics</li>
-          <li class="tag">accessibility</li>
-          <li class="tag">native validation</li>
-        </ul>
       </div>
-    </section>
-
-    <!-- 1. Document skeleton --------------------------------------------- -->
-    <section aria-labelledby="skeleton-title">
-      <div class="wrap">
-        <h2 id="skeleton-title">1. Every document has the same skeleton</h2>
-        <p class="lead mt-24">
-          A browser will forgive missing tags, but the structure below is what makes a page
-          predictable. <code>&lt;head&gt;</code> is metadata the user never sees;
-          <code>&lt;body&gt;</code> is the document itself.
-        </p>
-
-        <div class="split mt-40">
-          <div class="demo">
-            <div class="demo-head"><span class="demo-title">anatomy of a document</span></div>
-            <div class="demo-body">
-              <div class="docmap">
-                <div class="docmap-part">
-                  <span class="docmap-key">&lt;!DOCTYPE html&gt;</span>
-                  <p>Tells the browser to use standards mode rather than quirks mode.</p>
-                </div>
-                <div class="docmap-part">
-                  <span class="docmap-key">&lt;html lang="en"&gt;</span>
-                  <p>The root element. <code>lang</code> lets screen readers choose the right voice.</p>
-                </div>
-                <div class="docmap-part docmap-child">
-                  <span class="docmap-key">&lt;head&gt;</span>
-                  <p>Character set, viewport, title, description, icons, stylesheets, scripts.</p>
-                </div>
-                <div class="docmap-part docmap-child">
-                  <span class="docmap-key">&lt;body&gt;</span>
-                  <p>Everything rendered: landmarks, headings, text, media, forms.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="code">
-            <div class="code-bar"><span>index.html — head</span>
-              <button class="copy-btn" type="button">Copy</button>
-            </div>
-            <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-  &lt;meta charset="utf-8"&gt;
-  &lt;meta name="viewport"
-        content="width=device-width, initial-scale=1"&gt;
-
-  &lt;title&gt;Page title — 60 characters or fewer&lt;/title&gt;
-  &lt;meta name="description"
-        content="What this page is about."&gt;
-
-  &lt;link rel="stylesheet" href="styles.css"&gt;
-  &lt;script src="main.js" defer&gt;&lt;/script&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  ...
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-          </div>
-        </div>
-
-        <div class="callout mt-40">
-          <p>
-            <strong>Charset first, always.</strong> <code>&lt;meta charset&gt;</code> must appear
-            within the first 1024 bytes of the document. If it does not, the browser guesses the
-            encoding and any accented character or emoji arrives broken.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Landmarks ------------------------------------------------------ -->
-    <section aria-labelledby="landmarks-title">
-      <div class="wrap">
-        <h2 id="landmarks-title">2. Semantic landmarks give the page a shape</h2>
-        <p class="lead mt-24">
-          Screen reader users jump between landmarks rather than reading line by line. A
-          page built from <code>&lt;div&gt;</code> everywhere offers nothing to jump to. The
-          diagram below is literally the markup beside it.
-        </p>
-
-        <div class="split mt-40">
-          <div class="demo">
-            <div class="demo-head"><span class="demo-title">rendered landmarks</span></div>
-            <div class="demo-body">
-              <div class="lm-page">
-                <div class="lm lm-head">&lt;header&gt; — site name, logo</div>
-                <div class="lm lm-nav">&lt;nav&gt; — main navigation</div>
-                <div class="lm lm-main">
-                  <span class="lm-tag">&lt;main&gt;</span>
-                  <div class="lm lm-article">&lt;article&gt; — self-contained content</div>
-                  <div class="lm lm-aside">&lt;aside&gt; — related links</div>
-                </div>
-                <div class="lm lm-foot">&lt;footer&gt; — copyright, contact</div>
-              </div>
-            </div>
-            <p class="demo-note">
-              Only one <code>&lt;main&gt;</code> per page. <code>&lt;header&gt;</code> and
-              <code>&lt;footer&gt;</code> can be repeated inside sections.
-            </p>
-          </div>
-
-          <div class="code">
-            <div class="code-bar"><span>semantic outline</span>
-              <button class="copy-btn" type="button">Copy</button>
-            </div>
-            <pre><code>&lt;header&gt;
-  &lt;a href="/"&gt;Site name&lt;/a&gt;
-  &lt;nav aria-label="Main"&gt;
-    &lt;a href="/work"&gt;Work&lt;/a&gt;
-    &lt;a href="/about"&gt;About&lt;/a&gt;
-  &lt;/nav&gt;
-&lt;/header&gt;
-
-&lt;main&gt;
-  &lt;h1&gt;Page heading&lt;/h1&gt;
-
-  &lt;article&gt;
-    &lt;h2&gt;A complete piece of content&lt;/h2&gt;
-    &lt;p&gt;...&lt;/p&gt;
-  &lt;/article&gt;
-
-  &lt;aside aria-label="Related"&gt;
-    &lt;h2&gt;Read next&lt;/h2&gt;
-  &lt;/aside&gt;
-&lt;/main&gt;
-
-&lt;footer&gt;
-  &lt;p&gt;&amp;copy; 2026&lt;/p&gt;
-&lt;/footer&gt;</code></pre>
-          </div>
-        </div>
-
-        <div class="cols cols-3 mt-40">
-          <div class="panel">
-            <h3>Accessibility</h3>
-            <p>Landmarks become a navigation menu in a screen reader. Headings become a table of contents.</p>
-          </div>
-          <div class="panel">
-            <h3>Search engines</h3>
-            <p>Crawlers weigh an <code>&lt;h1&gt;</code> and an <code>&lt;article&gt;</code> differently from a styled <code>&lt;div&gt;</code>.</p>
-          </div>
-          <div class="panel">
-            <h3>Maintenance</h3>
-            <p>Named regions are easier to find in a large file, and they survive a redesign untouched.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Content elements ----------------------------------------------- -->
-    <section aria-labelledby="content-title">
-      <div class="wrap">
-        <h2 id="content-title">3. Content elements carry meaning</h2>
-        <p class="lead mt-24">
-          The difference between <code>&lt;strong&gt;</code> and <code>&lt;b&gt;</code> is the
-          difference between “this is important” and “this is bold”. One is meaning, one is
-          decoration, and only the first survives a change of stylesheet.
-        </p>
-
-        <div class="demo mt-40">
-          <div class="demo-head">
-            <span class="demo-title">rendered output</span>
-            <span class="tag">all native HTML</span>
-          </div>
-          <div class="demo-body">
-            <div class="split">
-              <div class="stack">
-                <h3>Text-level semantics</h3>
-                <p>
-                  The <strong>fetch API</strong> returns a <em>promise</em>, which resolves to a
-                  <code>Response</code> object. The <abbr title="Document Object Model">DOM</abbr>
-                  is updated in place, and the last release was
-                  <time datetime="2026-11-14">14 November 2026</time>.
-                </p>
-                <p>
-                  Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search. Old price
-                  <del>£49</del> new price <ins>£29</ins>. The formula is
-                  H<sub>2</sub>O and E = mc<sup>2</sup>.
-                </p>
-
-                <h3 class="mt-24">Lists</h3>
-                <ol>
-                  <li>An ordered list, when sequence matters.</li>
-                  <li>Each item is a step.</li>
-                </ol>
-                <dl class="deflist">
-                  <dt>DOM</dt>
-                  <dd>The browser’s in-memory tree of the document.</dd>
-                  <dt>CSSOM</dt>
-                  <dd>The matching tree for styles, used when painting.</dd>
-                </dl>
-              </div>
-
-              <div class="stack">
-                <h3>Quotation and figures</h3>
-                <blockquote class="quote">
-                  <p>The web is more a social creation than a technical one.</p>
-                  <cite>Tim Berners-Lee</cite>
-                </blockquote>
-
-                <figure class="fig">
-                  <svg viewBox="0 0 320 120" role="img" aria-label="Bar chart comparing three request times" style="width:100%;height:auto">
-                    <rect x="20" y="30" width="300" height="1" fill="currentColor" opacity=".2"/>
-                    <rect x="30" y="60" width="60" height="40" rx="4" fill="var(--accent)" opacity=".9"/>
-                    <rect x="130" y="40" width="60" height="60" rx="4" fill="var(--accent)" opacity=".7"/>
-                    <rect x="230" y="20" width="60" height="80" rx="4" fill="var(--accent)" opacity=".5"/>
-                  </svg>
-                  <figcaption>Figure 1 — response time per layer. The chart is inline SVG, so it scales and stays sharp.</figcaption>
-                </figure>
-
-                <details class="disclosure">
-                  <summary>What is the difference between <code>hidden</code> and <code>display:none</code>?</summary>
-                  <p>
-                    <code>hidden</code> removes the element from rendering and from the
-                    accessibility tree, and is reversible from JavaScript. <code>display:none</code>
-                    does the same visually but is a styling decision. Use <code>hidden</code> when
-                    the element’s absence is part of the content’s state.
-                  </p>
-                </details>
-
-                <div class="meter-row">
-                  <label for="disk">Assessment progress</label>
-                  <progress id="disk" max="100" value="80">80%</progress>
-                  <label for="score">Band</label>
-                  <meter id="score" min="0" max="100" low="40" high="70" optimum="90" value="88">88</meter>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="table-wrap mt-40">
-          <table>
-            <caption>Elements that are commonly replaced with a div, and what they actually do</caption>
-            <thead>
-              <tr>
-                <th scope="col">Element</th>
-                <th scope="col">Meaning</th>
-                <th scope="col">Useful attribute</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row"><code>&lt;button&gt;</code></th><td>A control that performs an action</td><td><code>type="button"</code> stops it submitting a form</td></tr>
-              <tr><th scope="row"><code>&lt;strong&gt;</code></th><td>Strong importance</td><td>announced with emphasis by screen readers</td></tr>
-              <tr><th scope="row"><code>&lt;time&gt;</code></th><td>A date or duration</td><td><code>datetime</code> gives a machine-readable value</td></tr>
-              <tr><th scope="row"><code>&lt;abbr&gt;</code></th><td>An abbreviation</td><td><code>title</code> expands it</td></tr>
-              <tr><th scope="row"><code>&lt;figure&gt;</code></th><td>Self-contained media</td><td>pairs with <code>&lt;figcaption&gt;</code></td></tr>
-              <tr><th scope="row"><code>&lt;details&gt;</code></th><td>Disclosure widget</td><td>no JavaScript required</td></tr>
-              <tr><th scope="row"><code>&lt;label&gt;</code></th><td>Names a form control</td><td><code>for</code> must match the input <code>id</code></td></tr>
-              <tr><th scope="row"><code>&lt;fieldset&gt;</code></th><td>Groups related controls</td><td><code>&lt;legend&gt;</code> names the group</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Table ---------------------------------------------------------- -->
-    <section aria-labelledby="table-title">
-      <div class="wrap">
-        <h2 id="table-title">4. A table is for data, not for layout</h2>
-        <p class="lead mt-24">
-          Before flexbox, tables were used to position page sections. That legacy is why people
-          avoid them — but real tabular data still needs one. A correct table has a caption,
-          a header row with <code>scope</code>, and no styling that hides its structure.
-        </p>
-
-        <div class="split mt-40">
-          <div class="demo">
-            <div class="demo-head"><span class="demo-title">rendered table</span></div>
-            <div class="demo-body">
-              <div class="table-wrap">
-                <table>
-                  <caption>HTTP status codes by family</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Range</th>
-                      <th scope="col">Family</th>
-                      <th scope="col">Example</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr><th scope="row">1xx</th><td>Informational</td><td>101 Switching Protocols</td></tr>
-                    <tr><th scope="row">2xx</th><td>Success</td><td>200 OK</td></tr>
-                    <tr><th scope="row">3xx</th><td>Redirection</td><td>301 Moved Permanently</td></tr>
-                    <tr><th scope="row">4xx</th><td>Client error</td><td>404 Not Found</td></tr>
-                    <tr><th scope="row">5xx</th><td>Server error</td><td>500 Internal Server Error</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-            <p class="demo-note">
-              Resize the window: the table scrolls inside its own container instead of
-              breaking the page layout.
-            </p>
-          </div>
-
-          <div class="code">
-            <div class="code-bar"><span>table.html</span>
-              <button class="copy-btn" type="button">Copy</button>
-            </div>
-            <pre><code>&lt;table&gt;
-  &lt;caption&gt;HTTP status codes&lt;/caption&gt;
-
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th scope="col"&gt;Range&lt;/th&gt;
-      &lt;th scope="col"&gt;Family&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;th scope="row"&gt;2xx&lt;/th&gt;
-      &lt;td&gt;Success&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;</code></pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Native form validation ----------------------------------------- -->
-    <section aria-labelledby="form-title">
-      <div class="wrap">
-        <h2 id="form-title">5. A form that validates itself without JavaScript</h2>
-        <p class="lead mt-24">
-          Constraint attributes — <code>required</code>, <code>type</code>,
-          <code>pattern</code>, <code>minlength</code> — are enforced by the browser. The
-          stylesheet then reflects the state with <code>:invalid</code> and
-          <code>:valid</code>. Nothing below is scripted.
-        </p>
-
-        <div class="split mt-40">
-          <form class="demo" id="form-demo" action="#form-title" method="get">
-            <div class="demo-head">
-              <span class="demo-title">native validation</span>
-              <span class="tag">no JavaScript</span>
-            </div>
-            <div class="demo-body">
-              <div class="form">
-                <div class="field">
-                  <label for="demo-name">Full name</label>
-                  <input class="input" id="demo-name" name="name" type="text" required minlength="3" placeholder="Ada Lovelace" autocomplete="name">
-                  <span class="hint">Required, at least 3 characters.</span>
-                </div>
-
-                <div class="field">
-                  <label for="demo-email">Email</label>
-                  <input class="input" id="demo-email" name="email" type="email" required placeholder="ada@example.com" autocomplete="email">
-                  <span class="hint">Must match the email pattern.</span>
-                </div>
-
-                <div class="field">
-                  <label for="demo-postcode">Postcode</label>
-                  <input class="input" id="demo-postcode" name="postcode" type="text" required pattern="[A-Za-z]{1,2}[0-9][A-Za-z0-9]?\s?[0-9][A-Za-z]{2}" placeholder="SW1A 1AA" autocomplete="postal-code">
-                  <span class="hint">UK format, for example <code>SW1A 1AA</code>.</span>
-                </div>
-
-                <div class="field">
-                  <label for="demo-level">Experience</label>
-                  <select class="input" id="demo-level" name="level">
-                    <option value="none">No experience</option>
-                    <option value="junior">Junior</option>
-                    <option value="mid">Mid-level</option>
-                  </select>
-                </div>
-
-                <fieldset class="fieldset">
-                  <legend>Preferred contact</legend>
-                  <label class="choice"><input type="radio" name="contact" value="email" checked> Email</label>
-                  <label class="choice"><input type="radio" name="contact" value="phone"> Phone</label>
-                </fieldset>
-
-                <div class="field">
-                  <label for="demo-notes">Notes</label>
-                  <textarea class="input" id="demo-notes" name="notes" rows="3" maxlength="240" placeholder="Anything else?"></textarea>
-                </div>
-
-                <button class="button btn-primary" type="submit">Submit the form</button>
-              </div>
-            </div>
-          </form>
-
-          <div class="code">
-            <div class="code-bar"><span>constraint attributes</span>
-              <button class="copy-btn" type="button">Copy</button>
-            </div>
-            <pre><code>&lt;label for="email"&gt;Email&lt;/label&gt;
-&lt;input
-  id="email"
-  type="email"
-  name="email"
-  required
-  autocomplete="email"
-  placeholder="ada@example.com"
-&gt;
-
-/* CSS reflects the state it is already in */
-input:valid   { border-color: green; }
-input:invalid { border-color: red; }</code></pre>
-            <p class="demo-note" style="padding:14px 18px;margin:0;border-top:1px solid var(--line)">
-              Try submitting while empty: the browser blocks it and focuses the first
-              offending field, announcing the problem to assistive technology. Remember the
-              server must validate again — attributes are a convenience, not a security
-              control.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Recap ------------------------------------------------------------- -->
-    <section aria-labelledby="recap-title">
-      <div class="wrap split">
-        <div>
-          <p class="kicker">recap</p>
-          <h2 id="recap-title" class="mt-24">What this page demonstrates</h2>
-        </div>
-        <ol class="steps">
-          <li>Correct document metadata, including charset, viewport and <code>lang</code>.</li>
-          <li>Semantic landmarks that create a navigable outline.</li>
-          <li>Meaningful inline elements, lists, quotation, figures and native disclosure.</li>
-          <li>Tabular data marked up with caption, header cells and <code>scope</code>.</li>
-          <li>Client-side form constraints that work with JavaScript disabled.</li>
-        </ol>
-      </div>
-    </section>
-
-    <div class="wrap next-prev">
-      <a href="index.html"><span class="dir">Previous</span><span class="to">Overview</span></a>
-      <a href="css.html"><span class="dir">Next</span><span class="to">CSS →</span></a>
     </div>
+
+    <!-- 01 The idea -->
+<section class="chapter-section html-concept" tabindex="-1" id="idea" aria-labelledby="idea-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">01 · Concept</p>
+          <h2 id="idea-title">What is HTML?</h2>
+          <p class="section-lede"><strong>HTML (HyperText Markup Language)</strong> is the standard markup language for creating web pages. It describes how headings, paragraphs, images, links and tables fit together.</p>
+        </header>
+
+        <div class="concept-definitions">
+          <p><strong>Hypertext</strong> is text that contains links to other pages or to sections of the same page. For example, the Demonstration link above takes you straight to the HTML examples.</p>
+          <p><strong>A markup language</strong> uses tags to describe what content means. The <code>&lt;h1&gt;</code> tag identifies a main heading, while <code>&lt;p&gt;</code> marks a paragraph.</p>
+          <p><strong>A web page</strong> is a document that a browser displays. HTML provides its structure, CSS controls its appearance, and JavaScript adds interactive behaviour.</p>
+        </div>
+
+        <div class="html-intro">
+          <h3>Let’s see an example</h3>
+          <figure class="html-map">
+            <figcaption>HTML structure <a href="assets/html-structure.png">Enlarge ↗</a></figcaption>
+            <a class="map-image" href="assets/html-structure.png" aria-label="Open the HTML structure diagram at full size">
+              <img src="assets/html-structure.png" width="1536" height="1024" alt="After the doctype, the HTML root contains a head and a body. The head sets the tab title to CET138. The body contains an h1 heading, My portfolio, and a paragraph, By Deep Bikram.">
+            </a>
+          </figure>
+          <figure class="html-map">
+            <figcaption>Browser preview <a href="assets/portfolio-example.html" target="_blank" rel="noopener">Open in new tab ↗</a></figcaption>
+            <a class="map-image" href="assets/browser-preview.png" aria-label="Enlarge the browser preview">
+              <img src="assets/browser-preview.png" width="1008" height="640" alt="Browser tab titled CET138 showing the heading My portfolio and the paragraph By Deep Bikram.">
+            </a>
+            <dl class="preview-key">
+              <dt><code>&lt;title&gt;</code></dt><dd>“CET138” appears in the tab.</dd>
+              <dt><code>&lt;h1&gt;</code></dt><dd>“My portfolio” is the main heading.</dd>
+              <dt><code>&lt;p&gt;</code></dt><dd>“By Deep Bikram” is a paragraph.</dd>
+            </dl>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 How it's built -->
+<section class="chapter-section" tabindex="-1" id="how" aria-labelledby="how-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">02 · Implementation</p>
+          <h2 id="how-title">How is HTML used in web development?</h2>
+          <p class="section-lede">I used <strong>semantic HTML</strong> to describe the purpose of each part of this portfolio. The examples below show how those choices affect navigation, form validation and access to workshop data.</p>
+        </header>
+        <div class="html-step">
+          <div>
+            <h3>Semantic HTML and page structure</h3>
+            <p>I grouped the chapter links in <code>&lt;nav&gt;</code> and placed the lesson in <code>&lt;main&gt;</code>. These landmarks let screen reader users move directly to the navigation or the main content.</p>
+            <p>The headings describe the page outline. I used <code>h1</code> for the page title, <code>h2</code> for each section and <code>h3</code> for topics within a section.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/code-navigation.png" aria-label="Enlarge navigation code screenshot">
+              <img src="assets/code-navigation.png" width="2400" height="1008" loading="lazy" alt="VS Code screenshot of the navigation example">
+            </a>
+            <pre class="snippet-text"><code><b>&lt;main</b>&gt;
+  <b>&lt;nav</b> aria-label="On this page"&gt;
+    <b>&lt;a</b> href="#idea"&gt;Concept<b>&lt;/a</b>&gt;
+  <b>&lt;/nav</b>&gt;
+  <b>&lt;section</b> id="idea"&gt;
+    <b>&lt;h2</b>&gt;What is HTML?<b>&lt;/h2</b>&gt;
+  <b>&lt;/section</b>&gt;
+<b>&lt;/main</b>&gt;</code></pre>
+          </div>
+        </div>
+        <div class="html-step">
+          <div>
+            <h3>HTML forms and user input</h3>
+            <p>Each field in the workshop form has a visible label. I matched the label’s <code>for</code> attribute to the input’s <code>id</code> so clicking “Email address” focuses the field.</p>
+            <p>The <code>name</code> attribute identifies the field in the form data. Here, <code>name="email"</code> lets the preview script retrieve the address, while <code>autocomplete="email"</code> helps the browser suggest a saved address.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/code-email.png" aria-label="Enlarge email code screenshot">
+              <img src="assets/code-email.png" width="2400" height="784" loading="lazy" alt="VS Code screenshot of the email example">
+            </a>
+            <pre class="snippet-text"><code><b>&lt;label</b> for="bookEmail"&gt;Email address<b>&lt;/label</b>&gt;
+<b>&lt;input</b> id="bookEmail"
+       name="email"
+       type="email"
+       autocomplete="email"
+       required&gt;</code></pre>
+          </div>
+        </div>
+        <div class="html-step">
+          <div>
+            <h3>Form validation and grouped controls</h3>
+            <p>I grouped the ticket options in a <code>fieldset</code> and used a <code>legend</code> to name the group. All options share <code>name="ticket"</code>, so choosing Guest clears Student.</p>
+            <p>The <code>required</code> attribute makes the browser check that one option is selected. Each button has a distinct <code>value</code> that identifies the chosen ticket. <a href="#lab-booking">Test the form</a>.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/code-tickets.png" aria-label="Enlarge tickets code screenshot">
+              <img src="assets/code-tickets.png" width="2400" height="1344" loading="lazy" alt="VS Code screenshot of the tickets example">
+            </a>
+            <pre class="snippet-text"><code><b>&lt;fieldset</b>&gt;
+  <b>&lt;legend</b>&gt;Ticket type<b>&lt;/legend</b>&gt;
+  <b>&lt;label</b>&gt;
+    <b>&lt;input</b> type="radio" name="ticket"
+           value="student" required&gt; Student
+  <b>&lt;/label</b>&gt;
+  <b>&lt;label</b>&gt;
+    <b>&lt;input</b> type="radio" name="ticket"
+           value="guest"&gt; Guest
+  <b>&lt;/label</b>&gt;
+<b>&lt;/fieldset</b>&gt;</code></pre>
+          </div>
+        </div>
+        <div class="html-step">
+          <div>
+            <h3>HTML tables and data organisation</h3>
+            <p>The <code>caption</code> names the timetable. Header cells identify the session and the quantity, so a reader can interpret <strong>12</strong> as the number of seats for HTML forms.</p>
+            <p>I used <code>scope="row"</code> for session names and <code>scope="col"</code> for column headings. These associations help screen readers announce the context of a cell. <a href="#lab-tables">View the class timetable</a>.</p>
+          </div>
+          <div class="snippet-shot">
+            <a class="map-image" href="assets/code-sessions.png" aria-label="Enlarge sessions code screenshot">
+              <img src="assets/code-sessions.png" width="2400" height="1344" loading="lazy" alt="VS Code screenshot of the sessions example">
+            </a>
+            <pre class="snippet-text"><code><b>&lt;table</b>&gt;
+  <b>&lt;caption</b>&gt;Workshop sessions<b>&lt;/caption</b>&gt;
+  <b>&lt;tr</b>&gt;
+    <b>&lt;th</b> scope="col"&gt;Session<b>&lt;/th</b>&gt;
+    <b>&lt;th</b> scope="col"&gt;Seats<b>&lt;/th</b>&gt;
+  <b>&lt;/tr</b>&gt;
+  <b>&lt;tr</b>&gt;
+    <b>&lt;th</b> scope="row"&gt;HTML forms<b>&lt;/th</b>&gt;
+    <b>&lt;td</b>&gt;12<b>&lt;/td</b>&gt;
+  <b>&lt;/tr</b>&gt;
+<b>&lt;/table</b>&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Try it live -->
+<section class="chapter-section" tabindex="-1" id="demo" aria-labelledby="demo-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">03 · Demonstration</p>
+          <h2 id="demo-title">How does HTML work in practice?</h2>
+          <p class="section-lede">Compare heading levels, test a registration form and read a weekly timetable.</p>
+        </header>
+
+        <div class="lab-stack">
+          <div class="browser" id="lab-tags">
+            <div class="lab-head">
+              <p class="lab-eyebrow">Example 01</p>
+              <h3>HTML headings and paragraphs</h3>
+              <p>Choose a tag to see how the browser displays the same words. Heading levels describe the page outline. Use CSS to adjust the text size.</p>
+            </div>
+            <div class="lab-body">
+              <div class="heading-options" role="group" aria-label="Select an HTML element">
+                <button type="button" data-element="h1" aria-pressed="true">H1</button>
+                <button type="button" data-element="h2" aria-pressed="false">H2</button>
+                <button type="button" data-element="h3" aria-pressed="false">H3</button>
+                <button type="button" data-element="h4" aria-pressed="false">H4</button>
+                <button type="button" data-element="h5" aria-pressed="false">H5</button>
+                <button type="button" data-element="h6" aria-pressed="false">H6</button>
+                <button type="button" data-element="p" aria-pressed="false">Paragraph</button>
+              </div>
+              <div class="heading-pair">
+                <figure>
+                  <figcaption>HTML snippet</figcaption>
+                  <div class="heading-shot">
+                    <img id="headingImage" src="assets/heading-h1.png" width="1880" height="672" alt="Welcome to my website inside an h1 element">
+                  </div>
+                </figure>
+                <figure>
+                  <figcaption>Browser preview</figcaption>
+                  <iframe id="headingPreview" title="Selected HTML element with default browser styles" sandbox></iframe>
+                </figure>
+              </div>
+              <p class="demo-result" id="headingResult" role="status"></p>
+            </div>
+          </div>
+
+          <div class="browser" id="lab-booking">
+            <div class="lab-head">
+              <p class="lab-eyebrow">Example 02</p>
+              <h3>HTML forms and validation</h3>
+              <p id="stageHint" aria-live="polite">Click a label to focus its field. Enter sample details or leave a field blank to test validation.</p>
+            </div>
+            <div class="lab-body">
+              <div class="heading-options" role="group" aria-label="Registration stage">
+                <button type="button" data-stage="structure" aria-pressed="true">01 · Form structure</button>
+                <button type="button" data-stage="validation" aria-pressed="false">02 · Validation</button>
+                <button type="button" data-stage="submission" aria-pressed="false">03 · Submission</button>
+              </div>
+              <div class="registration-pair">
+                <figure>
+                  <figcaption id="snippetLabel">HTML snippet</figcaption>
+                  <a class="map-image" id="registerShot" href="assets/register-structure.png" target="_blank" rel="noopener">
+                    <img src="assets/register-structure.png" alt="HTML labels use for to match the IDs of the name, email and course fields. Continue submits the form.">
+                  </a>
+                </figure>
+                <div>
+                  <h4>Course registration</h4>
+                  <form id="bookingForm" aria-label="Course registration">
+                    <label for="bookName">Full name</label>
+                    <input id="bookName" name="name" autocomplete="name">
+                    <label for="bookEmail">Email address</label>
+                    <input id="bookEmail" name="email" autocomplete="email">
+                    <label for="course">Course</label>
+                    <select id="course" name="course">
+                      <option value="">Choose a course</option>
+                      <option>HTML</option>
+                      <option>CSS</option>
+                      <option>JavaScript</option>
+                    </select>
+                    <button type="submit" disabled>Continue</button>
+                  </form>
+                  <div id="confirmation" hidden>
+                    <h4 tabindex="-1">Form submitted successfully</h4>
+                    <p>This demo keeps your details on this page. No registration was sent.</p>
+                    <dl>
+                      <dt>Full name</dt><dd id="nameResult"></dd>
+                      <dt>Email address</dt><dd id="emailResult"></dd>
+                      <dt>Course</dt><dd id="courseResult"></dd>
+                    </dl>
+                    <button type="button">Start again</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lab 3: Tables -->
+          <div class="browser" id="lab-tables">
+            <div class="lab-head">
+              <p class="lab-eyebrow">Example 03</p>
+              <h3>Weekly timetable · Merging cells</h3>
+              <p>Monday’s lab lasts two hours and lunch happens at the same time every day. Toggle the two attributes to see how many table cells each arrangement needs.</p>
+            </div>
+            <div class="lab-body">
+              <div class="example-controls">
+                <label><input type="checkbox" id="mergeLab" checked> Merge Monday’s lab <code>rowspan</code></label>
+                <label><input type="checkbox" id="mergeLunch" checked> Merge lunch breaks <code>colspan</code></label>
+              </div>
+              <div class="schedule-pair">
+                <figure>
+                  <figcaption>HTML snippet</figcaption>
+                  <a id="scheduleShot" class="map-image" href="assets/timetable-11.png">
+                    <img id="scheduleSource" src="assets/timetable-11.png" width="1792" height="1232" alt="VS Code showing rowspan 2 for Monday and colspan 5 for lunch">
+                  </a>
+                </figure>
+                <div class="schedule-scroll" role="region" aria-label="Scrollable weekly timetable" tabindex="0">
+                  <table id="demoSchedule">
+                    <caption>Sample timetable</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Time</th>
+                        <th scope="col">Monday</th>
+                        <th scope="col">Tuesday</th>
+                        <th scope="col">Wednesday</th>
+                        <th scope="col">Thursday</th>
+                        <th scope="col">Friday</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">10:00–11:00</th>
+                        <td rowspan="2">HTML lab</td>
+                        <td>CSS selectors</td>
+                        <td>JavaScript</td>
+                        <td>Forms</td>
+                        <td>Databases</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">11:00–12:00</th>
+                        <td>Flexbox</td>
+                        <td>DOM events</td>
+                        <td>Validation</td>
+                        <td>SQL queries</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">12:00–13:00</th>
+                        <td colspan="5">Lunch break</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">13:00–14:00</th>
+                        <td>Accessibility</td>
+                        <td>CSS Grid</td>
+                        <td>Debugging</td>
+                        <td>Bootstrap</td>
+                        <td>Project review</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Notes -->
+<section class="chapter-section" tabindex="-1" id="terms" aria-labelledby="terms-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">04 · HTML tags</p>
+          <h2 id="terms-title">Common HTML tags and where to use them</h2>
+          <p class="section-lede">An <strong>element</strong> describes a part of the page. An <strong>attribute</strong> adds information or changes how that element behaves. For example, <code>&lt;a&gt;</code> creates a link when its <code>href</code> supplies a destination.</p>
+        </header>
+
+        <div class="html-reference">
+          <div id="htmlTerms">
+            <div class="term-group">
+              <h3>Page structure</h3>
+              <table aria-label="Page structure">
+                <thead>
+                  <tr><th scope="col">Tag</th><th scope="col">What it does</th><th scope="col">Where to use it</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row"><code>&lt;title&gt;</code></th> <td>Names the page in the browser tab</td> <td>Inside the head of each page</td></tr>
+                  <tr><th scope="row"><code>&lt;header&gt;</code></th> <td>Introduces a page or section</td> <td>At the top of a portfolio, around the name and logo</td></tr>
+                  <tr><th scope="row"><code>&lt;nav&gt;</code></th> <td>Groups navigation links</td> <td>In the menu linking to each lesson</td></tr>
+                  <tr><th scope="row"><code>&lt;main&gt;</code></th> <td>Contains the main content</td> <td>Around the lesson and its exercises</td></tr>
+                  <tr><th scope="row"><code>&lt;section&gt;</code></th> <td>Groups content on one topic</td> <td>Around a demo and its instructions</td></tr>
+                  <tr><th scope="row"><code>&lt;footer&gt;</code></th> <td>Provides closing information</td> <td>At the end of a page, around contact details</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="term-group">
+              <h3>Text, links and images</h3>
+              <table aria-label="Text, links and images">
+                <thead>
+                  <tr><th scope="col">Tag</th><th scope="col">What it does</th><th scope="col">Where to use it</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row"><code>&lt;h1&gt;</code></th> <td>Marks the top-level heading</td> <td>For the title of a lesson</td></tr>
+                  <tr><th scope="row"><code>&lt;h2&gt;</code></th> <td>Marks a second-level heading</td> <td>For a topic within the lesson</td></tr>
+                  <tr><th scope="row"><code>&lt;p&gt;</code></th> <td>Defines a paragraph</td> <td>For the introduction below a heading</td></tr>
+                  <tr><th scope="row"><code>&lt;a&gt;</code></th> <td>Creates a link with <code>href</code></td> <td>In a contents list linking to a section</td></tr>
+                  <tr><th scope="row"><code>&lt;img&gt;</code></th> <td>Embeds an image</td> <td>For a project screenshot with descriptive <code>alt</code> text</td></tr>
+                  <tr><th scope="row"><code>&lt;ul&gt;</code></th> <td>Groups items when order does not matter</td> <td>For a list of skills</td></tr>
+                  <tr><th scope="row"><code>&lt;ol&gt;</code></th> <td>Groups items in a specific order</td> <td>For step-by-step instructions</td></tr>
+                  <tr><th scope="row"><code>&lt;li&gt;</code></th> <td>Marks one list item</td> <td>Inside a list, for each skill or step</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="term-group">
+              <h3>Forms and tables</h3>
+              <table aria-label="Forms and tables">
+                <thead>
+                  <tr><th scope="col">Tag</th><th scope="col">What it does</th><th scope="col">Where to use it</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row"><code>&lt;form&gt;</code></th> <td>Groups controls for submission</td> <td>Around the fields in a contact form</td></tr>
+                  <tr><th scope="row"><code>&lt;label&gt;</code></th> <td>Names a form control</td> <td>Beside the email field, linked by matching <code>for</code> and <code>id</code> values</td></tr>
+                  <tr><th scope="row"><code>&lt;input&gt;</code></th> <td>Accepts a value</td> <td>For an email address using <code>type="email"</code></td></tr>
+                  <tr><th scope="row"><code>&lt;button&gt;</code></th> <td>Triggers an action</td> <td>At the end of a form to submit it</td></tr>
+                  <tr><th scope="row"><code>&lt;table&gt;</code></th> <td>Organises data into rows and columns</td> <td>For a weekly timetable</td></tr>
+                  <tr><th scope="row"><code>&lt;caption&gt;</code></th> <td>Gives a table a title</td> <td>Inside the table, before the rows</td></tr>
+                  <tr><th scope="row"><code>&lt;tr&gt;</code></th> <td>Defines a table row</td> <td>For one lesson in the timetable</td></tr>
+                  <tr><th scope="row"><code>&lt;th&gt;</code></th> <td>Identifies a row or column</td> <td>For a column heading such as “Time”</td></tr>
+                  <tr><th scope="row"><code>&lt;td&gt;</code></th> <td>Holds a data value</td> <td>For a lesson time such as “10:00”</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="term-group">
+              <h3>Essential HTML attributes</h3>
+              <dl class="html-gloss">
+                <div><dt><code>lang</code></dt><dd>Declare the language of the page or a passage for assistive technology.</dd></div>
+                <div><dt><code>id · class</code></dt><dd>Give an element a unique identifier or assign reusable class names.</dd></div>
+                <div><dt><code>href</code></dt><dd>Specify a link destination. A value of #demo jumps to the section with id="demo".</dd></div>
+                <div><dt><code>src · alt</code></dt><dd>Specify the source of an image and its text alternative.</dd></div>
+                <div><dt><code>for</code></dt><dd>Connect a label to the control with the matching id.</dd></div>
+                <div><dt><code>type</code></dt><dd>Choose how an input behaves. For example, type="email" checks the format of an address.</dd></div>
+                <div><dt><code>name · value</code></dt><dd>Identify a field and the data it contributes to a form.</dd></div>
+                <div><dt><code>required</code></dt><dd>Require a value or selection before the form can be submitted.</dd></div>
+                <div><dt><code>minlength · maxlength</code></dt><dd>Set lower and upper limits on text length.</dd></div>
+                <div><dt><code>autocomplete</code></dt><dd>Tell the browser what kind of saved information to suggest.</dd></div>
+                <div><dt><code>scope</code></dt><dd>Indicate whether a table header applies to a row or column.</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <div class="lesson-notes">
+          <details>
+            <summary>References and further reading</summary>
+            <ul>
+              <li><a href="https://html.spec.whatwg.org/multipage/">WHATWG HTML Living Standard</a></li>
+              <li><a href="https://html.spec.whatwg.org/multipage/semantics.html">Document metadata and titles</a></li>
+              <li><a href="https://html.spec.whatwg.org/multipage/forms.html">Forms, labels and controls</a></li>
+              <li><a href="https://html.spec.whatwg.org/multipage/tables.html">Tables, captions and headers</a></li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+
+        <nav class="chapter-pager" aria-label="Project navigation">
+          <a class="pager-link pager-link--prev" href="full-stack.html">
+            <span class="pager-label">← Previous project</span>
+            <span class="pager-title">01 · Request Journey</span>
+          </a>
+          <a class="pager-link pager-link--home" href="index.html#topics"><span class="pager-title">All projects</span></a>
+          <a class="pager-link pager-link--next" href="css.html">
+            <span class="pager-label">Next project →</span>
+            <span class="pager-title">03 · CSS Lab</span>
+          </a>
+        </nav>
   </main>
 
-  <footer class="site-foot">
-    <div class="wrap">
-      <p>Built by <strong>Deep Bikram Thapa Chhetri</strong> · CET138 Full Stack Development ePortfolio</p>
-      <div class="foot-links">
-        <a href="index.html">Overview</a>
-        <a href="css.html">CSS</a>
-        <a href="bootstrap.html">Bootstrap</a>
-        <a href="javascript.html">JavaScript</a>
-        <a href="report.html">Report</a>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="footer-brand" href="index.html">Deep Bikram Thapa Chhetri</a>
+        <p class="footer-text">Full-stack development portfolio, built for CET138 Assignment 1 at ISMT College Butwal. Five projects, each explained and demonstrated with a working example.</p>
       </div>
+      <div>
+        <p class="footer-heading">Case studies</p>
+        <ul class="footer-links">
+          <li><a href="full-stack.html">01 · Request Journey</a></li>
+          <li><a href="html.html">02 · HTML Foundations</a></li>
+          <li><a href="css.html">03 · CSS Lab</a></li>
+          <li><a href="bootstrap.html">04 · Bootstrap Sandbox</a></li>
+          <li><a href="javascript.html">05 · Revision Planner</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <p class="footer-heading">Education</p>
+        <p><strong>BSc (Hons) Computer Systems Engineering</strong></p>
+        <p>ISMT College Butwal · University of Sunderland</p>
+        <p>Butwal, Nepal</p>
+        <p><a href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer">github.com/deepbikram ↗</a></p>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>© 2026 Deep Bikram Thapa Chhetri · Built with HTML, CSS, JavaScript and Bootstrap 5.3.3</span>
+      <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 </body>

@@ -1,497 +1,618 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CSS — Cascade, Layout and Theming | Full Stack Portfolio</title>
-  <meta name="description" content="A working CSS demonstration: specificity, the box model, flexbox, grid, custom properties, container queries and motion, all interactive.">
-  <meta name="color-scheme" content="dark light">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffb26b'/%3E%3Cpath d='M30 62l14-24M56 38l14 24M34 44h32' stroke='%23201207' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-  <script>
-    try {
-      var saved = localStorage.getItem("theme");
-      if (saved) document.documentElement.dataset.theme = saved;
-    } catch (e) {}
-  </script>
-  <link rel="stylesheet" href="assets/styles.css">
-  <script src="assets/main.js" defer></script>
+  <title>CSS — CSS Lab case study · Deep Bikram Thapa Chhetri</title>
+  <meta name="description" content="CSS Lab is a CSS case study with four browser-measured experiments: a box model calculator, a specificity duel, a Flexbox versus Grid playground and a live design-token editor.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#121413">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="page page-css" id="top" data-page="css">
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="site-head">
-    <div class="wrap">
-      <a class="brand" href="index.html"><span class="brand-mark">~/</span>portfolio</a>
-      <button class="icon-btn menu-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri — home">
+        <span class="brand-name">Deep Bikram<span class="brand-dot" aria-hidden="true">.</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
       </button>
-      <nav class="topnav" id="nav-menu" aria-label="Sections">
-        <a href="index.html">Overview</a>
-        <a href="html.html">HTML</a>
-        <a href="css.html" aria-current="page">CSS</a>
-        <a href="bootstrap.html">Bootstrap</a>
-        <a href="javascript.html">JavaScript</a>
-        <a href="report.html">Report</a>
-        <div class="topnav-actions">
-          <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"></button>
-        </div>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html" aria-current="page">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="full-stack.html">Full stack</a></li>
+        </ul>
+        <a class="nav-github" href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="page-head">
+    <!-- Chapter hero -->
+    <section class="chapter-hero" aria-labelledby="chapter-title">
+      <div class="wrap chapter-hero-grid">
+        <div class="chapter-hero-copy">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">Home</a></li>
+              <li aria-current="page">CSS Lab</li>
+            </ol>
+          </nav>
+          <h1 id="chapter-title">CSS Lab</h1>
+          <p class="lede">CSS Lab is a set of four browser-measured experiments: a box-model calculator, a specificity duel, a Flexbox-versus-Grid playground and a live design-token editor. Change the controls and the browser reports what it actually computed — no guessed numbers.</p>
+        </div>
+
+        <aside class="chapter-plate" aria-label="Case study at a glance">
+          <p class="plate-title">CSS Lab</p>
+          <dl class="plate-readings">
+    <div><dt>Live labs</dt><dd>Box model · Specificity · Layout · Tokens</dd></div>
+    <div><dt>Readouts</dt><dd>Measured by the browser</dd></div>
+    <div><dt>Covers</dt><dd>Cascade, box model, Flexbox, Grid</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <div class="chapter-subnav">
       <div class="wrap">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="index.html">Portfolio</a>
-          <span aria-hidden="true">/</span>
-          <span>CSS</span>
+        <nav class="page-toc" aria-label="On this page">
+        <a href="#demo">Try it live</a>
+        <a href="#how">How it's built</a>
+        <a href="#idea">The idea</a>
+        <a href="#terms">Notes</a>
         </nav>
-        <p class="kicker">Section 03</p>
-        <h1>Cascading Style Sheets turn a document into a design</h1>
-        <p class="lead">
-          CSS is a set of rules that match elements and change how they are painted and
-          laid out. The hard part is not the syntax — it is knowing which rule wins, what a
-          box actually measures, and when to reach for flexbox rather than grid. Every
-          panel below is live; change something and watch the rule take effect.
-        </p>
-        <ul class="tags">
-          <li class="tag tag-accent">cascade</li>
-          <li class="tag">box model</li>
-          <li class="tag">flexbox</li>
-          <li class="tag">grid</li>
-          <li class="tag">custom properties</li>
-          <li class="tag">container queries</li>
-        </ul>
       </div>
-    </section>
+    </div>
 
-    <!-- 1. Cascade -------------------------------------------------------- -->
-    <section aria-labelledby="cascade-title">
-      <div class="wrap">
-        <h2 id="cascade-title">1. The cascade decides which rule wins</h2>
-        <p class="lead mt-24">
-          When two rules target the same element, the browser compares their origin and
-          importance, then their specificity, then their order. Specificity is written as
-          three numbers: <span class="mono">(ids, classes, elements)</span>.
-        </p>
+    <!-- 01 The big idea -->
+        <!-- 01 Try it live -->
+<section class="chapter-section chapter-section--tint" tabindex="-1" id="demo" aria-labelledby="demo-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">01 · Try it live</p>
+          <h2 id="demo-title">Four labs for four core ideas</h2>
+          <p class="section-lede">Every lab applies real CSS to real elements, then reads back what the browser computed. Change the controls and watch the values update live.</p>
+        </header>
 
-        <div class="split mt-40">
-          <div class="demo">
-            <div class="demo-head"><span class="demo-title">three rules, one paragraph</span></div>
-            <div class="demo-body">
-              <p class="spec-demo" id="spec-demo">
-                I am styled by the highest-specificity rule that matches me.
-              </p>
-              <div class="spec-list">
-                <div class="spec-row">
-                  <code>p { color: … }</code>
-                  <span class="spec-weight">0,0,1</span>
-                  <span class="spec-loses" id="spec-loses-1">loses</span>
-                </div>
-                <div class="spec-row">
-                  <code>.spec-demo { color: … }</code>
-                  <span class="spec-weight">0,1,0</span>
-                  <span class="spec-loses" id="spec-loses-2">loses</span>
-                </div>
-                <div class="spec-row">
-                  <code>p.spec-demo:first-child { color: … }</code>
-                  <span class="spec-weight">0,2,1</span>
-                  <span class="spec-wins">wins</span>
-                </div>
-              </div>
-              <p class="demo-note" id="spec-readout"></p>
+        <div class="lab-stack">
+          <!-- Lab 01: Box model -->
+          <div class="browser" id="lab-box-model">
+            <div class="lab-head">
+              <p class="lab-eyebrow">Lab 01 · Box model</p>
+              <h3>A 200 px box, live.</h3>
+              <ul class="lab-rules">
+                <li><span class="rule-if">Drag the padding</span><span class="rule-arrow" aria-hidden="true">→</span><span>content shrinks, the box stays 200 px</span></li>
+                <li><span class="rule-if">Flip to content-box</span><span class="rule-arrow" aria-hidden="true">→</span><span>the whole box grows instead</span></li>
+              </ul>
             </div>
-          </div>
-
-          <div class="code">
-            <div class="code-bar"><span>cascade.css</span>
-              <button class="copy-btn" type="button">Copy</button>
-            </div>
-            <pre><code>/* 0,0,1 — one element */
-p { color: #98a1b1; }
-
-/* 0,1,0 — one class beats any number of elements */
-.spec-demo { color: #ffb26b; }
-
-/* 0,2,1 — two classes and an element */
-p.spec-demo:first-child { color: #7fd6a8; }
-
-/* Later in the file wins only when specificity ties */
-.spec-demo { color: red; }</code></pre>
-            <p class="demo-note" style="padding:14px 18px;margin:0;border-top:1px solid var(--line)">
-              The rendered paragraph is green because the last rule never gets compared —
-              the first three have already decided. <code>!important</code> would
-              override both, which is exactly why it is a last resort.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Box model ------------------------------------------------------ -->
-    <section aria-labelledby="box-title">
-      <div class="wrap">
-        <h2 id="box-title">2. Every element is a box</h2>
-        <p class="lead mt-24">
-          Content, padding, border and margin. <code>box-sizing: border-box</code> makes
-          <code>width</code> include the padding and border, which is why it is the first
-          rule in almost every modern stylesheet.
-        </p>
-
-        <div class="split mt-40">
-          <div class="demo">
-            <div class="demo-head"><span class="demo-title">live box model</span></div>
-            <div class="demo-body">
-              <div class="box-stage">
-                <div class="box-demo" id="box-demo">content</div>
-              </div>
-              <div class="form mt-24">
-                <div class="range-row">
-                  <label for="box-padding">padding</label>
-                  <input type="range" id="box-padding" min="0" max="48" value="16">
+            <div class="lab-body">
+              <div class="bm-grid">
+                <div>
+                  <div class="bm-stage" id="bmStage" role="img" aria-label="Box model preview: a 200 pixel border-box element with 16 pixel padding, 3 pixel border and 10 pixel margin.">
+                    <div class="bm-box" id="bmBox">
+                      <div class="bm-content" id="bmContent">content</div>
+                    </div>
+                  </div>
+                  <ul class="bm-legend" aria-hidden="true">
+                    <li><span class="swatch swatch--margin"></span>Margin (striped stage)</li>
+                    <li><span class="swatch swatch--border"></span>Border</li>
+                    <li><span class="swatch swatch--padding"></span>Padding</li>
+                    <li><span class="swatch swatch--content"></span>Content</li>
+                  </ul>
                 </div>
-                <div class="range-row">
-                  <label for="box-border">border</label>
-                  <input type="range" id="box-border" min="0" max="16" value="2">
-                </div>
-                <div class="range-row">
-                  <label for="box-margin">margin</label>
-                  <input type="range" id="box-margin" min="0" max="40" value="8">
+
+                <div class="bm-controls">
+                  <div class="range-row">
+                    <label for="bmWidth">Declared width <output id="bmWidthOut" for="bmWidth">200 px</output></label>
+                    <input type="range" id="bmWidth" min="120" max="260" step="4" value="200">
+                  </div>
+                  <div class="range-row">
+                    <label for="bmPadding">Padding (each side) <output id="bmPaddingOut" for="bmPadding">16 px</output></label>
+                    <input type="range" id="bmPadding" min="0" max="28" step="1" value="16">
+                  </div>
+                  <div class="range-row">
+                    <label for="bmBorder">Border width <output id="bmBorderOut" for="bmBorder">4 px</output></label>
+                    <input type="range" id="bmBorder" min="0" max="8" step="1" value="4">
+                  </div>
+                  <div class="range-row">
+                    <label for="bmMargin">Margin (each side) <output id="bmMarginOut" for="bmMargin">10 px</output></label>
+                    <input type="range" id="bmMargin" min="0" max="20" step="2" value="10">
+                  </div>
+                  <div class="bm-sizing">
+                    <span>Sizing rule</span>
+                    <div class="seg" role="radiogroup" aria-label="Box sizing rule">
+                      <label class="seg-item"><input type="radio" name="bmSizing" value="border-box" checked><span>border-box</span></label>
+                      <label class="seg-item"><input type="radio" name="bmSizing" value="content-box"><span>content-box</span></label>
+                    </div>
+                  </div>
+
+                  <dl class="bm-stats" aria-live="polite">
+                    <div class="stat"><dt>Declared width</dt><dd id="bmDeclared">200 px</dd></div>
+                    <div class="stat"><dt>Content width</dt><dd id="bmContentWidth">160 px</dd></div>
+                    <div class="stat"><dt>Border-box width</dt><dd id="bmBorderWidth">200 px</dd></div>
+                    <div class="stat stat--highlight"><dt>Total incl. margin</dt><dd id="bmTotalWidth">220 px</dd></div>
+                  </dl>
+                  <p class="bm-formula" id="bmFormula"></p>
+                  <button class="btn-site btn-site--sm bm-reset" type="button" id="bmReset">Reset lab</button>
                 </div>
               </div>
-              <p class="demo-note" id="box-readout"></p>
+
+              <details class="lab-explainer">
+                <summary>How this lab measures the box</summary>
+                <p>The script sets real inline styles on the element: <code>box-sizing</code>, <code>width</code>, <code>padding</code>, <code>border-width</code> and <code>margin</code>. It then asks the browser for the rendered sizes with <code>getBoundingClientRect()</code> — the content child reports the content width and the box itself reports the border-box width. Adding twice the margin gives the total space. The striped stage is just a background behind the element, shown so the transparent margin area is visible.</p>
+              </details>
             </div>
           </div>
 
-          <div class="code">
-            <div class="code-bar"><span>box.css</span>
-              <button class="copy-btn" type="button">Copy</button>
+          <!-- Lab 02: Specificity duel -->
+          <div class="browser" id="lab-specificity">
+            <div class="lab-head">
+              <p class="lab-eyebrow">Lab 02 · Specificity</p>
+              <h3>Three rules, one paragraph.</h3>
+              <ul class="lab-rules">
+                <li><span class="rule-if">Read the CSS</span><span class="rule-arrow" aria-hidden="true">→</span><span>predict the paragraph's colour before choosing</span></li>
+                <li><span class="rule-if">Pick a colour</span><span class="rule-arrow" aria-hidden="true">→</span><span>the browser's computed style names the winner</span></li>
+              </ul>
             </div>
-            <pre><code>*, *::before, *::after {
-  box-sizing: border-box;
-}
+            <div class="lab-body">
+              <div class="duel-grid">
+                <div>
+                  <div class="duel-meta">
+                    <span id="duelStep">Round 1 of 3</span>
+                    <strong id="duelScore">Score: 0</strong>
+                  </div>
+                  <pre class="code" tabindex="0" role="region" aria-label="CSS rules for this round"><code id="duelCss">.note { color: #2551b8; }
+p { color: #b4451f; }</code></pre>
+                  <p class="duel-html" id="duelHtml">HTML: &lt;p class="note" id="target"&gt;Which colour applies?&lt;/p&gt;</p>
+                  <div class="duel-preview">
+                    <iframe class="duel-frame" id="duelFrame" title="Live preview for cascade round 1"></iframe>
+                  </div>
+                </div>
 
-.box {
-  width: 260px;
-  padding: 16px;
-  border: 2px solid currentColor;
-  margin: 8px;
-}
-
-/* With border-box the element stays 260px wide.
-   Without it, the rendered width becomes
-   260 + 32 + 4 = 296px. */</code></pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Flexbox -------------------------------------------------------- -->
-    <section aria-labelledby="flex-title">
-      <div class="wrap">
-        <h2 id="flex-title">3. Flexbox is for one dimension</h2>
-        <p class="lead mt-24">
-          Flexbox distributes free space along a single axis. It is the right tool for
-          navigation bars, button rows, card contents and centring — anything where the
-          items should line up with each other.
-        </p>
-
-        <div class="demo mt-40">
-          <div class="demo-head">
-            <span class="demo-title">flexbox playground</span>
-            <span class="tag">light DOM, real CSS</span>
-          </div>
-          <div class="demo-body">
-            <div class="toolbar" role="group" aria-label="justify-content">
-              <button class="control" type="button" data-flex-prop="justifyContent" data-flex-value="flex-start" aria-pressed="true">flex-start</button>
-              <button class="control" type="button" data-flex-prop="justifyContent" data-flex-value="center">center</button>
-              <button class="control" type="button" data-flex-prop="justifyContent" data-flex-value="space-between">space-between</button>
-              <button class="control" type="button" data-flex-prop="justifyContent" data-flex-value="space-around">space-around</button>
-            </div>
-            <div class="toolbar mt-24" role="group" aria-label="align-items">
-              <button class="control" type="button" data-flex-prop="alignItems" data-flex-value="stretch" aria-pressed="true">align: stretch</button>
-              <button class="control" type="button" data-flex-prop="alignItems" data-flex-value="flex-start">align: start</button>
-              <button class="control" type="button" data-flex-prop="alignItems" data-flex-value="center">align: center</button>
-              <button class="control" type="button" data-flex-prop="alignItems" data-flex-value="flex-end">align: end</button>
-            </div>
-
-            <div class="flex-stage mt-24" id="flex-stage">
-              <div class="flex-item">1</div>
-              <div class="flex-item tall">2</div>
-              <div class="flex-item">3</div>
-              <div class="flex-item">4</div>
-            </div>
-            <p class="demo-note" id="flex-readout">display: flex</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Grid ----------------------------------------------------------- -->
-    <section aria-labelledby="grid-title">
-      <div class="wrap">
-        <h2 id="grid-title">4. Grid is for two dimensions</h2>
-        <p class="lead mt-24">
-          Grid defines rows and columns at the same time, so items can align both ways and
-          span multiple tracks. <code>repeat(auto-fit, minmax(160px, 1fr))</code> is the
-          one-line responsive grid that needs no media queries at all.
-        </p>
-
-        <div class="demo mt-40">
-          <div class="demo-head">
-            <span class="demo-title">grid columns</span>
-            <span class="tag">resize the window too</span>
-          </div>
-          <div class="demo-body">
-            <div class="toolbar" role="group" aria-label="number of columns">
-              <button class="control" type="button" data-cols="1">1 column</button>
-              <button class="control" type="button" data-cols="2">2 columns</button>
-              <button class="control" type="button" data-cols="3" aria-pressed="true">3 columns</button>
-              <button class="control" type="button" data-cols="4">4 columns</button>
-            </div>
-            <div class="grid-stage mt-24" id="grid-stage">
-              <div class="grid-item">1</div>
-              <div class="grid-item">2</div>
-              <div class="grid-item">3</div>
-              <div class="grid-item">4</div>
-              <div class="grid-item">5</div>
-              <div class="grid-item">6</div>
-            </div>
-            <div class="grid-areas mt-24" aria-hidden="true">
-              <div class="ga ga-head">header</div>
-              <div class="ga ga-side">aside</div>
-              <div class="ga ga-main">main</div>
-              <div class="ga ga-foot">footer</div>
-            </div>
-            <p class="demo-note">
-              The lower diagram is built with named areas:
-              <code>grid-template-areas: "head head" "side main" "foot foot"</code>.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Custom properties ---------------------------------------------- -->
-    <section aria-labelledby="vars-title">
-      <div class="wrap">
-        <h2 id="vars-title">5. Custom properties make theming a variable swap</h2>
-        <p class="lead mt-24">
-          This whole site reads its colours from nine custom properties declared on
-          <code>:root</code>. The theme button in the header rewrites one attribute,
-          <code>data-theme</code>, and nine values change. The card below does the same
-          thing on a smaller scale.
-        </p>
-
-        <div class="split mt-40">
-          <div class="demo">
-            <div class="demo-head"><span class="demo-title">local theme</span></div>
-            <div class="demo-body">
-              <div class="theme-card" id="theme-card" data-variant="amber">
-                <h3>Component theme</h3>
-                <p>This card declares its own tokens. Nothing else on the page changes.</p>
-                <button class="theme-btn" type="button">Action</button>
-              </div>
-              <div class="toolbar mt-24" role="group" aria-label="card theme">
-                <button class="control" type="button" data-variant="amber" aria-pressed="true">amber</button>
-                <button class="control" type="button" data-variant="mint" aria-pressed="false">mint</button>
-                <button class="control" type="button" data-variant="rose" aria-pressed="false">rose</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="code">
-            <div class="code-bar"><span>tokens.css</span>
-              <button class="copy-btn" type="button">Copy</button>
-            </div>
-            <pre><code>.theme-card {
-  --local-accent: #ffb26b;
-  --local-ink: #201207;
-  background: var(--local-accent);
-  color: var(--local-ink);
-}
-
-.theme-card[data-variant="mint"] {
-  --local-accent: #7ee0c1;
-  --local-ink: #062019;
-}
-
-/* Component tokens cascade down to every
-   descendant, and can be redefined locally. */</code></pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Responsive ----------------------------------------------------- -->
-    <section aria-labelledby="responsive-title">
-      <div class="wrap">
-        <h2 id="responsive-title">6. Responsive means the component adapts to its space</h2>
-        <p class="lead mt-24">
-          Media queries ask how wide the <em>viewport</em> is. Container queries ask how
-          wide the <em>parent</em> is — which is the question a component actually cares
-          about. Drag the slider: the card switches layout when its own container crosses
-          340px.
-        </p>
-
-        <div class="demo mt-40">
-          <div class="demo-head"><span class="demo-title">container query</span></div>
-          <div class="demo-body">
-            <div class="cq-shell">
-              <div class="cq" id="cq-stage">
-                <div class="cq-card">
-                  <div class="cq-thumb" aria-hidden="true"></div>
-                  <div>
-                    <h3>Card title</h3>
-                    <p>This text sits under the thumbnail in a narrow container and beside it in a wide one.</p>
+                <div class="duel-side">
+                  <h4>Predict the result</h4>
+                  <p>Which colour will the paragraph in the preview actually be painted?</p>
+                  <div class="duel-options" id="duelOptions">
+                    <button class="duel-opt" type="button" data-color="brick"><span class="swatch-dot" style="background:#b4451f" aria-hidden="true"></span>Brick <code>#B4451F</code></button>
+                    <button class="duel-opt" type="button" data-color="cobalt"><span class="swatch-dot" style="background:#2551b8" aria-hidden="true"></span>Cobalt <code>#2551B8</code></button>
+                    <button class="duel-opt" type="button" data-color="forest"><span class="swatch-dot" style="background:#0e5a45" aria-hidden="true"></span>Forest <code>#0E5A45</code></button>
+                  </div>
+                  <p class="duel-feedback" id="duelFeedback" role="status" aria-live="polite"></p>
+                  <div class="duel-actions">
+                    <button class="btn-site btn-site--accent btn-site--sm" type="button" id="duelNext" hidden>Next round →</button>
+                    <button class="btn-site btn-site--accent btn-site--sm" type="button" id="duelRestart" hidden>Play again</button>
                   </div>
                 </div>
               </div>
+
+              <details class="lab-explainer">
+                <summary>How this lab resolves each round</summary>
+                <p>Each round writes a tiny HTML document — the shown CSS rules plus the shown HTML — into an iframe using its <code>srcdoc</code> attribute. The browser resolves the cascade inside that iframe exactly as it would on a normal page. When you choose an answer, the script reads the paragraph’s computed <code>color</code>, converts it from <code>rgb()</code> to a named option, and marks the correct button. Round 1 shows that a class beats an element; round 2 shows that an ID beats classes; round 3 shows that a directly targeted element beats an inherited value.</p>
+              </details>
             </div>
-            <div class="range-row mt-24">
-              <label for="cq-range">container</label>
-              <input type="range" id="cq-range" min="240" max="780" value="780">
-              <span class="mono muted" id="cq-readout"></span>
+          </div>
+
+          <!-- Lab 03: Flexbox vs Grid -->
+          <div class="browser" id="lab-layout">
+            <div class="lab-head">
+              <p class="lab-eyebrow">Lab 03 · Layout</p>
+              <h3>Same cards, three layouts.</h3>
+              <ul class="lab-rules">
+                <li><span class="rule-if">Switch the mode</span><span class="rule-arrow" aria-hidden="true">→</span><span>identical items reflow from flex to grid</span></li>
+                <li><span class="rule-if">Resize the window</span><span class="rule-arrow" aria-hidden="true">→</span><span>flex wraps on its own, grid follows its tracks</span></li>
+              </ul>
             </div>
-            <p class="demo-note">
-              <code>@container (min-width: 340px) { .cq-card { grid-template-columns: 96px 1fr; } }</code>
-            </p>
+            <div class="lab-body">
+              <div class="layout-grid">
+                <div>
+                  <div class="layout-controls">
+                    <div class="seg" role="radiogroup" aria-label="Layout mode">
+                      <label class="seg-item"><input type="radio" name="layoutMode" value="flex" checked><span>Flexbox · wrap</span></label>
+                      <label class="seg-item"><input type="radio" name="layoutMode" value="grid-2"><span>Grid · 2 columns</span></label>
+                      <label class="seg-item"><input type="radio" name="layoutMode" value="grid-auto"><span>Grid · auto-fit</span></label>
+                    </div>
+                  </div>
+                  <div class="layout-demo" id="layoutDemo" data-layout="flex">
+                    <div class="layout-item">HTML<small>structure</small></div>
+                    <div class="layout-item">CSS<small>presentation</small></div>
+                    <div class="layout-item">JavaScript<small>behaviour</small></div>
+                    <div class="layout-item">Bootstrap<small>responsive components</small></div>
+                  </div>
+                  <p class="layout-computed" id="layoutComputed" role="status">Computed display: flex — 4 items across 1 row.</p>
+                </div>
+                <div>
+                  <pre class="code" tabindex="0" role="region" aria-label="CSS for the selected layout mode"><code id="layoutCode">.layout-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.layout-item { flex: 1 1 140px; }</code></pre>
+                  <p class="code-caption">The code panel updates to show the exact rules being applied.</p>
+                </div>
+              </div>
+
+              <details class="lab-explainer">
+                <summary>How this lab updates the layout</summary>
+                <p>The radio buttons store a mode in <code>data-layout</code> on the container. Three attribute selectors in the stylesheet switch <code>display</code> between <code>flex</code> and <code>grid</code>, and change <code>grid-template-columns</code> between two fixed tracks and <code>repeat(auto-fit, minmax(120px, 1fr))</code>. The script then reads <code>getComputedStyle(container).display</code> and counts how many distinct row positions the items occupy.</p>
+              </details>
+            </div>
+          </div>
+
+          <!-- Lab 04: Design tokens -->
+          <div class="browser" id="lab-tokens">
+            <div class="lab-head">
+              <p class="lab-eyebrow">Lab 04 · Design tokens</p>
+              <h3>One card, three variables.</h3>
+              <ul class="lab-rules">
+                <li><span class="rule-if">Change a token</span><span class="rule-arrow" aria-hidden="true">→</span><span>every part of the card updates at once</span></li>
+                <li><span class="rule-if">Pick a weak accent</span><span class="rule-arrow" aria-hidden="true">→</span><span>the contrast readout fails it before it ships</span></li>
+              </ul>
+            </div>
+            <div class="lab-body">
+              <div class="token-grid">
+                <div class="token-preview" id="tokenPreview" style="--tp-accent: #0e5f48; --tp-accent-strong: #0a4535; --tp-accent-soft: #d9ebe2; --tp-radius: 14px; --tp-scale: 1;">
+                  <div class="tp-card">
+                    <div class="tp-card-top">
+                      <span class="tp-badge">CSS tokens</span>
+                      <span class="tp-dot" aria-hidden="true"></span>
+                    </div>
+                    <h4 class="tp-title">Accessible by default</h4>
+                    <p class="tp-text">One set of custom properties drives colour, shape and type. Change a token and every component updates with it.</p>
+                    <label class="tp-label" for="tpInput">Email address</label>
+                    <input class="tp-input" id="tpInput" type="email" placeholder="ada@example.com">
+                    <div class="tp-actions">
+                      <span class="tp-btn">Primary action</span>
+                      <span class="tp-btn tp-btn--ghost">Secondary</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="token-controls">
+                  <fieldset class="token-field">
+                    <legend>Accent colour</legend>
+                    <div class="token-swatches">
+                      <label class="token-swatch-label"><input type="radio" name="tpAccent" value="emerald" checked><span class="token-swatch token-swatch--emerald" aria-hidden="true"></span><span class="token-swatch-name">Emerald</span></label>
+                      <label class="token-swatch-label"><input type="radio" name="tpAccent" value="cobalt"><span class="token-swatch token-swatch--cobalt" aria-hidden="true"></span><span class="token-swatch-name">Cobalt</span></label>
+                      <label class="token-swatch-label"><input type="radio" name="tpAccent" value="terracotta"><span class="token-swatch token-swatch--terracotta" aria-hidden="true"></span><span class="token-swatch-name">Terracotta</span></label>
+                      <label class="token-swatch-label"><input type="radio" name="tpAccent" value="plum"><span class="token-swatch token-swatch--plum" aria-hidden="true"></span><span class="token-swatch-name">Plum</span></label>
+                    </div>
+                  </fieldset>
+
+                  <div class="range-row">
+                    <label for="tpRadius">Corner radius <output id="tpRadiusOut" for="tpRadius">14 px</output></label>
+                    <input type="range" id="tpRadius" min="0" max="24" step="2" value="14">
+                  </div>
+                  <div class="range-row">
+                    <label for="tpScale">Type scale <output id="tpScaleOut" for="tpScale">100%</output></label>
+                    <input type="range" id="tpScale" min="90" max="120" step="5" value="100">
+                  </div>
+
+                  <dl class="token-readout" aria-live="polite">
+                    <div><dt>Accent on paper</dt><dd id="tpContrast">—</dd></div>
+                    <div><dt>Radius token</dt><dd id="tpRadiusReadout">14 px</dd></div>
+                    <div><dt>Type scale</dt><dd id="tpScaleReadout">1.00</dd></div>
+                  </dl>
+                  <button class="btn-site btn-site--sm token-reset" type="button" id="tpReset">Reset tokens</button>
+                </div>
+              </div>
+
+              <pre class="code token-code" tabindex="0" role="region" aria-label="Generated CSS custom properties for the preview"><code id="tokenCode">.card {
+  --accent: #0e5f48;
+  --accent-strong: #0a4535;
+  --radius: 14px;
+  --type-scale: 1;
+  border-radius: var(--radius);
+  font-size: calc(1rem * var(--type-scale));
+}
+.card .button {
+  border-radius: calc(var(--radius) * 0.65);
+  background: var(--accent);
+}</code></pre>
+
+              <details class="lab-explainer">
+                <summary>How this lab updates the preview</summary>
+                <p>Each accent preset is a small token set. The script writes the chosen values to the preview wrapper with <code>style.setProperty('--tp-accent', value)</code> — the same custom properties a production stylesheet reads with <code>var()</code>. Radius controls feed the card, badge and buttons through one token and a nested <code>calc()</code>; the type scale feeds a single <code>font-size: calc(1rem * var(--tp-scale))</code> on the preview. The contrast readout converts the accent hex to relative luminance and applies the WCAG contrast formula against the paper background, so an inaccessible colour is caught before it ships.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 How it's built -->
+<section class="chapter-section" tabindex="-1" id="how" aria-labelledby="how-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">02 · How it's built</p>
+          <h2 id="how-title">The details behind the labs</h2>
+          <p class="section-lede">These are the rules and calculations the browser performs for the examples above — the same ideas you need to reason about any CSS layout.</p>
+        </header>
+
+        <div class="split">
+          <div class="prose">
+            <h3>Box model calculations</h3>
+            <p>Take a box with a declared width of <strong>200 px</strong>, padding of <strong>16 px</strong>, a <strong>4 px</strong> border and <strong>10 px</strong> margin on every side.</p>
+            <ul>
+              <li><strong>With <code>border-box</code>:</strong> the 200 px includes padding and border, so the content width is 200 − 2 × (16 + 4) = <strong>160 px</strong>. The border box stays 200 px wide, and the total space including margin is 200 + 2 × 10 = <strong>220 px</strong>.</li>
+              <li><strong>With <code>content-box</code>:</strong> the 200 px is the content width alone. The border box is 200 + 2 × (16 + 4) = <strong>240 px</strong>, and the total space is 240 + 20 = <strong>260 px</strong>.</li>
+            </ul>
+            <p>Padding and border therefore “cost” twice — once on each side. With <code>border-box</code>, increasing padding eats into the content area instead of pushing neighbours around, which is why most stylesheets set it on every element with the universal selector.</p>
+            <p>Margins can also <em>collapse</em>: when two vertical margins touch (for example, a heading above a paragraph), the larger one applies rather than their sum. Padding and border never collapse.</p>
+          </div>
+          <div>
+            <pre class="code" tabindex="0" role="region" aria-label="Global border-box rule and a mobile-first responsive example"><code><span class="c">/* Predictable widths everywhere */</span>
+*, *::before, *::after {
+  <span class="k">box-sizing</span>: border-box;
+}
+
+<span class="c">/* Fluid type: never smaller than 1.8rem, never</span>
+   <span class="c">larger than 2.75rem, scaling with the viewport */</span>
+<span class="k">h2</span> { <span class="k">font-size</span>: <span class="s">clamp(1.85rem, 3.6vw, 2.75rem)</span>; }
+
+<span class="c">/* Mobile-first: one column by default, two from 640px */</span>
+<span class="k">.topic-grid</span> {
+  <span class="k">display</span>: grid;
+  <span class="k">grid-template-columns</span>: <span class="s">1fr</span>;
+  <span class="k">gap</span>: 1.2rem;
+}
+<span class="k">@media</span> (min-width: 640px) {
+  <span class="k">.topic-grid</span> { <span class="k">grid-template-columns</span>: <span class="s">repeat(2, 1fr)</span>; }
+}</code></pre>
+            <p class="code-caption">Three patterns used throughout this portfolio’s own stylesheet.</p>
           </div>
         </div>
 
-        <div class="table-wrap mt-40">
+        <div class="split">
+          <div>
+            <pre class="code" tabindex="0" role="region" aria-label="Design tokens and a reduced-motion media query"><code><span class="c">/* One token set drives the whole interface */</span>
+<span class="k">:root</span> {
+  <span class="k">--paper</span>: #f5f2eb;
+  <span class="k">--ink</span>: #151716;
+  <span class="k">--accent</span>: #0e5f48;
+  <span class="k">--accent-wash</span>: #eef5f1;
+}
+
+<span class="k">body</span> { <span class="k">background</span>: <span class="s">var(--paper)</span>; <span class="k">color</span>: <span class="s">var(--ink)</span>; }
+<span class="k">.kicker</span> { <span class="k">color</span>: <span class="s">var(--accent)</span>; }
+<span class="k">.callout</span> {
+  <span class="k">border-left</span>: 2px solid <span class="s">var(--accent)</span>;
+  <span class="k">background</span>: <span class="s">var(--accent-wash)</span>;
+}
+
+<span class="c">/* Respect people who prefer less motion */</span>
+<span class="k">@media</span> (prefers-reduced-motion: reduce) {
+  <span class="k">*</span> {
+    <span class="k">animation-duration</span>: 0.01ms !important;
+    <span class="k">transition-duration</span>: 0.01ms !important;
+    <span class="k">scroll-behavior</span>: auto !important;
+  }
+}</code></pre>
+          </div>
+          <div class="prose">
+            <h3>Custom properties, responsiveness &amp; accessibility</h3>
+            <p><strong>Custom properties</strong> (CSS variables) let you name a value once and reuse it with <code>var(--name)</code>. They follow the cascade and inherit, so this site defines its palette and type tokens once in <code>:root</code> and every card, lab and page picks them up automatically — changing a single token updates the whole interface together.</p>
+            <p><strong>Responsive design</strong> combines fluid sizing with breakpoints. This site uses <code>clamp()</code> for headings and gutters, Grid with <code>minmax(0, 1fr)</code> tracks so long words cannot blow out a column, and a small number of <code>max-width</code> media queries to collapse multi-column layouts into one column on phones.</p>
+            <p><strong>Accessibility in CSS</strong> means contrast ratios of at least 4.5:1 for normal text, never hiding the focus ring, sizing touch controls to at least 44 px, and disabling animation for visitors who ask for less motion. CSS is also what makes the skip link appear only when it receives keyboard focus.</p>
+          </div>
+        </div>
+
+        <div class="info-grid info-grid--three">
+          <article class="info-card">
+            <span class="info-card-tag">Choosing a layout tool</span>
+            <h3>When to reach for Flexbox</h3>
+            <ul>
+              <li>Items in a single row or column: nav bars, button groups, tags</li>
+              <li>Content should decide how much space each item gets</li>
+              <li>You want easy vertical and horizontal centring</li>
+              <li>Order or alignment differs from the source order</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <span class="info-card-tag">Choosing a layout tool</span>
+            <h3>When to reach for Grid</h3>
+            <ul>
+              <li>Both rows and columns matter: page layouts, galleries, dashboards</li>
+              <li>Items should align across rows as well as columns</li>
+              <li>You want consistent track sizes with <code>repeat()</code> and <code>minmax()</code></li>
+              <li>Areas should span several rows or columns</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <span class="info-card-tag">Rule of thumb</span>
+            <h3>They work together</h3>
+            <p>Grid and Flexbox are not rivals. A common pattern is a Grid for the overall page, then Flexbox inside each card to line up a title, a tag and a button.</p>
+            <p>On this site, Grid arranges the project showcase and case-study layouts; Flexbox aligns navigation links, header rows, legend items and button groups.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 The idea -->
+<section class="chapter-section" tabindex="-1" id="idea" aria-labelledby="idea-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">03 · The idea</p>
+          <h2 id="idea-title">How CSS rules and the cascade work</h2>
+          <p class="section-lede">A stylesheet is a list of rules. Each rule has a selector that chooses which elements it targets, and a block of declarations that say how those elements should look. Four ideas explain almost everything CSS does.</p>
+        </header>
+
+        <div class="split">
+          <div class="prose">
+            <p>The example on the right is one rule. <code>.card</code> is the <strong>selector</strong> — it matches every element with <code>class="card"</code>. Inside the braces is the <strong>declaration block</strong>. Each line is a <strong>declaration</strong> made of a <strong>property</strong> and a <strong>value</strong>, separated by a colon and ending with a semicolon: <code>padding</code> is set to <code>1.5rem</code>, and <code>color</code> to <code>#16211d</code>.</p>
+            <p>When several rules target the same element and disagree about a property, the browser does not guess. It follows the <strong>cascade</strong>: rules are sorted by origin and importance, then by <strong>specificity</strong>, then by source order. The most specific selector wins; if two selectors are equally specific, the one written later wins.</p>
+            <p><strong>Inheritance</strong> is the other half of the story. Text properties such as <code>color</code>, <code>font-family</code> and <code>line-height</code> pass down from a parent to its children unless a child has its own rule. Box properties such as <code>margin</code>, <code>padding</code> and <code>border</code> do not inherit.</p>
+            <div class="callout"><strong>Keep it simple:</strong> style with classes, keep selectors short, and avoid <code>!important</code>. If a rule is not winning, understand why rather than adding more force.</div>
+          </div>
+
+          <figure class="figure-card">
+            <pre class="code" tabindex="0" role="region" aria-label="Anatomy of a CSS rule"><code><span class="c">/* selector */</span>
+<span class="k">.card</span> {
+  <span class="s">padding</span>: 1.5rem;   <span class="c">/* declaration */</span>
+  <span class="s">color</span>: #16211d;     <span class="c">/* property: value */</span>
+}</code></pre>
+            <figcaption><strong>Anatomy of a rule:</strong> <code>.card</code> selects the elements; each declaration inside the braces sets one property to one value. This very site uses a shared <code>style.css</code> with custom properties for its colours, spacing and page themes.</figcaption>
+          </figure>
+        </div>
+
+        <div class="info-grid info-grid--two">
+          <article class="info-card">
+            <span class="info-card-tag">Idea 01 · Cascade</span>
+            <h3>Cascade, specificity &amp; inheritance</h3>
+            <p>The cascade decides which declaration applies when rules compete. <strong>Specificity</strong> is a four-part score: inline style, IDs, classes/attributes/pseudo-classes, then elements and pseudo-elements. Source order breaks ties.</p>
+            <p>Inherited values from a parent are weaker than any rule that directly targets the child. Custom properties (<code>--accent</code>) inherit too — which is why changing one variable on <code>body</code> can re-theme a whole page.</p>
+            <pre class="code" tabindex="0" role="region" aria-label="Specificity examples"><code><span class="k">.note</span>       { } <span class="c">/* 0,1,0 — one class */</span>
+<span class="k">p.note</span>     { } <span class="c">/* 0,1,1 — class + element */</span>
+<span class="k">#target</span>    { } <span class="c">/* 1,0,0 — one ID */</span>
+<span class="k">p</span>          { } <span class="c">/* 0,0,1 — one element */</span></code></pre>
+          </article>
+
+          <article class="info-card">
+            <span class="info-card-tag">Idea 02 · Box model</span>
+            <h3>Every element is a box</h3>
+            <p>From the inside out, each box has a <strong>content</strong> area, <strong>padding</strong> (space inside the border), a <strong>border</strong>, and <strong>margin</strong> (space outside the border, between neighbours).</p>
+            <p><code>padding</code> and <code>border</code> add to the element’s visual size. By default, CSS uses <code>content-box</code>: a <code>width</code> sets only the content area. Setting <code>box-sizing: border-box</code> makes <code>width</code> include padding and border, which makes layouts far more predictable.</p>
+            <pre class="code" tabindex="0" role="region" aria-label="Border-box sizing rule"><code>*, *::before, *::after {
+  <span class="k">box-sizing</span>: border-box;
+}</code></pre>
+          </article>
+
+          <article class="info-card">
+            <span class="info-card-tag">Idea 03 · Layout</span>
+            <h3>Flexbox for one axis, Grid for two</h3>
+            <p><strong>Normal flow</strong> stacks block elements vertically and places inline elements side by side. <strong>Flexbox</strong> arranges items along one main axis (a row or a column) and is ideal for toolbars, button groups and cards that should share space.</p>
+            <p><strong>CSS Grid</strong> defines rows and columns together, so it is the natural choice for page layouts and card galleries. <code>gap</code> spaces items in both models without margin hacks. <code>position: fixed</code> or <code>absolute</code> lifts an element out of flow for overlays such as a sticky header.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="info-card-tag">Idea 04 · Responsive</span>
+            <h3>Mobile-first, fluid and accessible</h3>
+            <p><strong>Media queries</strong> apply rules at certain viewport widths. Writing the single-column mobile layout first and adding columns at wider breakpoints is called mobile-first design. Fluid tools such as <code>clamp()</code>, <code>minmax()</code> and <code>1fr</code> reduce how many breakpoints you need.</p>
+            <p>Good CSS also protects usability: strong colour contrast, never removing focus outlines, and respecting <code>prefers-reduced-motion</code> so animations can be switched off by people who need that.</p>
+            <pre class="code" tabindex="0" role="region" aria-label="Mobile-first media query and custom property"><code><span class="k">:root</span> { <span class="k">--accent</span>: #0e5a45; }
+<span class="k">.grid</span> { <span class="k">display</span>: grid; <span class="k">gap</span>: 1rem; }
+<span class="k">@media</span> (min-width: 768px) {
+  <span class="k">.grid</span> { <span class="k">grid-template-columns</span>: <span class="s">repeat(3, 1fr)</span>; }
+}</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Notes -->
+<section class="chapter-section" tabindex="-1" id="terms" aria-labelledby="terms-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">04 · Notes</p>
+          <h2 id="terms-title">CSS vocabulary at a glance</h2>
+          <p class="section-lede">Short definitions for the properties, selectors and concepts used on this page.</p>
+        </header>
+
+        <div class="table-wrap">
           <table>
-            <caption>Media query breakpoints used in this stylesheet</caption>
+            <caption>Key CSS terms used in this project</caption>
             <thead>
-              <tr><th scope="col">Breakpoint</th><th scope="col">Width</th><th scope="col">What changes</th></tr>
+              <tr><th scope="col">Term</th><th scope="col">What it means</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">base</th><td>0 – 559px</td><td>Single column, reduced padding, stacked layers</td></tr>
-              <tr><th scope="row">sm</th><td>560px +</td><td>Comfortable page gutters</td></tr>
-              <tr><th scope="row">md</th><td>820px +</td><td>Horizontal navigation replaces the menu button</td></tr>
-              <tr><th scope="row">lg</th><td>860px +</td><td>Two-column splits, hero side by side</td></tr>
-              <tr><th scope="row">xl</th><td>1080px +</td><td>Maximum content width reached</td></tr>
+              <tr><th scope="row">Selector</th><td>The part of a rule that chooses which elements to style, e.g. <code>.card</code>, <code>#main</code>, <code>a:hover</code> or <code>[aria-invalid="true"]</code>.</td></tr>
+              <tr><th scope="row">Declaration</th><td>A single <code>property: value;</code> pair inside a rule’s braces.</td></tr>
+              <tr><th scope="row">Specificity</th><td>A score based on the selector types used: inline styles, IDs, classes/attributes/pseudo-classes, and elements/pseudo-elements.</td></tr>
+              <tr><th scope="row">Cascade</th><td>The algorithm that combines origin and importance, specificity and source order to decide which declaration wins.</td></tr>
+              <tr><th scope="row">Inheritance</th><td>How certain properties (mostly text-related) flow from a parent element to its children unless the child has its own rule.</td></tr>
+              <tr><th scope="row">Box model</th><td>The four nested areas of every element: content, padding, border and margin.</td></tr>
+              <tr><th scope="row"><code>box-sizing</code></th><td>Controls whether <code>width</code> applies to the content box (<code>content-box</code>) or includes padding and border (<code>border-box</code>).</td></tr>
+              <tr><th scope="row">Normal flow</th><td>The default arrangement of block elements stacked vertically and inline elements flowing along text lines.</td></tr>
+              <tr><th scope="row">Flexbox</th><td>A one-dimensional layout model that distributes items along a main axis and aligns them on a cross axis.</td></tr>
+              <tr><th scope="row">Grid</th><td>A two-dimensional layout model that defines rows and columns, placing items into cells or named areas.</td></tr>
+              <tr><th scope="row"><code>clamp()</code></th><td>A function returning a value between a minimum and maximum, scaling fluidly with the viewport between them.</td></tr>
+              <tr><th scope="row">Custom property</th><td>A reusable value declared with a <code>--</code> prefix and read with <code>var()</code>; it inherits and participates in the cascade.</td></tr>
+              <tr><th scope="row">Media query</th><td>A conditional block of CSS applied only when a condition holds, such as a minimum viewport width or a reduced-motion preference.</td></tr>
+              <tr><th scope="row">Pseudo-class</th><td>A keyword added to a selector that selects a state, such as <code>:hover</code>, <code>:focus-visible</code>, <code>:checked</code> or <code>:first-child</code>.</td></tr>
             </tbody>
           </table>
         </div>
-      </div>
-    </section>
 
-    <!-- 7. Motion --------------------------------------------------------- -->
-    <section aria-labelledby="motion-title">
-      <div class="wrap split">
-        <div>
-          <h2 id="motion-title">7. Motion should be optional</h2>
-          <p class="lead mt-24">
-            Transitions animate between two states; keyframes run a named sequence.
-            Both are declared in CSS, and both are switched off for anyone who has asked
-            their operating system to reduce motion.
-          </p>
-          <div class="callout mt-24">
-            <p>
-              <strong>Test it:</strong> turn on “Reduce motion” in your system accessibility
-              settings and reload. The spinner stops spinning because of one media query,
-              not because the animation broke.
-            </p>
-          </div>
-        </div>
-
-        <div class="demo">
-          <div class="demo-head"><span class="demo-title">transition + keyframes</span></div>
-          <div class="demo-body">
-            <div class="hover-card">
-              <p><strong>Hover me</strong></p>
-              <p class="muted" style="font-size:.84rem">transform, box-shadow and border animate over 180ms with an ease-out curve.</p>
-            </div>
-            <div class="spinner-row mt-24">
-              <div class="spinner" aria-hidden="true"></div>
-              <p class="muted" style="font-size:.84rem">A keyframe animation, <code>animation: spin 900ms linear infinite</code>.</p>
-            </div>
-            <p class="demo-note">
-              The reduced-motion query sets <code>animation-duration: 0.001ms</code> and
-              iteration count to 1, so the final state is still correct.
-            </p>
-          </div>
+        <div class="info-grid info-grid--two">
+          <article class="info-card">
+            <span class="info-card-tag">Watch out</span>
+            <h3>Common pitfalls</h3>
+            <ul>
+              <li><strong>Fighting the cascade with <code>!important</code>.</strong> It starts an arms race and makes future changes painful. Fix the selector instead.</li>
+              <li><strong>Styling with IDs.</strong> An ID has very high specificity and cannot be reused on the page; use classes for styling and reserve IDs for labels and scripts.</li>
+              <li><strong>Fixed pixel widths everywhere.</strong> They break on small screens. Prefer fluid widths, <code>max-width</code>, <code>minmax()</code> and <code>clamp()</code>.</li>
+              <li><strong>Confusing margin and padding.</strong> Padding adds space inside the border; margin adds space outside it and can collapse vertically.</li>
+              <li><strong>Relying on hover alone.</strong> Touch screens have no hover, and keyboard users need <code>:focus-visible</code> styles too.</li>
+              <li><strong>Removing focus outlines</strong> with <code>outline: none</code> without replacing them. That makes a site unusable for keyboard visitors.</li>
+              <li><strong>Breaking long words in narrow grids.</strong> Add <code>minmax(0, 1fr)</code> or <code>min-width: 0</code> on grid children when content can overflow.</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <span class="info-card-tag">In one sentence</span>
+            <h3>Remember this</h3>
+            <p>Use the cascade deliberately: short class-based selectors, custom properties for repeated values, <code>border-box</code> sizing, and a layout tool chosen for the job — Grid when rows and columns both matter, Flexbox when items share a single axis.</p>
+            <p>Then test by resizing the window and tabbing through the page: good CSS looks right at every size and stays usable without a mouse.</p>
+            <a class="lab-link" href="#demo">Return to the four labs ↑</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 8. Before / after ------------------------------------------------- -->
-    <section aria-labelledby="ba-title">
-      <div class="wrap">
-        <h2 id="ba-title">8. The same markup, unstyled and styled</h2>
-        <p class="lead mt-24">
-          Nothing below differs except the stylesheet. The left pane is forced back to
-          browser defaults with <code>all: revert</code>; the right pane applies roughly
-          sixty lines of CSS.
-        </p>
 
-        <div class="ba mt-40">
-          <div class="ba-pane">
-            <p class="ba-label">browser defaults</p>
-            <div class="ba-default">
-              <h3>Release notes</h3>
-              <p>Version 2 ships a faster parser and fixes eleven bugs.</p>
-              <ul>
-                <li>Faster parsing</li>
-                <li>Better errors</li>
-              </ul>
-              <p><a href="#ba-title">Read the changelog</a></p>
-              <button type="button">Download</button>
-            </div>
-          </div>
-          <div class="ba-pane">
-            <p class="ba-label">styled</p>
-            <div class="ba-styled">
-              <h3>Release notes</h3>
-              <p>Version 2 ships a faster parser and fixes eleven bugs.</p>
-              <ul>
-                <li>Faster parsing</li>
-                <li>Better errors</li>
-              </ul>
-              <p><a href="#ba-title">Read the changelog</a></p>
-              <button type="button">Download</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Recap ------------------------------------------------------------ -->
-    <section aria-labelledby="css-recap">
-      <div class="wrap split">
-        <div>
-          <p class="kicker">recap</p>
-          <h2 id="css-recap" class="mt-24">What this page demonstrates</h2>
-        </div>
-        <ol class="steps">
-          <li>Specificity compared as three numbers, proven by a rendered paragraph.</li>
-          <li>The box model measured live, with <code>border-box</code> explained.</li>
-          <li>Flexbox along one axis and grid across two, both driven by real CSS.</li>
-          <li>Custom properties as a theming API, at page level and component level.</li>
-          <li>Responsive behaviour via media queries <em>and</em> container queries.</li>
-          <li>Transitions and keyframes that respect <code>prefers-reduced-motion</code>.</li>
-        </ol>
-      </div>
-    </section>
-
-    <div class="wrap next-prev">
-      <a href="html.html"><span class="dir">Previous</span><span class="to">← HTML</span></a>
-      <a href="bootstrap.html"><span class="dir">Next</span><span class="to">Bootstrap →</span></a>
-    </div>
+        <nav class="chapter-pager" aria-label="Project navigation">
+          <a class="pager-link pager-link--prev" href="html.html">
+            <span class="pager-label">← Previous project</span>
+            <span class="pager-title">02 · HTML Foundations</span>
+          </a>
+          <a class="pager-link pager-link--home" href="index.html#topics"><span class="pager-title">All projects</span></a>
+          <a class="pager-link pager-link--next" href="bootstrap.html">
+            <span class="pager-label">Next project →</span>
+            <span class="pager-title">04 · Bootstrap Sandbox</span>
+          </a>
+        </nav>
   </main>
 
-  <footer class="site-foot">
-    <div class="wrap">
-      <p>Built by <strong>Deep Bikram Thapa Chhetri</strong> · CET138 Full Stack Development ePortfolio</p>
-      <div class="foot-links">
-        <a href="index.html">Overview</a>
-        <a href="html.html">HTML</a>
-        <a href="bootstrap.html">Bootstrap</a>
-        <a href="javascript.html">JavaScript</a>
-        <a href="report.html">Report</a>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="footer-brand" href="index.html">Deep Bikram Thapa Chhetri</a>
+        <p class="footer-text">Full-stack development portfolio, built for CET138 Assignment 1 at ISMT College Butwal. Five projects, each explained and demonstrated with a working example.</p>
       </div>
+      <div>
+        <p class="footer-heading">Case studies</p>
+        <ul class="footer-links">
+          <li><a href="full-stack.html">01 · Request Journey</a></li>
+          <li><a href="html.html">02 · HTML Foundations</a></li>
+          <li><a href="css.html">03 · CSS Lab</a></li>
+          <li><a href="bootstrap.html">04 · Bootstrap Sandbox</a></li>
+          <li><a href="javascript.html">05 · Revision Planner</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <p class="footer-heading">Education</p>
+        <p><strong>BSc (Hons) Computer Systems Engineering</strong></p>
+        <p>ISMT College Butwal · University of Sunderland</p>
+        <p>Butwal, Nepal</p>
+        <p><a href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer">github.com/deepbikram ↗</a></p>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>© 2026 Deep Bikram Thapa Chhetri · Built with HTML, CSS, JavaScript and Bootstrap 5.3.3</span>
+      <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 </body>

@@ -1,527 +1,575 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JavaScript — DOM, Events and State | Full Stack Portfolio</title>
-  <meta name="description" content="A working JavaScript demonstration: the DOM, event handling, live validation, localStorage, filtering and async loading states.">
-  <meta name="color-scheme" content="dark light">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffb26b'/%3E%3Cpath d='M30 62l14-24M56 38l14 24M34 44h32' stroke='%23201207' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-  <script>
-    try {
-      var saved = localStorage.getItem("theme");
-      if (saved) document.documentElement.dataset.theme = saved;
-    } catch (e) {}
-  </script>
-  <link rel="stylesheet" href="assets/styles.css">
-  <script src="assets/main.js" defer></script>
+  <title>JavaScript — Revision Planner case study · Deep Bikram Thapa Chhetri</title>
+  <meta name="description" content="Revision Planner is a JavaScript case study: a localStorage task app with JSON persistence, plus an event flow visualiser for capture, target and bubble phases.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#121413">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="page page-javascript" id="top" data-page="javascript">
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="site-head">
-    <div class="wrap">
-      <a class="brand" href="index.html"><span class="brand-mark">~/</span>portfolio</a>
-      <button class="icon-btn menu-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri — home">
+        <span class="brand-name">Deep Bikram<span class="brand-dot" aria-hidden="true">.</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
       </button>
-      <nav class="topnav" id="nav-menu" aria-label="Sections">
-        <a href="index.html">Overview</a>
-        <a href="html.html">HTML</a>
-        <a href="css.html">CSS</a>
-        <a href="bootstrap.html">Bootstrap</a>
-        <a href="javascript.html" aria-current="page">JavaScript</a>
-        <a href="report.html">Report</a>
-        <div class="topnav-actions">
-          <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"></button>
-        </div>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="javascript.html" aria-current="page">JavaScript</a></li>
+          <li><a href="full-stack.html">Full stack</a></li>
+        </ul>
+        <a class="nav-github" href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="page-head">
-      <div class="wrap">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="index.html">Portfolio</a>
-          <span aria-hidden="true">/</span>
-          <span>JavaScript</span>
-        </nav>
-        <p class="kicker">Section 05</p>
-        <h1>JavaScript is what turns a document into an application</h1>
-        <p class="lead">
-          HTML gives the page structure and CSS gives it appearance, but neither can respond
-          to a click that changes data. JavaScript reads the document as a tree of objects,
-          listens for events, and rewrites that tree in place. Every demo below is running
-          from <code>assets/main.js</code>, and the code shown is the code that runs.
-        </p>
-        <ul class="tags">
-          <li class="tag tag-accent">DOM</li>
-          <li class="tag">events</li>
-          <li class="tag">state</li>
-          <li class="tag">localStorage</li>
-          <li class="tag">promises</li>
-        </ul>
+    <!-- Chapter hero -->
+    <section class="chapter-hero" aria-labelledby="chapter-title">
+      <div class="wrap chapter-hero-grid">
+        <div class="chapter-hero-copy">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">Home</a></li>
+              <li aria-current="page">Revision Planner</li>
+            </ol>
+          </nav>
+          <h1 id="chapter-title">Revision Planner</h1>
+          <p class="lede">Revision Planner is a complete little JavaScript application: add, complete, filter and delete tasks and the list is rebuilt from localStorage. Beside it, an event-flow visualiser traces capture, target and bubble phases step by step.</p>
+        </div>
+
+        <aside class="chapter-plate" aria-label="Case study at a glance">
+          <p class="plate-title">Revision Planner</p>
+          <dl class="plate-readings">
+    <div><dt>Live labs</dt><dd>Revision planner · Event flow</dd></div>
+    <div><dt>Storage</dt><dd>localStorage with JSON</dd></div>
+    <div><dt>Events</dt><dd>Capture · target · bubble</dd></div>
+          </dl>
+        </aside>
       </div>
     </section>
 
-    <!-- 1. The DOM -------------------------------------------------------- -->
-    <section aria-labelledby="dom-title">
+    <div class="chapter-subnav">
       <div class="wrap">
-        <h2 id="dom-title">1. The page is a tree you can edit</h2>
-        <p class="lead mt-24">
-          When the browser parses HTML it builds the Document Object Model: a tree of nodes.
-          JavaScript can select any node, change its text, add classes, or remove it — and
-          the browser repaints. Nothing about the original HTML file changes.
-        </p>
+        <nav class="page-toc" aria-label="On this page">
+        <a href="#demo">Try it live</a>
+        <a href="#how">How it's built</a>
+        <a href="#idea">The idea</a>
+        <a href="#terms">Notes</a>
+        </nav>
+      </div>
+    </div>
 
-        <div class="split mt-40">
-          <div class="demo">
-            <div class="demo-head"><span class="demo-title">source → DOM</span></div>
-            <div class="demo-body">
-              <div class="dommap">
-                <div class="dommap-node dommap-root">document</div>
-                <div class="dommap-branch">
-                  <div class="dommap-node">html</div>
-                  <div class="dommap-branch">
-                    <div class="dommap-node">body</div>
-                    <div class="dommap-branch dommap-leaves">
-                      <div class="dommap-node">h1</div>
-                      <div class="dommap-node">p</div>
-                      <div class="dommap-node">button</div>
+    <!-- 01 The big idea -->
+        <!-- 01 Try it live -->
+<section class="chapter-section chapter-section--tint" tabindex="-1" id="demo" aria-labelledby="demo-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">01 · Try it live</p>
+          <h2 id="demo-title">Two labs: stateful data and event flow</h2>
+          <p class="section-lede">The first lab is a complete little application that adds, filters, completes and deletes tasks — and remembers them after a reload. The second exposes the event flow that powers event delegation.</p>
+        </header>
+
+        <div class="lab-stack">
+          <!-- Lab 01: Revision planner -->
+          <div class="browser" id="lab-planner">
+            <div class="lab-body">
+              <div class="lab-intro">
+                <h3>Revision planner with <code>localStorage</code></h3>
+                <p class="lab-tip"><strong>What to try:</strong> starter tasks are added on your first visit. Submit the empty field first to see validation, then add a task of your own, tick one off, switch the filter to <strong>Active</strong>, delete a task and clear the completed ones. Reload the page — the list is rebuilt from the JSON on the right. The right-hand panel is a live view of what is stored in your browser.</p>
+              </div>
+
+              <div class="planner-grid">
+                <div class="planner-main">
+                  <div class="planner-top">
+                    <p class="planner-count" id="taskCount" role="status" aria-live="polite">0 active tasks · 0 done</p>
+                  </div>
+                  <div class="task-progress" id="taskProgress" role="progressbar" aria-label="Revision progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="task-progress-bar" id="taskProgressBar"></div>
+                  </div>
+
+                  <form class="task-form" id="taskForm" novalidate>
+                    <label class="field-label" for="taskInput">New revision task</label>
+                    <div class="task-form-row">
+                      <input class="control" type="text" id="taskInput" name="task" placeholder="e.g. Practise array methods" maxlength="80" autocomplete="off" aria-describedby="taskError">
+                      <button class="btn-site btn-site--accent" type="submit">Add task</button>
                     </div>
+                    <p class="task-error" id="taskError" role="alert"></p>
+                  </form>
+
+                  <div class="task-filters">
+                    <div class="seg" role="group" aria-label="Filter tasks">
+                      <button class="seg-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+                      <button class="seg-btn" type="button" data-filter="active" aria-pressed="false">Active</button>
+                      <button class="seg-btn" type="button" data-filter="done" aria-pressed="false">Done</button>
+                    </div>
+                    <button class="btn-site btn-site--sm" type="button" id="taskReset">Restore starter tasks</button>
+                  </div>
+
+                  <p class="task-empty" id="taskEmpty" hidden>No tasks yet. Add one above to get started.</p>
+                  <ul class="task-list" id="taskList" aria-label="Revision tasks"></ul>
+
+                  <div class="task-footer">
+                    <button class="btn-site btn-site--sm" type="button" id="clearDone">Clear completed</button>
+                    <p class="task-status" id="taskStatus" role="status">Saved in this browser.</p>
                   </div>
                 </div>
+
+                <aside class="storage-card" aria-label="Live localStorage data">
+                  <p class="storage-title"><span>localStorage</span><span class="live-dot" aria-hidden="true"></span></p>
+                  <p class="storage-key">key: cet138.planner.v1</p>
+                  <pre><code id="taskJson">[]</code></pre>
+                  <p class="storage-hint">Live JSON written by <code>localStorage.setItem(key, JSON.stringify(tasks))</code>. The key is specific to this browser and origin.</p>
+                </aside>
               </div>
+
+              <details class="lab-explainer">
+                <summary>How this planner works</summary>
+                <p>All state lives in one array, <code>tasks</code>, where each item has an <code>id</code>, a <code>text</code> and a <code>done</code> flag. Adding, toggling, deleting, clearing and restoring each update that array and then call two functions: <code>render()</code>, which rebuilds the list from the array using <code>createElement</code> and <code>textContent</code>, and <code>save()</code>, which writes <code>JSON.stringify(tasks)</code> to <code>localStorage</code> inside a <code>try / catch</code>. On load, the script reads the key, parses the JSON and checks the shape of every item before trusting it; if the key is missing it seeds three starter tasks, and if the stored data is invalid it falls back safely. A single <code>change</code> listener on the list handles every checkbox, and a single <code>click</code> listener handles every delete button — both rely on event bubbling and <code>closest()</code>.</p>
+              </details>
             </div>
-            <p class="demo-note">
-              Selecting <code>document.querySelector("h1")</code> returns the first
-              <code>h1</code> node. Changing its <code>textContent</code> updates the page
-              immediately.
-            </p>
           </div>
 
-          <div class="code">
-            <div class="code-bar"><span>dom.js</span>
-              <button class="copy-btn" type="button">Copy</button>
+          <!-- Lab 02: Event flow -->
+          <div class="browser" id="lab-event-flow">
+            <div class="lab-body">
+              <div class="lab-intro">
+                <h3>Event flow visualiser: capturing, bubbling and <code>stopPropagation()</code></h3>
+                <p class="lab-tip"><strong>What to try:</strong> with <strong>Bubbling</strong> selected, click the button and watch the trace run button → middle div → outer div. Switch to <strong>Capturing</strong> and click again — the order reverses. Finally tick <strong>Call stopPropagation() in the middle div</strong> and compare both modes: in bubbling the outer div is skipped, while in capturing the button itself is never reached.</p>
+              </div>
+
+              <div class="event-grid">
+                <div class="ev-arena">
+                  <div class="ev-controls">
+                    <div class="seg" role="radiogroup" aria-label="Listener phase">
+                      <label class="seg-item"><input type="radio" name="evMode" value="bubble" checked><span>Bubbling (default)</span></label>
+                      <label class="seg-item"><input type="radio" name="evMode" value="capture"><span>Capturing</span></label>
+                    </div>
+                    <label class="ev-stop-label" for="evStop">
+                      <input type="checkbox" id="evStop">
+                      <span>Call <code>stopPropagation()</code> in the middle div</span>
+                    </label>
+                  </div>
+
+                  <div class="ev-stage">
+                    <div class="ev-node ev-outer" id="evOuter" data-name="outer">
+                      <span class="ev-label">&lt;div class="outer"&gt;</span>
+                      <div class="ev-node ev-middle" id="evMiddle" data-name="middle">
+                        <span class="ev-label">&lt;div class="middle"&gt;</span>
+                        <div class="ev-node ev-inner" data-name="inner">
+                          <span class="ev-label">&lt;div class="inner"&gt; · no listener</span>
+                          <button class="btn-site btn-site--accent" type="button" id="evButton" data-name="button">Click me</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="ev-hint">Capture and bubble listeners are attached to the outer and middle divs; the button has one listener. Only the listener matching the selected mode is shown in the trace.</p>
+                </div>
+
+                <div class="ev-panel">
+                  <div class="ev-panel-head">
+                    <h4>Event trace</h4>
+                    <button class="btn-site btn-site--sm" type="button" id="evClear">Clear trace</button>
+                  </div>
+                  <ol class="ev-log" id="evLog" aria-label="Order in which listeners ran"></ol>
+                  <p class="ev-explain" id="evExplain" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <details class="lab-explainer">
+                <summary>How this lab wires up the listeners</summary>
+                <p>Both a capture listener (<code>addEventListener('click', handler, true)</code>) and a bubble listener are registered on the outer and middle divs. Each handler checks the selected mode and ignores calls that belong to the other phase. The button has a single normal listener, which runs at the target phase in both modes. When the checkbox is ticked, the middle div’s handler calls <code>event.stopPropagation()</code>, which halts further travel along the path. A separate capture listener on the outer div resets the trace before every click, and the log is rendered with a zero-delay <code>setTimeout</code> so the whole dispatch has finished before the order is displayed. Note that the divs have <code>pointer-events: none</code> so that the button is always the click target; keyboard activation works the same way.</p>
+              </details>
             </div>
-            <pre><code>const heading = document.querySelector("h1");
-
-// read
-console.log(heading.textContent);
-
-// write — the browser repaints
-heading.textContent = "New title";
-
-// change appearance
-heading.classList.add("is-highlighted");
-
-// create and insert
-const p = document.createElement("p");
-p.textContent = "Added by JavaScript.";
-document.querySelector("main").append(p);</code></pre>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. State + counter ------------------------------------------------ -->
-    <section aria-labelledby="counter-title">
-      <div class="wrap">
-        <h2 id="counter-title">2. State is a variable the page reflects</h2>
-        <p class="lead mt-24">
-          A counter is the smallest useful program: one piece of state, three events, one
-          render function. The number is not stored in the DOM — the DOM is redrawn from the
-          variable. The <code>aria-live</code> region announces each change to a screen
-          reader.
-        </p>
+    <!-- 02 How it's built -->
+<section class="chapter-section" tabindex="-1" id="how" aria-labelledby="how-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">02 · How it's built</p>
+          <h2 id="how-title">The code patterns behind the labs</h2>
+          <p class="section-lede">These four patterns appear in almost every interactive web app: keep state in data, render from state, save it safely, and understand how events travel.</p>
+        </header>
 
-        <div class="split mt-40">
-          <div class="demo">
-            <div class="demo-head">
-              <span class="demo-title">counter</span>
-              <span class="tag">aria-live="polite"</span>
-            </div>
-            <div class="demo-body">
-              <p class="counter" id="count" aria-hidden="true">0</p>
-              <p class="sr-only" id="count-note" aria-live="polite"></p>
-              <div class="toolbar">
-                <button class="control" type="button" id="count-dec">− 1</button>
-                <button class="control" type="button" id="count-inc">+ 1</button>
-                <button class="control" type="button" id="count-reset">Reset</button>
-              </div>
-            </div>
+        <div class="split">
+          <div class="prose">
+            <h3>1. State → render → save</h3>
+            <p>The planner treats the <code>tasks</code> array as its <strong>single source of truth</strong>. The HTML list is only a picture of that array at one moment. When something changes, the script updates the array, rebuilds the list and saves the new array — it never tries to read the “current” state back out of the DOM.</p>
+            <p><code>localStorage</code> stores strings, so <code>JSON.stringify</code> converts the array into text before saving and <code>JSON.parse</code> converts it back on load. Reading and writing are synchronous, which keeps this example simple, but storage can throw — for example in private browsing modes or if the quota is full — so both operations sit inside <code>try / catch</code>.</p>
+            <p>Because the data is stored per browser and origin, two different devices do not share it. Sharing progress between devices would need a server — the same idea explored in Request Journey.</p>
           </div>
+          <div>
+            <pre class="code" tabindex="0" role="region" aria-label="Core state and save functions from the revision planner"><code><span class="k">const</span> STORAGE_KEY = <span class="s">'cet138.planner.v1'</span>;
+<span class="k">let</span> tasks = loadTasks();   <span class="c">// [{ id, text, done }, …]</span>
+<span class="k">let</span> filter = <span class="s">'all'</span>;        <span class="c">// 'all' | 'active' | 'done'</span>
 
-          <div class="code">
-            <div class="code-bar"><span>counter.js</span>
-              <button class="copy-btn" type="button">Copy</button>
-            </div>
-            <pre><code>let n = 0;
-const count = document.getElementById("count");
-
-function render() {
-  count.textContent = n;
+<span class="k">function</span> save() {
+  jsonEl.textContent = JSON.stringify(tasks, <span class="k">null</span>, <span class="s">2</span>);
+  <span class="k">try</span> {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    setStatus(<span class="s">'Saved in this browser.'</span>);
+  } <span class="k">catch</span> (error) {
+    setStatus(<span class="s">'Storage is unavailable — changes last for this visit.'</span>, <span class="s">'error'</span>);
+  }
 }
 
-document.getElementById("count-inc")
-  .addEventListener("click", () => {
-    n += 1;
-    render();
-  });
-
-document.getElementById("count-dec")
-  .addEventListener("click", () => {
-    n -= 1;
-    render();
-  });</code></pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Events / disclosure -------------------------------------------- -->
-    <section aria-labelledby="events-title">
-      <div class="wrap split">
-        <div>
-          <h2 id="events-title">3. Events are how the page hears you</h2>
-          <p class="lead mt-24">
-            <code>addEventListener</code> attaches a function to an event on an element.
-            The function receives an event object: what happened, where, and with which key.
-            A disclosure button should expose its state, not just move pixels.
-          </p>
-          <div class="callout mt-24">
-            <p>
-              <strong>Accessibility is state.</strong> The panel is hidden with the
-              <code>hidden</code> attribute and the button reports
-              <code>aria-expanded</code>, so the control is correct before any CSS is
-              applied.
-            </p>
-          </div>
-        </div>
-
-        <div class="demo">
-          <div class="demo-head"><span class="demo-title">disclosure</span></div>
-          <div class="demo-body">
-            <button class="button" type="button" id="reveal-btn" aria-expanded="false" aria-controls="reveal-panel">
-              Show the explanation
-            </button>
-            <div class="reveal-panel" id="reveal-panel" hidden>
-              <p class="mt-24">
-                This paragraph was in the HTML the whole time. The <code>hidden</code>
-                attribute removes it from rendering <em>and</em> from the accessibility tree;
-                clicking again puts it back.
-              </p>
-            </div>
-            <p class="demo-note">
-              Notice the button text does not change. The <code>aria-expanded</code> state is
-              what a screen reader announces, so the label can stay stable.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Validation ----------------------------------------------------- -->
-    <section aria-labelledby="validation-title">
-      <div class="wrap">
-        <h2 id="validation-title">4. Validation is logic, and logic needs feedback</h2>
-        <p class="lead mt-24">
-          A regular expression tests the shape of the input; the result becomes three things:
-          a message, <code>aria-invalid</code>, and a live region. Client-side validation
-          saves a round trip — it never replaces server-side validation.
-        </p>
-
-        <div class="split mt-40">
-          <div class="demo">
-            <div class="demo-head">
-              <span class="demo-title">live validation</span>
-              <span class="tag">invalid · blur · input · submit</span>
-            </div>
-            <div class="demo-body">
-              <form id="signup-form" novalidate>
-                <div class="field">
-                  <label for="email">Email address</label>
-                  <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="email-msg">
-                  <p class="field-msg" id="email-msg" aria-live="polite"></p>
-                </div>
-                <button class="button button-primary" type="submit">Subscribe</button>
-                <p class="field-msg" id="signup-out" aria-live="polite"></p>
-              </form>
-            </div>
-            <p class="demo-note">
-              Type an invalid address and tab away. The pattern is deliberately loose — it
-              checks for one <code>@</code>, a dot, and no spaces, which is as much as a
-              browser should try to decide.
-            </p>
-          </div>
-
-          <div class="code">
-            <div class="code-bar"><span>validate.js</span>
-              <button class="copy-btn" type="button">Copy</button>
-            </div>
-            <pre><code>const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-function validate() {
-  const value = field.value.trim();
-  let error = "";
-
-  if (value === "") {
-    error = "Please enter an email address.";
-  } else if (!EMAIL.test(value)) {
-    error = "That does not look like an email.";
+<span class="k">function</span> loadTasks() {
+  <span class="k">let</span> raw = localStorage.getItem(STORAGE_KEY);
+  <span class="k">if</span> (raw === <span class="k">null</span>) <span class="k">return</span> starterTasks();
+  <span class="k">try</span> {
+    <span class="k">const</span> parsed = JSON.parse(raw);
+    <span class="k">return</span> isTaskArray(parsed) ? parsed : starterTasks();
+  } <span class="k">catch</span> {
+    <span class="k">return</span> starterTasks();
   }
+}</code></pre>
+            <p class="code-caption">On load, the JSON is parsed and checked with <code>isTaskArray</code> before being trusted — stale or hand-edited storage can never break the page.</p>
+          </div>
+        </div>
 
-  field.setAttribute("aria-invalid", String(Boolean(error)));
-  msg.textContent = error;
-  return !error;
+        <div class="split">
+          <div>
+            <pre class="code" tabindex="0" role="region" aria-label="Safe DOM creation and event delegation from the planner"><code><span class="k">function</span> render() {
+  <span class="k">const</span> visible = tasks.filter((task) =&gt;
+    filter === <span class="s">'all'</span> || (filter === <span class="s">'active'</span> ? !task.done : task.done));
+
+  list.textContent = <span class="s">''</span>;            <span class="c">// clear old DOM</span>
+  visible.forEach((task) =&gt; {
+    <span class="k">const</span> item = document.createElement(<span class="s">'li'</span>);
+    item.className = <span class="s">'task-item'</span> + (task.done ? <span class="s">' is-done'</span> : <span class="s">''</span>);
+    item.dataset.id = task.id;
+
+    <span class="k">const</span> checkbox = document.createElement(<span class="s">'input'</span>);
+    checkbox.type = <span class="s">'checkbox'</span>;
+    checkbox.checked = task.done;
+
+    <span class="k">const</span> text = document.createElement(<span class="s">'span'</span>);
+    text.textContent = task.text;      <span class="c">// safe: never HTML</span>
+
+    <span class="k">const</span> remove = document.createElement(<span class="s">'button'</span>);
+    remove.dataset.action = <span class="s">'delete'</span>;
+    remove.setAttribute(<span class="s">'aria-label'</span>, <span class="s">'Delete task: '</span> + task.text);
+
+    item.append(checkbox, text, remove);
+    list.append(item);
+  });
+}
+
+<span class="c">// One delegated listener handles every delete button — even new ones</span>
+list.addEventListener(<span class="s">'click'</span>, (event) =&gt; {
+  <span class="k">const</span> button = event.target.closest(<span class="s">'button[data-action="delete"]'</span>);
+  <span class="k">if</span> (!button) <span class="k">return</span>;
+  <span class="k">const</span> id = button.closest(<span class="s">'.task-item'</span>).dataset.id;
+  tasks = tasks.filter((task) =&gt; task.id !== id);
+  render();
+  save();
+});</code></pre>
+          </div>
+          <div class="prose">
+            <h3>2. Building DOM safely &amp; event delegation</h3>
+            <p>The planner builds each row with <code>document.createElement</code> and inserts user text with <code>textContent</code>. If someone types <code>&lt;img src=x onerror=alert(1)&gt;</code> as a task, it appears as literal text — it is never parsed as HTML. Using <code>innerHTML</code> with user input would be an XSS vulnerability.</p>
+            <p>Instead of attaching a listener to every delete button, one listener sits on the <code>&lt;ul&gt;</code>. When a button is clicked, the event bubbles up to the list; <code>event.target.closest(...)</code> finds the button that started it (or returns <code>null</code> if the click was on empty space). This is <strong>event delegation</strong>: fewer listeners, automatic support for new items and simpler cleanup.</p>
+            <p>The script also keeps keyboard users in mind: after a checkbox changes, focus is moved to the matching checkbox in the refreshed list; after deleting the last visible item, focus moves to a sensible control such as the filter button or the text input.</p>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="prose">
+            <h3>3. Capturing, target and bubbling</h3>
+            <p>When you click the button, the browser does not simply call “the button’s click handler”. It dispatches one event object through the DOM tree in three phases. First comes <strong>capturing</strong>: listeners registered with <code>{ capture: true }</code> (or a third argument of <code>true</code>) run on ancestors from the outside in. Next is the <strong>target</strong> phase at the button itself. Last is <strong>bubbling</strong>: ordinary listeners run on the button’s ancestors from the inside out — button, middle div, outer div.</p>
+            <p><code>event.stopPropagation()</code> stops the event from travelling to any further nodes; it does not undo listeners that have already run. In bubbling mode, ticking the box lets the button and middle div run, then stops before the outer div. In capturing mode, the outer and middle div run first, so stopping at the middle prevents the button from ever being reached.</p>
+            <p>Do not confuse this with <code>event.preventDefault()</code>, which cancels the browser’s default action (such as following a link or submitting a form) but lets the event keep travelling. The planner uses <code>preventDefault()</code> on submit so the page does not reload.</p>
+          </div>
+          <div>
+            <pre class="code" tabindex="0" role="region" aria-label="Listener registration for capture and bubble phases"><code><span class="c">// Capture listeners: outer → middle → target</span>
+outer.addEventListener(<span class="s">'click'</span>, handleOuter, <span class="k">true</span>);
+middle.addEventListener(<span class="s">'click'</span>, handleMiddle, <span class="k">true</span>);
+
+<span class="c">// Bubble listeners (the default): target → middle → outer</span>
+button.addEventListener(<span class="s">'click'</span>, handleButton);
+middle.addEventListener(<span class="s">'click'</span>, handleMiddle);
+outer.addEventListener(<span class="s">'click'</span>, handleOuter);
+
+<span class="k">function</span> handleMiddle(event) {
+  <span class="k">if</span> (stopBox.checked) {
+    event.stopPropagation(); <span class="c">// halt further travel</span>
+  }
+}
+
+<span class="c">// With bubbling: button, middle → outer is skipped.</span>
+<span class="c">// With capturing: outer, middle → button is skipped.</span></code></pre>
+            <p class="code-caption">The lab uses slightly more code to keep the selected mode and the trace in sync, but the listener registration is exactly this idea.</p>
+          </div>
+        </div>
+
+        <div class="split">
+          <div>
+            <pre class="code" tabindex="0" role="region" aria-label="Async function that fetches JSON and handles HTTP errors"><code><span class="k">async function</span> loadParticipant(id) {
+  <span class="k">try</span> {
+    <span class="k">const</span> response = <span class="k">await</span> fetch(<span class="s">`/api/participants/${id}`</span>, {
+      headers: { Accept: <span class="s">'application/json'</span> }
+    });
+
+    <span class="k">if</span> (!response.ok) { <span class="c">// fetch resolves on 404 and 500 too</span>
+      <span class="k">throw new</span> Error(<span class="s">`Request failed: ${response.status}`</span>);
+    }
+
+    <span class="k">const</span> participant = <span class="k">await</span> response.json();
+    renderParticipant(participant);
+  } <span class="k">catch</span> (error) {
+    showMessage(<span class="s">'Could not load the participant. Please try again.'</span>);
+    console.error(error);
+  }
 }</code></pre>
           </div>
+          <div class="prose">
+            <h3>4. Asynchronous work without freezing the page</h3>
+            <p>Network requests are slow compared with code running on the processor. <code>fetch()</code> does not block the page; it immediately returns a <strong>Promise</strong>, which represents a value that will arrive later.</p>
+            <p>Inside an <code>async</code> function, <code>await</code> pauses only that function until the Promise settles, then continues with the result. Every <code>async</code> function returns a Promise of its own. <code>fetch</code> rejects only when the request cannot be made at all — a <code>404</code> or <code>500</code> response still resolves, so checking <code>response.ok</code> is essential. Parsing the body with <code>response.json()</code> is asynchronous too.</p>
+            <p>Wrapping the work in <code>try / catch</code> turns both network failures and HTTP error responses into a graceful message instead of a broken page.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Persistence ---------------------------------------------------- -->
-    <section aria-labelledby="todo-title">
-      <div class="wrap">
-        <h2 id="todo-title">5. State can outlive the page</h2>
-        <p class="lead mt-24">
-          <code>localStorage</code> stores strings against a domain, so it survives a reload
-          and a browser restart. Objects have to be serialised with
-          <code>JSON.stringify</code> and parsed back. Add an item, tick it, reload the page:
-          it is still there.
-        </p>
+    <!-- 03 The idea -->
+<section class="chapter-section" tabindex="-1" id="idea" aria-labelledby="idea-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">03 · The idea</p>
+          <h2 id="idea-title">A programming language that lives in the browser</h2>
+          <p class="section-lede">JavaScript was created by Brendan Eich in 1995 and is now the only programming language that runs natively in every major web browser. It is also used on servers through Node.js, making it a true full stack language.</p>
+        </header>
 
-        <div class="split mt-40">
-          <div class="demo">
-            <div class="demo-head">
-              <span class="demo-title">persistent to-do</span>
-              <span class="tag">localStorage</span>
-            </div>
-            <div class="demo-body">
-              <form id="todo-form" class="todo-form">
-                <label class="sr-only" for="todo-input">New item</label>
-                <input class="input" id="todo-input" type="text" placeholder="Add a task and press Enter" autocomplete="off">
-                <button class="button" type="submit">Add</button>
-              </form>
-              <ul class="todo-list" id="todo-list"></ul>
-              <p class="todo-empty" id="todo-empty">Nothing yet. Add your first task above.</p>
-            </div>
-            <p class="demo-note">
-              Rendering rebuilds the list from the array every time. One listener on the
-              <code>ul</code> handles every row — that is event delegation, and it costs one
-              listener instead of one per item.
-            </p>
+        <div class="split">
+          <div class="prose">
+            <p>A JavaScript program can read and change the page, respond to what the user does, fetch data from a server without reloading, and store small amounts of data in the browser. Modern JavaScript (ES6 and later) is readable, expressive and standardised every year.</p>
+            <p>The language itself has a small core — values, variables, functions, objects, arrays and control flow. What makes it feel powerful on the web is the set of <strong>browser APIs</strong> built around it: the <strong>DOM</strong> for changing HTML, <strong>events</strong> for reacting to users, <strong>Web Storage</strong> for saving data, and <code>fetch</code> for network requests. These are not part of the language grammar, but they are what this project puts to work.</p>
+            <p>Code runs on one main thread with an <strong>event loop</strong>. Slow work such as waiting for a network response does not stop the page: the browser handles it in the background and runs your callback or resolves a Promise when the result is ready.</p>
+            <div class="callout"><strong>How it fits together:</strong> HTML provides the content, CSS styles it, and JavaScript listens for events and changes the DOM in response. In a full stack application, JavaScript in the browser sends requests to a server, which applies rules and returns data.</div>
           </div>
 
-          <div class="code">
-            <div class="code-bar"><span>todos.js</span>
-              <button class="copy-btn" type="button">Copy</button>
-            </div>
-            <pre><code>let items = JSON.parse(
-  localStorage.getItem("cet138.todos")
-) || [];
+          <figure class="figure-card">
+            <pre class="code" tabindex="0" role="region" aria-label="A small JavaScript program using an array, arrow function, filter and map"><code><span class="c">// A small program: values, objects, functions</span>
+<span class="k">const</span> topics = [
+  { name: <span class="s">'HTML'</span>, done: <span class="k">true</span> },
+  { name: <span class="s">'CSS'</span>, done: <span class="k">false</span> },
+  { name: <span class="s">'JavaScript'</span>, done: <span class="k">false</span> }
+];
 
-function save() {
-  localStorage.setItem(
-    "cet138.todos",
-    JSON.stringify(items)
-  );
-}
+<span class="k">const</span> remaining = topics
+  .filter((topic) =&gt; !topic.done)
+  .map((topic) =&gt; topic.name);
 
-list.addEventListener("change", (event) => {
-  const box = event.target.closest('input');
-  if (!box) return;
-  items[box.dataset.index].done = box.checked;
-  save();
-  render();
+console.log(remaining);
+<span class="c">// ['CSS', 'JavaScript']</span></code></pre>
+            <figcaption><strong>What is happening:</strong> <code>const</code> declares a variable that cannot be reassigned; <code>topics</code> is an array of objects; <code>filter</code> returns a new, shorter array; <code>map</code> transforms each item into its name; the arrow functions are small unnamed functions. The original array is never modified.</figcaption>
+          </figure>
+        </div>
+
+        <div class="info-grid info-grid--two">
+          <article class="info-card">
+            <span class="info-card-tag">Core language · 01</span>
+            <h3>Variables, types &amp; decisions</h3>
+            <p>Use <code>const</code> by default and <code>let</code> when a value must change; both are block-scoped. Avoid the older <code>var</code>. Common types are string, number, boolean, <code>null</code>, <code>undefined</code>, object, array and function.</p>
+            <p>Use <code>===</code> (strict equality) instead of <code>==</code>, which performs surprising type conversions. Template literals embed expressions in strings; <code>if / else</code>, the ternary <code>? :</code> and loops handle decisions and repetition.</p>
+            <pre class="code" tabindex="0" role="region" aria-label="Variables, template literal and ternary example"><code><span class="k">const</span> name = <span class="s">'Deep'</span>;
+<span class="k">let</span> score = <span class="s">42</span>;
+<span class="k">const</span> label = score &gt;= <span class="s">40</span> ? <span class="s">'pass'</span> : <span class="s">'retry'</span>;
+console.log(<span class="s">`${name}: ${label}`</span>); <span class="c">// Deep: pass</span></code></pre>
+          </article>
+
+          <article class="info-card">
+            <span class="info-card-tag">Core language · 02</span>
+            <h3>Functions, scope &amp; logic</h3>
+            <p>Functions group reusable steps, take parameters and return a value. Arrow functions are shorter and do not have their own <code>this</code>, which makes them ideal for array callbacks. A function can be stored in a variable, passed to another function and returned.</p>
+            <p><code>let</code> and <code>const</code> are scoped to the nearest block <code>{ }</code>. A function can read variables from the scope where it was defined — that is a <strong>closure</strong>, and it is how many event handlers remember data.</p>
+            <pre class="code" tabindex="0" role="region" aria-label="Arrow function and loop example"><code><span class="k">const</span> double = (n) =&gt; n * <span class="s">2</span>;
+<span class="k">for</span> (<span class="k">const</span> n <span class="k">of</span> [<span class="s">1</span>, <span class="s">2</span>, <span class="s">3</span>]) {
+  console.log(double(n)); <span class="c">// 2, 4, 6</span>
+}</code></pre>
+          </article>
+
+          <article class="info-card">
+            <span class="info-card-tag">Data · 03</span>
+            <h3>Arrays, objects &amp; JSON</h3>
+            <p>Arrays are ordered lists; objects store named properties. The array methods <code>map</code>, <code>filter</code>, <code>find</code>, <code>reduce</code>, <code>some</code> and <code>every</code> return new values rather than mutating the original — a style called immutability that makes state easier to reason about.</p>
+            <p><strong>JSON</strong> is a text format for exchanging structured data. <code>JSON.stringify(value)</code> turns an array or object into a string; <code>JSON.parse(text)</code> turns it back. You will need both for <code>localStorage</code> and for talking to APIs.</p>
+            <pre class="code" tabindex="0" role="region" aria-label="Array map, filter and reduce example"><code><span class="k">const</span> nums = [<span class="s">4</span>, <span class="s">9</span>, <span class="s">2</span>, <span class="s">7</span>];
+nums.filter((n) =&gt; n &gt; <span class="s">3</span>);      <span class="c">// [4, 9, 7]</span>
+nums.map((n) =&gt; n * <span class="s">10</span>);        <span class="c">// [40, 90, 20, 70]</span>
+nums.reduce((sum, n) =&gt; sum + n, <span class="s">0</span>); <span class="c">// 22</span></code></pre>
+          </article>
+
+          <article class="info-card">
+            <span class="info-card-tag">Browser API · 04</span>
+            <h3>The DOM: a live model of the page</h3>
+            <p>When the browser loads HTML it builds the <strong>Document Object Model</strong> — a tree of objects you can inspect and change with JavaScript. <code>querySelector</code> finds elements using CSS selectors; <code>createElement</code>, <code>append</code> and <code>remove</code> add or remove them.</p>
+            <p>Use <code>textContent</code> to insert text safely. Avoid putting untrusted input into <code>innerHTML</code>: a visitor could inject HTML or a script, a vulnerability called <strong>cross-site scripting (XSS)</strong>. <code>classList</code> toggles classes and <code>dataset</code> reads <code>data-*</code> attributes.</p>
+            <pre class="code" tabindex="0" role="region" aria-label="Creating an element safely with textContent"><code><span class="k">const</span> text = document.createElement(<span class="s">'span'</span>);
+text.textContent = task.text; <span class="c">// never parsed as HTML</span>
+text.classList.toggle(<span class="s">'is-done'</span>, task.done);
+list.append(text);</code></pre>
+          </article>
+
+          <article class="info-card">
+            <span class="info-card-tag">Browser API · 05</span>
+            <h3>Events: reacting to the user</h3>
+            <p><code>addEventListener(type, handler)</code> registers a function to run when something happens — a click, a key press, a form submission, a value change. The handler receives an <strong>event object</strong> with details such as <code>event.target</code> (the element that fired) and <code>event.currentTarget</code> (the element the listener is attached to).</p>
+            <p>Events travel in phases: <strong>capturing</strong> from the root down to the target, the <strong>target</strong> phase, then <strong>bubbling</strong> back up. That flow allows <strong>event delegation</strong> — one listener on a parent handles clicks on any current or future child.</p>
+            <pre class="code" tabindex="0" role="region" aria-label="Event delegation on a list"><code>list.addEventListener(<span class="s">'click'</span>, (event) =&gt; {
+  <span class="k">const</span> button = event.target.closest(<span class="s">'button[data-action]'</span>);
+  <span class="k">if</span> (!button) <span class="k">return</span>; <span class="c">// clicked something else</span>
+  <span class="c">// handle the button that was clicked</span>
 });</code></pre>
-          </div>
-        </div>
-      </div>
-    </section>
+          </article>
 
-    <!-- 6. Rendering from data -------------------------------------------- -->
-    <section aria-labelledby="filter-title">
-      <div class="wrap">
-        <h2 id="filter-title">6. Filtering is a render, not a hide</h2>
-        <p class="lead mt-24">
-          As you type, the handler compares each item against the query and rerenders the
-          count. The same pattern — data in, DOM out — is what a frontend framework
-          formalises; here it is forty lines of vanilla JavaScript.
-        </p>
-
-        <div class="split mt-40">
-          <div class="demo">
-            <div class="demo-head">
-              <span class="demo-title">live filter</span>
-              <span class="tag" id="filter-count" aria-live="polite">12 technologies</span>
-            </div>
-            <div class="demo-body">
-              <div class="field">
-                <label for="filter-input">Search the list</label>
-                <input class="input" id="filter-input" type="search" placeholder="Try “grid” or “node”">
-              </div>
-              <ul class="filter-list" id="filter-list">
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>Flexbox</li>
-                <li>Grid</li>
-                <li>Bootstrap</li>
-                <li>JavaScript</li>
-                <li>DOM</li>
-                <li>Fetch API</li>
-                <li>Node.js</li>
-                <li>Express</li>
-                <li>PostgreSQL</li>
-                <li>MongoDB</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="code">
-            <div class="code-bar"><span>filter.js</span>
-              <button class="copy-btn" type="button">Copy</button>
-            </div>
-            <pre><code>search.addEventListener("input", () => {
-  const q = search.value.trim().toLowerCase();
-  let shown = 0;
-
-  rows.forEach((row) => {
-    const match = row.textContent
-      .toLowerCase()
-      .includes(q);
-
-    row.hidden = !match;
-    if (match) shown += 1;
-  });
-
-  count.textContent = `${shown} of ${rows.length}`;
-});</code></pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Async ---------------------------------------------------------- -->
-    <section aria-labelledby="async-title">
-      <div class="wrap">
-        <h2 id="async-title">7. Async work needs a loading state</h2>
-        <p class="lead mt-24">
-          A network request does not return immediately. <code>async</code> and
-          <code>await</code> let that read like ordinary code, but the UI still has to show
-          that something is happening and prevent a second click while it runs.
-        </p>
-
-        <div class="split mt-40">
-          <div class="demo">
-            <div class="demo-head"><span class="demo-title">promise sequence</span></div>
-            <div class="demo-body">
-              <button class="button button-primary" type="button" id="load-btn">Run the request log</button>
-              <div class="log mt-24" id="load-out" aria-live="polite"></div>
-            </div>
-            <p class="demo-note">
-              Each line is appended after a real <code>await</code>, so the order and the
-              pauses are genuine. In production the delays are <code>fetch()</code> calls and
-              the output would be data, not text.
-            </p>
-          </div>
-
-          <div class="code">
-            <div class="code-bar"><span>async.js</span>
-              <button class="copy-btn" type="button">Copy</button>
-            </div>
-            <pre><code>const wait = (ms) =>
-  new Promise((resolve) => setTimeout(resolve, ms));
-
-btn.addEventListener("click", async () => {
-  btn.disabled = true;      // guard against double submit
-
-  for (const step of steps) {
-    await wait(step.ms);
-    out.append(lineFor(step));
+          <article class="info-card">
+            <span class="info-card-tag">Browser API · 06</span>
+            <h3>Storage, async &amp; error handling</h3>
+            <p><code>localStorage</code> keeps key–value pairs in the browser across reloads and visits. It stores <strong>strings only</strong>, so convert arrays and objects with <code>JSON.stringify</code> and <code>JSON.parse</code>. It is synchronous, limited to a few megabytes and can throw when storage is blocked — always wrap access in <code>try / catch</code>.</p>
+            <p><code>fetch()</code> returns a <strong>Promise</strong> for a network response. Mark a function <code>async</code> and use <code>await</code> to pause only that function until the response arrives, then check <code>response.ok</code> and parse <code>response.json()</code>. A 404 response does not reject the promise, so check it yourself.</p>
+            <pre class="code" tabindex="0" role="region" aria-label="Async function with fetch, await and try catch"><code><span class="k">async function</span> load(id) {
+  <span class="k">try</span> {
+    <span class="k">const</span> res = <span class="k">await</span> fetch(<span class="s">`/api/participants/${id}`</span>);
+    <span class="k">if</span> (!res.ok) <span class="k">throw new</span> Error(<span class="s">`HTTP ${res.status}`</span>);
+    <span class="k">return await</span> res.json();
+  } <span class="k">catch</span> (error) {
+    console.error(<span class="s">'Could not load participant'</span>, error);
   }
-
-  btn.disabled = false;
-});
-
-// in a real app
-// const res = await fetch("/api/posts");
-// const data = await res.json();</code></pre>
-          </div>
+}</code></pre>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 8. Language reference --------------------------------------------- -->
-    <section aria-labelledby="js-ref">
-      <div class="wrap">
-        <h2 id="js-ref">8. The parts of the language used here</h2>
-        <div class="table-wrap mt-40">
+    <!-- 04 Notes -->
+<section class="chapter-section" tabindex="-1" id="terms" aria-labelledby="terms-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">04 · Notes</p>
+          <h2 id="terms-title">JavaScript syntax at a glance</h2>
+          <p class="section-lede">The parts of modern JavaScript you will meet most often, with a one-line reminder of what each one does.</p>
+        </header>
+
+        <div class="table-wrap">
           <table>
-            <caption>JavaScript features demonstrated across this portfolio</caption>
+            <caption>Core JavaScript quick reference</caption>
             <thead>
-              <tr><th scope="col">Feature</th><th scope="col">What it does</th><th scope="col">Seen in</th></tr>
+              <tr><th scope="col">Concept</th><th scope="col">Example</th><th scope="col">What it does</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row"><code>const</code> / <code>let</code></th><td>Block-scoped binding; <code>const</code> cannot be reassigned</td><td>every file</td></tr>
-              <tr><th scope="row">Arrow functions</th><td>Short function syntax with lexical <code>this</code></td><td>event handlers</td></tr>
-              <tr><th scope="row">Template literals</th><td>Strings with <code>${}</code> interpolation</td><td>counter, filter</td></tr>
-              <tr><th scope="row">Destructuring</th><td>Unpack values from arrays or objects</td><td>theme storage</td></tr>
-              <tr><th scope="row">Optional chaining</th><td><code>obj?.prop</code> returns undefined instead of throwing</td><td>Bootstrap init</td></tr>
-              <tr><th scope="row">Event delegation</th><td>One listener on a parent handles children</td><td>to-do list</td></tr>
-              <tr><th scope="row"><code>try / catch</code></th><td>Handle a thrown error without breaking the page</td><td>localStorage access</td></tr>
-              <tr><th scope="row"><code>async / await</code></th><td>Write asynchronous code in order</td><td>request log</td></tr>
-              <tr><th scope="row">Promises</th><td>A value that will arrive later</td><td>request log</td></tr>
-              <tr><th scope="row">Modules</th><td><code>import</code> / <code>export</code> split code across files</td><td>explained in the report</td></tr>
+              <tr><th scope="row">Variables</th><td><code>const name = 'Deep'; let score = 0;</code></td><td><code>const</code> cannot be reassigned; <code>let</code> can. Both are block-scoped.</td></tr>
+              <tr><th scope="row">Template literal</th><td><code>`Hello, ${name}!`</code></td><td>Builds a string with expressions embedded inside <code>${ }</code>.</td></tr>
+              <tr><th scope="row">Strict equality</th><td><code>a === b</code></td><td>Compares value and type without the type coercion of <code>==</code>.</td></tr>
+              <tr><th scope="row">Arrow function</th><td><code>(n) =&gt; n * 2</code></td><td>A concise function expression with no <code>this</code> of its own; ideal for callbacks.</td></tr>
+              <tr><th scope="row">Ternary</th><td><code>score &gt;= 40 ? 'pass' : 'retry'</code></td><td>A short <code>if / else</code> that returns one of two expressions.</td></tr>
+              <tr><th scope="row"><code>map</code></th><td><code>nums.map((n) =&gt; n * 10)</code></td><td>Returns a new array with the same length, each item transformed.</td></tr>
+              <tr><th scope="row"><code>filter</code></th><td><code>tasks.filter((t) =&gt; !t.done)</code></td><td>Returns a new array containing only the items that pass a test.</td></tr>
+              <tr><th scope="row"><code>find</code></th><td><code>tasks.find((t) =&gt; t.id === id)</code></td><td>Returns the first matching item, or <code>undefined</code> if none match.</td></tr>
+              <tr><th scope="row"><code>reduce</code></th><td><code>nums.reduce((sum, n) =&gt; sum + n, 0)</code></td><td>Combines all items into one value — a total, an object or a string.</td></tr>
+              <tr><th scope="row">Spread</th><td><code>[...topics, 'CSS']</code></td><td>Copies an array or object into a new one; useful for updates without mutation.</td></tr>
+              <tr><th scope="row">Destructuring</th><td><code>const { name, done } = task;</code></td><td>Unpacks properties from an object or items from an array into variables.</td></tr>
+              <tr><th scope="row">Optional chaining</th><td><code>user?.profile?.name</code></td><td>Returns <code>undefined</code> instead of throwing if a value along the chain is missing.</td></tr>
+              <tr><th scope="row">JSON</th><td><code>JSON.stringify(tasks)</code> / <code>JSON.parse(text)</code></td><td>Converts data to a JSON string and back — needed for storage and APIs.</td></tr>
+              <tr><th scope="row"><code>try / catch</code></th><td><code>try { … } catch (error) { … }</code></td><td>Handles errors thrown at runtime so the rest of the page keeps working.</td></tr>
+              <tr><th scope="row"><code>async / await</code></th><td><code>const res = await fetch(url);</code></td><td>Waits for a Promise inside an async function without blocking the page.</td></tr>
+              <tr><th scope="row"><code>localStorage</code></th><td><code>localStorage.setItem(key, JSON.stringify(tasks))</code></td><td>Saves string data in the browser that persists across reloads and visits.</td></tr>
             </tbody>
           </table>
         </div>
 
-        <div class="callout mt-40">
-          <p>
-            <strong>One script, many pages.</strong> <code>assets/main.js</code> is loaded by
-            every page. Each block starts by checking whether its elements exist and returns
-            early if not, so the same file can serve all six documents without throwing.
-          </p>
+        <div class="info-grid info-grid--two">
+          <article class="info-card">
+            <span class="info-card-tag">Watch out</span>
+            <h3>Common pitfalls</h3>
+            <ul>
+              <li><strong>Using <code>==</code> instead of <code>===</code>.</strong> Loose equality converts types, so <code>'' == 0</code> is <code>true</code>. Prefer strict equality.</li>
+              <li><strong>Declaring with <code>var</code>.</strong> It is function-scoped and hoisted in confusing ways. Use <code>const</code> and <code>let</code>.</li>
+              <li><strong>Putting user input into <code>innerHTML</code>.</strong> That is an XSS risk. Use <code>textContent</code> or build nodes with <code>createElement</code>.</li>
+              <li><strong>Forgetting <code>JSON.stringify</code> with storage.</strong> An array saved directly becomes a comma-separated string; an object becomes <code>"[object Object]"</code>.</li>
+              <li><strong>Trusting stored data blindly.</strong> <code>JSON.parse</code> can throw, and the stored JSON may be edited or outdated. Validate its shape.</li>
+              <li><strong>Forgetting <code>preventDefault()</code> on a form submit.</strong> The browser performs its default navigation or reload unless you cancel it.</li>
+              <li><strong>Assuming <code>fetch</code> rejects on 404.</strong> It resolves for HTTP error statuses; check <code>response.ok</code> and throw yourself.</li>
+              <li><strong>Mutating arrays by accident.</strong> Methods like <code>push</code> and <code>splice</code> change the original array, while <code>map</code>, <code>filter</code> and spread create new ones.</li>
+              <li><strong>Blocking the main thread.</strong> Long synchronous loops freeze clicks and animations. Break work up or make it asynchronous.</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <span class="info-card-tag">In one sentence</span>
+            <h3>Remember this</h3>
+            <p>JavaScript turns a static document into an application by keeping state in data, rendering the DOM safely from that state, responding to events as they bubble and saving what matters inside <code>try / catch</code> blocks.</p>
+            <p>When something goes wrong, check the browser’s developer tools: the Console shows errors, the Elements panel shows the live DOM, and the Application tab shows <code>localStorage</code> and network requests. Reading those three panels is half of debugging.</p>
+            <a class="lab-link" href="#demo">Return to the two labs ↑</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Recap ------------------------------------------------------------ -->
-    <section aria-labelledby="js-recap">
-      <div class="wrap split">
-        <div>
-          <p class="kicker">recap</p>
-          <h2 id="js-recap" class="mt-24">What this page demonstrates</h2>
-        </div>
-        <ol class="steps">
-          <li>Selecting and mutating DOM nodes, and the tree they form.</li>
-          <li>State held in a variable, with the DOM rendered from it.</li>
-          <li>Event listeners, an event object, and disclosure with <code>aria-expanded</code>.</li>
-          <li>Logic-driven validation with a live region for assistive technology.</li>
-          <li>Persistence with <code>localStorage</code>, serialised with JSON.</li>
-          <li>Filtering and async sequences, both with visible loading states.</li>
-        </ol>
-      </div>
-    </section>
 
-    <div class="wrap next-prev">
-      <a href="bootstrap.html"><span class="dir">Previous</span><span class="to">← Bootstrap</span></a>
-      <a href="report.html"><span class="dir">Next</span><span class="to">Written report →</span></a>
-    </div>
+        <nav class="chapter-pager" aria-label="Project navigation">
+          <a class="pager-link pager-link--prev" href="bootstrap.html">
+            <span class="pager-label">← Previous project</span>
+            <span class="pager-title">04 · Bootstrap Sandbox</span>
+          </a>
+          <a class="pager-link pager-link--home" href="index.html#topics"><span class="pager-title">All projects</span></a>
+          <a class="pager-link pager-link--next" href="index.html">
+            <span class="pager-label">Finish →</span>
+            <span class="pager-title">Back to portfolio home</span>
+          </a>
+        </nav>
   </main>
 
-  <footer class="site-foot">
-    <div class="wrap">
-      <p>Built by <strong>Deep Bikram Thapa Chhetri</strong> · CET138 Full Stack Development ePortfolio</p>
-      <div class="foot-links">
-        <a href="index.html">Overview</a>
-        <a href="html.html">HTML</a>
-        <a href="css.html">CSS</a>
-        <a href="bootstrap.html">Bootstrap</a>
-        <a href="report.html">Report</a>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="footer-brand" href="index.html">Deep Bikram Thapa Chhetri</a>
+        <p class="footer-text">Full-stack development portfolio, built for CET138 Assignment 1 at ISMT College Butwal. Five projects, each explained and demonstrated with a working example.</p>
       </div>
+      <div>
+        <p class="footer-heading">Case studies</p>
+        <ul class="footer-links">
+          <li><a href="full-stack.html">01 · Request Journey</a></li>
+          <li><a href="html.html">02 · HTML Foundations</a></li>
+          <li><a href="css.html">03 · CSS Lab</a></li>
+          <li><a href="bootstrap.html">04 · Bootstrap Sandbox</a></li>
+          <li><a href="javascript.html">05 · Revision Planner</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <p class="footer-heading">Education</p>
+        <p><strong>BSc (Hons) Computer Systems Engineering</strong></p>
+        <p>ISMT College Butwal · University of Sunderland</p>
+        <p>Butwal, Nepal</p>
+        <p><a href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer">github.com/deepbikram ↗</a></p>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>© 2026 Deep Bikram Thapa Chhetri · Built with HTML, CSS, JavaScript and Bootstrap 5.3.3</span>
+      <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 </body>

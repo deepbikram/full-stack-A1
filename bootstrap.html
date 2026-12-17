@@ -1,628 +1,636 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bootstrap — Grid, Components and Utilities | Full Stack Portfolio</title>
-  <meta name="description" content="A working Bootstrap 5 demonstration: the 12-column grid, breakpoints, components, utilities and forms, with a hand-coded comparison.">
-  <meta name="color-scheme" content="dark light">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffb26b'/%3E%3Cpath d='M30 62l14-24M56 38l14 24M34 44h32' stroke='%23201207' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-  <script>
-    try {
-      var saved = localStorage.getItem("theme");
-      if (saved) document.documentElement.dataset.theme = saved;
-    } catch (e) {}
-  </script>
-  <!-- Framework first, then the site stylesheet: ours wins where they overlap. -->
+  <title>Bootstrap — Bootstrap Sandbox case study · Deep Bikram Thapa Chhetri</title>
+  <meta name="description" content="Bootstrap Sandbox is a Bootstrap 5.3 case study: a responsive 12-column grid, keyboard-aware modal, dismissible alert and scoped dark theme, bundled locally.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#121413">
+  <script>document.documentElement.classList.add('js');</script>
+  <!-- Bootstrap loads first, then the site stylesheet so our own rules can win where they overlap. -->
   <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="style.css">
   <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
-  <script src="assets/main.js" defer></script>
+  <script src="main.js" defer></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<body class="page page-bootstrap" id="top" data-page="bootstrap">
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="site-head">
-    <div class="wrap">
-      <a class="brand" href="index.html"><span class="brand-mark">~/</span>portfolio</a>
-      <button class="icon-btn menu-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Deep Bikram Thapa Chhetri — home">
+        <span class="brand-name">Deep Bikram<span class="brand-dot" aria-hidden="true">.</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
       </button>
-      <nav class="topnav" id="nav-menu" aria-label="Sections">
-        <a href="index.html">Overview</a>
-        <a href="html.html">HTML</a>
-        <a href="css.html">CSS</a>
-        <a href="bootstrap.html" aria-current="page">Bootstrap</a>
-        <a href="javascript.html">JavaScript</a>
-        <a href="report.html">Report</a>
-        <div class="topnav-actions">
-          <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to light theme"></button>
-        </div>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html" aria-current="page">Bootstrap</a></li>
+          <li><a href="javascript.html">JavaScript</a></li>
+          <li><a href="full-stack.html">Full stack</a></li>
+        </ul>
+        <a class="nav-github" href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="page-head">
+    <!-- Chapter hero -->
+    <section class="chapter-hero" aria-labelledby="chapter-title">
+      <div class="wrap chapter-hero-grid">
+        <div class="chapter-hero-copy">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="index.html">Home</a></li>
+              <li aria-current="page">Bootstrap Sandbox</li>
+            </ol>
+          </nav>
+          <h1 id="chapter-title">Bootstrap Sandbox</h1>
+          <p class="lede">Bootstrap Sandbox is a responsive interface built on Bootstrap 5.3.3, bundled locally. Resize the page to watch the 12-column grid reflow, open a keyboard-aware modal, dismiss an alert and switch the sandbox into dark mode.</p>
+        </div>
+
+        <aside class="chapter-plate" aria-label="Case study at a glance">
+          <p class="plate-title">Bootstrap Sandbox</p>
+          <dl class="plate-readings">
+    <div><dt>Version</dt><dd>5.3.3, bundled locally</dd></div>
+    <div><dt>Breakpoints</dt><dd>6, mobile-first</dd></div>
+    <div><dt>Working demo</dt><dd>Grid, modal, alert, colour mode</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <div class="chapter-subnav">
       <div class="wrap">
-        <nav class="crumbs" aria-label="Breadcrumb">
-          <a href="index.html">Portfolio</a>
-          <span aria-hidden="true">/</span>
-          <span>Bootstrap</span>
+        <nav class="page-toc" aria-label="On this page">
+        <a href="#demo">Try it live</a>
+        <a href="#how">How it's built</a>
+        <a href="#idea">The idea</a>
+        <a href="#terms">Notes</a>
         </nav>
-        <p class="kicker">Section 04</p>
-        <h1>Bootstrap is a set of decisions someone already made for you</h1>
-        <p class="lead">
-          A CSS framework supplies a grid, a component library and a set of utility classes,
-          plus a little JavaScript for the parts that need behaviour. The trade is speed for
-          uniformity. This page runs a local copy of Bootstrap 5.3.3, so nothing here depends
-          on a CDN.
-        </p>
-        <ul class="tags">
-          <li class="tag tag-accent">12-column grid</li>
-          <li class="tag">components</li>
-          <li class="tag">utilities</li>
-          <li class="tag">breakpoints</li>
-          <li class="tag">vendored locally</li>
-        </ul>
-        <div class="callout warn mt-24">
-          <p>
-            <strong>Read this before scrolling.</strong> Every component in the bordered
-            panels below is Bootstrap — not this site’s own CSS. The rest of the page is
-            deliberately plain so the framework is the only thing being demonstrated.
-          </p>
+      </div>
+    </div>
+
+    <!-- 01 The big idea -->
+        <!-- 01 Try it live -->
+<section class="chapter-section chapter-section--tint" tabindex="-1" id="demo" aria-labelledby="demo-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">01 · Try it live</p>
+          <h2 id="demo-title">A live Bootstrap sandbox</h2>
+          <p class="section-lede">Everything inside the sandbox below is styled and powered by the locally bundled Bootstrap files. Resize the window, open the modal, dismiss the alert and switch the colour mode — all on a real framework.</p>
+        </header>
+
+        <div class="browser">
+          <div class="lab-body">
+            <div class="lab-intro">
+              <h3>Responsive grid, components &amp; theme sandbox</h3>
+              <p class="lab-tip"><strong>What to try:</strong> resize the window and watch the breakpoint meter — the four cards go from one per row to two, then four, without a single media query written by me. Select <strong>Open details</strong> to open the shared modal, press <kbd>Esc</kbd> to close it, then try the <strong>Switch to dark theme</strong> button and scroll down to test the tabs, accordion, dropdown, toast and tooltip.</p>
+            </div>
+
+            <div class="bs-sandbox p-3 p-md-4 rounded-4" id="bsSandbox" data-bs-theme="light">
+              <div class="bs-lab-head">
+                <div>
+                  <h4>Choose a taster session</h4>
+                  <p class="text-body-secondary">Four cards, one grid, three breakpoints — all from Bootstrap classes.</p>
+                </div>
+                <div class="bs-theme-row">
+                  <button class="btn btn-sm btn-outline-secondary" type="button" id="bsThemeToggle" aria-pressed="false">Switch to dark theme</button>
+                </div>
+              </div>
+
+              <div class="bp-meter" id="bpMeter" aria-label="Current Bootstrap breakpoint">
+                <span class="bp-pill text-bg-light border" data-bp="xs">xs <small>&lt;576</small></span>
+                <span class="bp-pill text-bg-light border" data-bp="sm">sm <small>≥576</small></span>
+                <span class="bp-pill text-bg-light border" data-bp="md">md <small>≥768</small></span>
+                <span class="bp-pill text-bg-light border" data-bp="lg">lg <small>≥992</small></span>
+                <span class="bp-pill text-bg-light border" data-bp="xl">xl <small>≥1200</small></span>
+                <span class="bp-pill text-bg-light border" data-bp="xxl">xxl <small>≥1400</small></span>
+              </div>
+              <p class="bp-readout text-body-secondary" id="bpReadout" role="status" aria-live="polite"></p>
+
+              <div class="alert alert-primary alert-dismissible fade show" role="alert">
+                <strong>Framework at work.</strong> Every card below uses <code>col-12 col-sm-6 col-lg-3</code>, <code>card</code>, <code>h-100</code> and <code>g-3</code>. You can dismiss this alert with its close button.
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Dismiss message"></button>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-12 col-sm-6 col-lg-3">
+                  <article class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                      <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                        <span class="bs-card-badge text-bg-primary">HTML</span>
+                        <span class="badge rounded-2 text-bg-secondary">Beginner</span>
+                      </div>
+                      <h5 class="card-title">HTML in practice</h5>
+                      <p class="card-text small text-body-secondary flex-grow-1">Labels, landmarks and native validation: build a form that explains itself.</p>
+                      <button class="btn btn-primary btn-sm mt-2 align-self-start" type="button" data-bs-toggle="modal" data-bs-target="#sessionModal" data-title="HTML in practice" data-level="Beginner" data-time="10:00 – 10:45" data-room="Studio A" data-summary="Build a labelled workshop booking form, explore how landmarks shape a page, and see how the browser validates fields before any JavaScript runs.">Open details</button>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                  <article class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                      <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                        <span class="bs-card-badge text-bg-info">CSS</span>
+                        <span class="badge rounded-2 text-bg-secondary">Beginner</span>
+                      </div>
+                      <h5 class="card-title">CSS layouts</h5>
+                      <p class="card-text small text-body-secondary flex-grow-1">The box model, the cascade, and when to use Flexbox or Grid.</p>
+                      <button class="btn btn-primary btn-sm mt-2 align-self-start" type="button" data-bs-toggle="modal" data-bs-target="#sessionModal" data-title="CSS layouts" data-level="Beginner" data-time="11:30 – 12:15" data-room="Studio B" data-summary="Experiment with padding, borders and box-sizing, predict which CSS rule wins a specificity duel, and compare one-dimensional Flexbox with two-dimensional Grid.">Open details</button>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                  <article class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                      <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                        <span class="bs-card-badge text-bg-warning">JS</span>
+                        <span class="badge rounded-2 text-bg-secondary">Intermediate</span>
+                      </div>
+                      <h5 class="card-title">JavaScript basics</h5>
+                      <p class="card-text small text-body-secondary flex-grow-1">Events, the DOM and saving data in the browser with localStorage.</p>
+                      <button class="btn btn-primary btn-sm mt-2 align-self-start" type="button" data-bs-toggle="modal" data-bs-target="#sessionModal" data-title="JavaScript basics" data-level="Intermediate" data-time="14:00 – 14:45" data-room="Studio A" data-summary="Build a revision planner that adds, completes and deletes tasks, saves them as JSON in localStorage and survives a page reload. Then trace how an event bubbles from a button to its ancestors.">Open details</button>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                  <article class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                      <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                        <span class="bs-card-badge text-bg-success">BS</span>
+                        <span class="badge rounded-2 text-bg-secondary">All levels</span>
+                      </div>
+                      <h5 class="card-title">Bootstrap toolkit</h5>
+                      <p class="card-text small text-body-secondary flex-grow-1">Grid, utilities, components and colour modes in a real sandbox.</p>
+                      <button class="btn btn-primary btn-sm mt-2 align-self-start" type="button" data-bs-toggle="modal" data-bs-target="#sessionModal" data-title="Bootstrap toolkit" data-level="All levels" data-time="15:30 – 16:15" data-room="Studio B" data-summary="See how a 12-column mobile-first grid, utility classes, a keyboard-aware modal and CSS-variable colour modes work together — and when hand-written CSS is the better choice.">Open details</button>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <div class="row g-3 mt-1">
+                <div class="col-12 col-md-7">
+                  <div class="p-3 border rounded-3 h-100">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                      <strong class="small">Workshop places filled</strong>
+                      <span class="badge text-bg-primary rounded-2">17 / 25</span>
+                    </div>
+                    <div class="progress" role="progressbar" aria-label="Workshop places filled" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+                      <div class="progress-bar" style="width: 68%"></div>
+                    </div>
+                    <p class="small text-body-secondary mt-2 mb-0">Built with <code>progress</code>, <code>badge</code>, <code>d-flex</code>, <code>p-3</code>, <code>border</code> and spacing utilities.</p>
+                  </div>
+                </div>
+                <div class="col-12 col-md-5">
+                  <div class="p-3 border rounded-3 h-100">
+                    <p class="small text-body-secondary mb-2">Button &amp; spacing utilities</p>
+                    <div class="d-flex flex-wrap gap-2">
+                      <button class="btn btn-sm btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#sessionModal" data-title="Taster session details" data-level="All levels" data-time="See timetable" data-room="Studio A" data-summary="Every taster session lasts 45 minutes and is limited to 20 people. Complete the booking form in HTML Foundations to preview a place.">Open modal</button>
+                      <button class="btn btn-sm btn-outline-secondary" type="button" disabled>Disabled</button>
+                      <span class="badge rounded-2 text-bg-dark align-self-center">badge</span>
+                    </div>
+                    <p class="small text-body-secondary mt-2 mb-0">Buttons and spacing stay consistent across the sandbox, even in dark mode.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row g-3 mt-1">
+                <div class="col-12 col-lg-7">
+                  <div class="p-3 border rounded-3 h-100">
+                    <p class="small text-body-secondary mb-2">Tabs — switch panels with one data attribute</p>
+                    <ul class="nav nav-pills gap-2 mb-3" id="bsTabs" role="tablist">
+                      <li class="nav-item" role="presentation"><button class="nav-link active" id="bsTabGrid" data-bs-toggle="tab" data-bs-target="#bsPaneGrid" type="button" role="tab" aria-controls="bsPaneGrid" aria-selected="true">Grid</button></li>
+                      <li class="nav-item" role="presentation"><button class="nav-link" id="bsTabComponents" data-bs-toggle="tab" data-bs-target="#bsPaneComponents" type="button" role="tab" aria-controls="bsPaneComponents" aria-selected="false">Components</button></li>
+                      <li class="nav-item" role="presentation"><button class="nav-link" id="bsTabTheme" data-bs-toggle="tab" data-bs-target="#bsPaneTheme" type="button" role="tab" aria-controls="bsPaneTheme" aria-selected="false">Theming</button></li>
+                    </ul>
+                    <div class="tab-content" id="bsTabsContent">
+                      <div class="tab-pane fade show active" id="bsPaneGrid" role="tabpanel" aria-labelledby="bsTabGrid" tabindex="0">
+                        <p class="small mb-0">Containers, rows and 12 columns respond mobile-first. Each breakpoint class applies from its minimum width upward, so <code>col-12 col-sm-6 col-lg-3</code> covers phones, tablets and desktops with one attribute.</p>
+                      </div>
+                      <div class="tab-pane fade" id="bsPaneComponents" role="tabpanel" aria-labelledby="bsTabComponents" tabindex="0">
+                        <p class="small mb-0">Modals, alerts, tabs, accordions, dropdowns, toasts and tooltips share the same plugin pattern: declarative <code>data-bs-*</code> attributes trigger behaviour from the bundle, while focus and keyboard handling are built in.</p>
+                      </div>
+                      <div class="tab-pane fade" id="bsPaneTheme" role="tabpanel" aria-labelledby="bsTabTheme" tabindex="0">
+                        <p class="small mb-0">Bootstrap 5.3 exposes CSS custom properties. The sandbox overrides <code>--bs-primary</code> and button variables to match this site’s emerald accent, then flips <code>data-bs-theme</code> between light and dark for everything inside it.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-5">
+                  <div class="p-3 border rounded-3 h-100">
+                    <p class="small text-body-secondary mb-2">Accordion, dropdown, toast and tooltip</p>
+                    <div class="accordion accordion-flush" id="bsAccordion">
+                      <div class="accordion-item">
+                        <h2 class="accordion-header" id="bsAccHeading1">
+                          <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" data-bs-target="#bsAccCollapse1" aria-expanded="false" aria-controls="bsAccCollapse1">What does the bundle include?</button>
+                        </h2>
+                        <div id="bsAccCollapse1" class="accordion-collapse collapse" aria-labelledby="bsAccHeading1" data-bs-parent="#bsAccordion">
+                          <div class="accordion-body small py-2">All Bootstrap plugins plus Popper, which positions dropdowns and tooltips. Both scripts load locally with <code>defer</code>.</div>
+                        </div>
+                      </div>
+                      <div class="accordion-item">
+                        <h2 class="accordion-header" id="bsAccHeading2">
+                          <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" data-bs-target="#bsAccCollapse2" aria-expanded="false" aria-controls="bsAccCollapse2">How is it customised?</button>
+                        </h2>
+                        <div id="bsAccCollapse2" class="accordion-collapse collapse" aria-labelledby="bsAccHeading2" data-bs-parent="#bsAccordion">
+                          <div class="accordion-body small py-2">With CSS variables and a short scoped stylesheet: the sandbox keeps Bootstrap’s grid, behaviour and accessibility while matching the site’s palette and radii.</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+                      <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Session menu</button>
+                        <ul class="dropdown-menu">
+                          <li><button class="dropdown-item" type="button" data-bs-toggle="modal" data-bs-target="#sessionModal" data-title="HTML in practice" data-level="Beginner" data-time="10:00 – 10:45" data-room="Studio A" data-summary="Build a labelled workshop booking form, explore how landmarks shape a page, and see how the browser validates fields before any JavaScript runs.">HTML in practice</button></li>
+                          <li><button class="dropdown-item" type="button" data-bs-toggle="modal" data-bs-target="#sessionModal" data-title="CSS layouts" data-level="Beginner" data-time="11:30 – 12:15" data-room="Studio B" data-summary="Experiment with padding, borders and box-sizing, predict which CSS rule wins a specificity duel, and compare one-dimensional Flexbox with two-dimensional Grid.">CSS layouts</button></li>
+                          <li><hr class="dropdown-divider"></li>
+                          <li><button class="dropdown-item" type="button" data-bs-toggle="modal" data-bs-target="#sessionModal" data-title="Bootstrap toolkit" data-level="All levels" data-time="15:30 – 16:15" data-room="Studio B" data-summary="See how a 12-column mobile-first grid, utility classes, a keyboard-aware modal and CSS-variable colour modes work together.">Bootstrap toolkit</button></li>
+                        </ul>
+                      </div>
+                      <button class="btn btn-sm btn-primary" type="button" id="bsToastBtn">Show toast</button>
+                      <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="tooltip" data-bs-title="Tooltips are positioned by Popper, which is included in bootstrap.bundle.min.js.">Why the bundle?</button>
+                    </div>
+                    <div class="toast align-items-center text-bg-dark border-0 mt-3" id="bsToast" role="status" aria-live="polite" aria-atomic="true">
+                      <div class="d-flex">
+                        <div class="toast-body">Your place is saved — see you at the workshop.</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <details class="lab-explainer">
+              <summary>How this sandbox works with Bootstrap</summary>
+              <p>The sandbox is a plain <code>&lt;div&gt;</code> carrying <code>data-bs-theme="light"</code>, padding and rounding utilities. Inside it, the cards use Bootstrap’s real <code>row</code> and <code>col-*</code> classes, so the grid responds to the viewport using the framework’s media queries. The alert’s close button, the card buttons and the modal are wired through <code>data-bs-toggle</code>, <code>data-bs-target</code> and <code>data-bs-dismiss</code>; Bootstrap’s JavaScript bundle handles the show, hide, focus and Escape-key behaviour. My script does two small jobs only: it listens for Bootstrap’s <code>show.bs.modal</code> event to copy the clicked card’s <code>data-*</code> text into the shared modal, and it toggles <code>data-bs-theme</code> between <code>light</code> and <code>dark</code> when the theme button is pressed.</p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Bootstrap modal: behaviour supplied by bootstrap.bundle.min.js -->
+        <div class="modal fade" id="sessionModal" tabindex="-1" aria-labelledby="sessionModalTitle" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title fs-5" id="sessionModalTitle">Taster session</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                  <span class="badge text-bg-primary" id="sessionModalLevel">All levels</span>
+                  <span class="badge text-bg-light border text-body-secondary" id="sessionModalTime">See timetable</span>
+                  <span class="badge text-bg-light border text-body-secondary" id="sessionModalRoom">Studio A</span>
+                </div>
+                <p id="sessionModalSummary" class="mb-0">Details for this taster session.</p>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 1. What you get ---------------------------------------------------- -->
-    <section aria-labelledby="parts-title">
-      <div class="wrap">
-        <h2 id="parts-title">1. Four things Bootstrap gives you</h2>
-        <div class="cols cols-2 mt-40">
-          <div class="panel">
-            <h3>Layout</h3>
-            <p>A 12-column flexbox grid with five responsive breakpoints, plus containers and gutters.</p>
-          </div>
-          <div class="panel">
-            <h3>Components</h3>
-            <p>Navbars, cards, modals, toasts, accordions, alerts, badges, breadcrumbs and about thirty more.</p>
-          </div>
-          <div class="panel">
-            <h3>Utilities</h3>
-            <p>Single-purpose classes for spacing, display, flex, text and colour — the fastest way to tweak a layout.</p>
-          </div>
-          <div class="panel">
-            <h3>Behaviour</h3>
-            <p>A small JavaScript bundle for the components that need state: modals, dropdowns, toasts, tabs, carousels.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- 02 How it's built -->
+<section class="chapter-section" tabindex="-1" id="how" aria-labelledby="how-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">02 · How it's built</p>
+          <h2 id="how-title">What Bootstrap does behind the class names</h2>
+          <p class="section-lede">Four short explanations cover everything the sandbox demonstrates: loading the framework, using the grid, triggering components and theming with CSS variables.</p>
+        </header>
 
-    <!-- 2. Grid ------------------------------------------------------------ -->
-    <section aria-labelledby="bs-grid-title">
-      <div class="wrap">
-        <h2 id="bs-grid-title">2. The grid is twelve columns and a breakpoint prefix</h2>
-        <p class="lead mt-24">
-          A row is a flex container with negative margins. Columns declare how many of the
-          twelve they occupy, optionally per breakpoint:
-          <code>col-12 col-md-6 col-lg-4</code> means full width on phones, half on tablets,
-          a third on desktop.
-        </p>
+        <div class="split">
+          <div>
+            <pre class="code" tabindex="0" role="region" aria-label="How Bootstrap and the site stylesheet are linked on this page"><code><span class="c">&lt;!-- In the &lt;head&gt;: framework first, my styles second --&gt;</span>
+&lt;<span class="k">link</span> rel=<span class="s">"stylesheet"</span> href=<span class="s">"vendor/bootstrap/bootstrap.min.css"</span>&gt;
+&lt;<span class="k">link</span> rel=<span class="s">"stylesheet"</span> href=<span class="s">"style.css"</span>&gt;
 
-        <div class="bs-scope mt-40" data-bs-theme="dark">
-          <div class="p-3 border rounded-3 bg-body-tertiary">
-            <div class="row g-2 text-center">
-              <div class="col-1"><div class="p-1 bg-primary text-white rounded small">1</div></div>
-              <div class="col-1"><div class="p-1 bg-primary text-white rounded small">1</div></div>
-              <div class="col-1"><div class="p-1 bg-primary text-white rounded small">1</div></div>
-              <div class="col-1"><div class="p-1 bg-primary text-white rounded small">1</div></div>
-              <div class="col-1"><div class="p-1 bg-primary text-white rounded small">1</div></div>
-              <div class="col-1"><div class="p-1 bg-primary text-white rounded small">1</div></div>
-              <div class="col-1"><div class="p-1 bg-primary text-white rounded small">1</div></div>
-              <div class="col-1"><div class="p-1 bg-primary text-white rounded small">1</div></div>
-              <div class="col-1"><div class="p-1 bg-primary text-white rounded small">1</div></div>
-              <div class="col-1"><div class="p-1 bg-primary text-white rounded small">1</div></div>
-              <div class="col-1"><div class="p-1 bg-primary text-white rounded small">1</div></div>
-              <div class="col-1"><div class="p-1 bg-primary text-white rounded small">1</div></div>
-            </div>
-
-            <div class="row g-2 text-center mt-2">
-              <div class="col-12 col-md-6"><div class="p-2 bg-info-subtle border rounded small">col-12 col-md-6</div></div>
-              <div class="col-12 col-md-6"><div class="p-2 bg-info-subtle border rounded small">col-12 col-md-6</div></div>
-            </div>
-
-            <div class="row g-2 text-center mt-2">
-              <div class="col-12 col-lg-4"><div class="p-2 bg-warning-subtle border rounded small">col-12 col-lg-4</div></div>
-              <div class="col-12 col-lg-4"><div class="p-2 bg-warning-subtle border rounded small">col-12 col-lg-4</div></div>
-              <div class="col-12 col-lg-4"><div class="p-2 bg-warning-subtle border rounded small">col-12 col-lg-4</div></div>
-            </div>
+<span class="c">&lt;!-- Before &lt;/body&gt;: bundle (includes Popper), then my script --&gt;</span>
+&lt;<span class="k">script</span> src=<span class="s">"vendor/bootstrap/bootstrap.bundle.min.js"</span> defer&gt;&lt;/<span class="k">script</span>&gt;
+&lt;<span class="k">script</span> src=<span class="s">"main.js"</span> defer&gt;&lt;/<span class="k">script</span>&gt;</code></pre>
+          </div>
+          <div class="prose">
+            <h3>1. Load the framework locally</h3>
+            <p>Bootstrap is downloaded once and linked from <code>vendor/bootstrap/</code>, so this project page works offline and makes no external requests. The Bootstrap stylesheet is linked <strong>before</strong> my own <code>style.css</code>: when two rules have equal specificity, the later one wins, so my site’s colours and typography stay in control where they overlap.</p>
+            <p>Only this page includes the Bootstrap files. The other project pages do not need them, so they do not pay the download cost. The <code>bundle</code> build includes Popper, which dropdowns, tooltips and popovers need, and both scripts use <code>defer</code> so they run after the HTML is parsed and in order.</p>
           </div>
         </div>
-        <p class="demo-note">
-          Resize the window: the middle row becomes one column below 768px and the third row
-          below 992px. No JavaScript is involved — this is pure CSS.
-        </p>
 
-        <div class="split mt-40">
+        <div class="split">
+          <div class="prose">
+            <h3>2. Build layouts with the 12-column grid</h3>
+            <p>The grid has three ingredients. A <strong>container</strong> centres content and sets a maximum width. A <strong>row</strong> is a horizontal group with negative gutters. <strong>Columns</strong> divide each row into 12 units. Adding <code>g-3</code> to the row sets a gutter between columns in both directions.</p>
+            <p>Column classes are <strong>mobile-first</strong>: the un-prefixed class applies everywhere, and each breakpoint class applies from that width upwards. In the lab, every card has <code>col-12 col-sm-6 col-lg-3</code>. Below 576 px each card takes all 12 columns (one per row); from 576 px each takes 6 (two per row); from 992 px each takes 3 (four per row). Because the classes are on each card, the same markup works at every size.</p>
+            <p>Column totals in one row should add up to 12. If they exceed 12, the extra columns simply wrap onto the next line.</p>
+          </div>
+          <div>
+            <pre class="code" tabindex="0" role="region" aria-label="Bootstrap grid markup used in the sandbox"><code>&lt;<span class="k">div</span> class=<span class="s">"row g-3"</span>&gt;
+  &lt;<span class="k">div</span> class=<span class="s">"col-12 col-sm-6 col-lg-3"</span>&gt;
+    &lt;<span class="k">article</span> class=<span class="s">"card h-100 shadow-sm"</span>&gt;
+      &lt;<span class="k">div</span> class=<span class="s">"card-body d-flex flex-column"</span>&gt;
+        &lt;<span class="k">h5</span> class=<span class="s">"card-title"</span>&gt;HTML in practice&lt;/<span class="k">h5</span>&gt;
+        &lt;<span class="k">p</span> class=<span class="s">"card-text small text-body-secondary flex-grow-1"</span>&gt;
+          Labels, landmarks and native validation.
+        &lt;/<span class="k">p</span>&gt;
+        &lt;<span class="k">button</span> class=<span class="s">"btn btn-primary btn-sm mt-2 align-self-start"</span>
+                data-bs-toggle=<span class="s">"modal"</span> data-bs-target=<span class="s">"#sessionModal"</span>&gt;
+          Open details
+        &lt;/<span class="k">button</span>&gt;
+      &lt;/<span class="k">div</span>&gt;
+    &lt;/<span class="k">article</span>&gt;
+  &lt;/<span class="k">div</span>&gt;
+  <span class="c">&lt;!-- three more columns … --&gt;</span>
+&lt;/<span class="k">div</span>&gt;</code></pre>
+            <p class="code-caption">A real Bootstrap card: grid classes choose its width, <code>h-100</code> keeps equal heights, flex utilities pin the button to the bottom, and spacing utilities handle the rest.</p>
+          </div>
+        </div>
+
+        <div class="split">
+          <div>
+            <pre class="code" tabindex="0" role="region" aria-label="Modal trigger button and modal element using Bootstrap data attributes"><code><span class="c">&lt;!-- Trigger: Bootstrap handles the click --&gt;</span>
+&lt;<span class="k">button</span> type=<span class="s">"button"</span> class=<span class="s">"btn btn-primary"</span>
+        data-bs-toggle=<span class="s">"modal"</span> data-bs-target=<span class="s">"#sessionModal"</span>
+        data-title=<span class="s">"HTML in practice"</span>&gt;
+  Open details
+&lt;/<span class="k">button</span>&gt;
+
+<span class="c">&lt;!-- Shared dialog: one modal, filled from the clicked card --&gt;</span>
+&lt;<span class="k">div</span> class=<span class="s">"modal fade"</span> id=<span class="s">"sessionModal"</span> tabindex=<span class="s">"-1"</span>
+     aria-labelledby=<span class="s">"sessionModalTitle"</span> aria-hidden=<span class="s">"true"</span>&gt;
+  &lt;<span class="k">div</span> class=<span class="s">"modal-dialog modal-dialog-centered"</span>&gt;
+    &lt;<span class="k">div</span> class=<span class="s">"modal-content"</span>&gt;…&lt;/<span class="k">div</span>&gt;
+  &lt;/<span class="k">div</span>&gt;
+&lt;/<span class="k">div</span>&gt;</code></pre>
+          </div>
+          <div class="prose">
+            <h3>3. Components carry accessible JavaScript</h3>
+            <p>The modal is one shared dialog. Each card’s button stores its session details in <code>data-*</code> attributes and points to <code>#sessionModal</code> with <code>data-bs-target</code>. The bundle listens for clicks, adds the backdrop, locks page scrolling, shows the dialog, moves keyboard focus inside it, closes on <kbd>Esc</kbd> or a backdrop click, and returns focus to the button that opened it.</p>
+            <p>My script does not open or close anything. It listens for Bootstrap’s <code>show.bs.modal</code> event, reads the clicked button from <code>event.relatedTarget</code>, and fills the modal’s title, badges and paragraph from that button’s dataset. One modal, four sets of content, far less duplicated markup.</p>
+            <p>Other plugins work the same way with data attributes: <code>data-bs-dismiss="alert"</code> on the alert’s close button, <code>data-bs-toggle="collapse"</code> for accordions, and so on.</p>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="prose">
+            <h3>4. Utilities and colour modes</h3>
+            <p><strong>Utility classes</strong> are tiny single-purpose rules. <code>p-3</code> maps to a spacing value derived from Bootstrap’s spacing scale; <code>d-flex</code>, <code>justify-content-between</code>, <code>gap-2</code> and <code>flex-grow-1</code> build a flexible card footer without writing a selector. They are designed to be combined directly in the HTML, and most use <code>!important</code> so they reliably override component defaults.</p>
+            <p><strong>Colour modes</strong> in Bootstrap 5.3 are driven by CSS custom properties. The sandbox starts with <code>data-bs-theme="light"</code>. My button simply changes that attribute to <code>dark</code> and back; Bootstrap’s scoped <code>[data-bs-theme="dark"]</code> rules then redefine variables such as <code>--bs-body-bg</code>, <code>--bs-body-color</code> and <code>--bs-border-color</code> for everything inside the sandbox — cards, alerts, buttons, badges and the progress bar all update together. The rest of the page stays light.</p>
+          </div>
+          <div>
+            <pre class="code" tabindex="0" role="region" aria-label="Switching Bootstrap colour mode on one sandbox element"><code>&lt;<span class="k">div</span> class=<span class="s">"bs-sandbox p-3 p-md-4 rounded-4"</span>
+     id=<span class="s">"bsSandbox"</span> data-bs-theme=<span class="s">"light"</span>&gt;
+  <span class="c">&lt;!-- Bootstrap components live in here --&gt;</span>
+&lt;/<span class="k">div</span>&gt;
+
+<span class="c">// My only theming code: flip the attribute</span>
+<span class="k">const</span> sandbox = document.getElementById(<span class="s">'bsSandbox'</span>);
+<span class="k">const</span> makeDark = sandbox.getAttribute(<span class="s">'data-bs-theme'</span>) !== <span class="s">'dark'</span>;
+sandbox.setAttribute(<span class="s">'data-bs-theme'</span>, makeDark ? <span class="s">'dark'</span> : <span class="s">'light'</span>);</code></pre>
+            <p class="code-caption">Scoped colour modes: only the element carrying <code>data-bs-theme="dark"</code> and its descendants change.</p>
+          </div>
+        </div>
+
+        <div>
+          <h3>Bootstrap 5.3 breakpoints used in the lab</h3>
           <div class="table-wrap">
             <table>
-              <caption>Bootstrap breakpoints</caption>
+              <caption>Mobile-first breakpoints in Bootstrap 5.3.3 and how the four lab cards respond.</caption>
               <thead>
-                <tr><th scope="col">Prefix</th><th scope="col">Min width</th><th scope="col">Typical device</th></tr>
+                <tr>
+                  <th scope="col">Breakpoint</th>
+                  <th scope="col">Class infix</th>
+                  <th scope="col">Min viewport width</th>
+                  <th scope="col">Card classes that apply</th>
+                  <th scope="col">Cards per row</th>
+                </tr>
               </thead>
               <tbody>
-                <tr><th scope="row"><code>xs</code></th><td>none</td><td>Phone, portrait</td></tr>
-                <tr><th scope="row"><code>sm</code></th><td>576px</td><td>Phone, landscape</td></tr>
-                <tr><th scope="row"><code>md</code></th><td>768px</td><td>Tablet</td></tr>
-                <tr><th scope="row"><code>lg</code></th><td>992px</td><td>Laptop</td></tr>
-                <tr><th scope="row"><code>xl</code></th><td>1200px</td><td>Desktop</td></tr>
-                <tr><th scope="row"><code>xxl</code></th><td>1400px</td><td>Large display</td></tr>
+                <tr><th scope="row">Extra small</th><td>none</td><td>0 (default)</td><td><code>col-12</code></td><td>1 — each spans 12/12</td></tr>
+                <tr><th scope="row">Small</th><td><code>sm</code></td><td>576 px</td><td><code>col-sm-6</code></td><td>2 — each spans 6/12</td></tr>
+                <tr><th scope="row">Medium</th><td><code>md</code></td><td>768 px</td><td><code>col-sm-6</code> continues</td><td>2 — no <code>md</code> class is needed</td></tr>
+                <tr><th scope="row">Large</th><td><code>lg</code></td><td>992 px</td><td><code>col-lg-3</code></td><td>4 — each spans 3/12</td></tr>
+                <tr><th scope="row">Extra large</th><td><code>xl</code></td><td>1200 px</td><td><code>col-lg-3</code> continues</td><td>4</td></tr>
+                <tr><th scope="row">Extra extra large</th><td><code>xxl</code></td><td>1400 px</td><td><code>col-lg-3</code> continues</td><td>4</td></tr>
               </tbody>
             </table>
           </div>
-
-          <div class="code">
-            <div class="code-bar"><span>grid.html</span>
-              <button class="copy-btn" type="button">Copy</button>
-            </div>
-            <pre><code>&lt;div class="container"&gt;
-  &lt;div class="row g-3"&gt;
-    &lt;div class="col-12 col-md-6 col-lg-4"&gt;
-      ...
-    &lt;/div&gt;
-    &lt;div class="col-12 col-md-6 col-lg-4"&gt;
-      ...
-    &lt;/div&gt;
-    &lt;div class="col-12 col-lg-4"&gt;
-      ...
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-
-/* g-3 sets the gutter between columns.
-   The row and the columns are flex items,
-   so equal-height columns are automatic. */</code></pre>
-          </div>
+          <p class="code-caption">Tip: Bootstrap also offers <code>col</code> (share space equally), <code>col-auto</code> (size to content), <code>row-cols-*</code> (set columns per row at once) and RTL support.</p>
         </div>
       </div>
     </section>
 
-    <!-- 3. Components ------------------------------------------------------ -->
-    <section aria-labelledby="components-title">
-      <div class="wrap">
-        <h2 id="components-title">3. Components are HTML plus a class contract</h2>
-        <p class="lead mt-24">
-          Each component is a documented structure. Put the right classes in the right
-          nesting order and it works; change the order and it silently does nothing. The
-          navbar below is a full Bootstrap navbar with a working collapse toggle.
-        </p>
+    <!-- 03 The idea -->
+<section class="chapter-section" tabindex="-1" id="idea" aria-labelledby="idea-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">03 · The idea</p>
+          <h2 id="idea-title">Bootstrap turns layout problems into class names</h2>
+          <p class="section-lede">Instead of writing every column, breakpoint, button state and modal behaviour from scratch, you add Bootstrap’s class names to ordinary HTML elements and the framework supplies tested styles and scripts.</p>
+        </header>
 
-        <div class="bs-scope mt-40" data-bs-theme="dark">
-          <!-- navbar -->
-          <nav class="navbar navbar-expand-md bg-body-tertiary border rounded-3 px-3">
-            <div class="container-fluid">
-              <a class="navbar-brand fw-semibold" href="#components-title">Bootstrap demo</a>
-              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#bsNav" aria-controls="bsNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-              </button>
-              <div class="collapse navbar-collapse" id="bsNav">
-                <ul class="navbar-nav ms-auto mb-2 mb-md-0">
-                  <li class="nav-item"><a class="nav-link active" aria-current="page" href="#components-title">Home</a></li>
-                  <li class="nav-item"><a class="nav-link" href="#components-title">Features</a></li>
-                  <li class="nav-item"><a class="nav-link" href="#components-title">Pricing</a></li>
-                  <li class="nav-item"><a class="nav-link disabled" aria-disabled="true" href="#components-title">Disabled</a></li>
-                </ul>
-              </div>
-            </div>
-          </nav>
-
-          <!-- cards -->
-          <div class="row g-3 mt-1">
-            <div class="col-12 col-md-4">
-              <div class="card h-100">
-                <div class="card-body">
-                  <h5 class="card-title">Card title</h5>
-                  <p class="card-text small text-body-secondary">A card is a bordered, padded container with a body, and optional header and footer.</p>
-                  <a href="#components-title" class="btn btn-sm btn-primary">Primary action</a>
-                </div>
-              </div>
-            </div>
-            <div class="col-12 col-md-4">
-              <div class="card h-100 border-success">
-                <div class="card-body">
-                  <h5 class="card-title">Border variant</h5>
-                  <p class="card-text small text-body-secondary"><code>h-100</code> makes all cards in a row the same height.</p>
-                  <a href="#components-title" class="btn btn-sm btn-outline-success">Outline action</a>
-                </div>
-              </div>
-            </div>
-            <div class="col-12 col-md-4">
-              <div class="card h-100 bg-body-secondary">
-                <div class="card-body">
-                  <h5 class="card-title">Badges and text</h5>
-                  <p class="card-text small text-body-secondary">Status <span class="badge text-bg-success">Deployed</span> <span class="badge text-bg-warning">Beta</span></p>
-                  <div class="progress" role="progressbar" aria-label="Progress" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" style="height:6px">
-                    <div class="progress-bar" style="width:72%"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div class="split">
+          <div class="prose">
+            <p>Bootstrap was created at Twitter in 2011 and is now one of the most widely used front-end frameworks. Its goal is simple: give developers a consistent design language and a <strong>mobile-first responsive grid</strong> that behaves predictably on phones, tablets and desktops.</p>
+            <p>Bootstrap is built from two parts. A large <strong>CSS stylesheet</strong> provides Reboot (a gentle reset), the grid, typography, utilities and component styles. A small <strong>JavaScript bundle</strong> adds behaviour to components that need it — dropdowns, modals, offcanvas panels, collapses/accordions, tabs, tooltips and toasts.</p>
+            <p>Everything is customisable through class names, Sass variables and — since version 5 — CSS custom properties, so a Bootstrap site does not have to look like a default Bootstrap site.</p>
+            <div class="callout"><strong>Where it is used here:</strong> this page loads Bootstrap 5.3.3 from local files in <code>vendor/bootstrap/</code>. The live sandbox below is real Bootstrap markup: its grid, cards, alert, badges, buttons, progress bar, modal and dark colour mode are all handled by the framework.</div>
           </div>
 
-          <!-- accordion + alerts -->
-          <div class="row g-3 mt-1">
-            <div class="col-12 col-lg-7">
-              <div class="accordion" id="bsAccordion">
-                <div class="accordion-item">
-                  <h2 class="accordion-header">
-                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accOne" aria-expanded="true" aria-controls="accOne">
-                      What does the accordion do for accessibility?
-                    </button>
-                  </h2>
-                  <div id="accOne" class="accordion-collapse collapse show" data-bs-parent="#bsAccordion">
-                    <div class="accordion-body small">
-                      It emits <code>aria-expanded</code> on the trigger and
-                      <code>aria-controls</code> pointing at the panel, so the state is
-                      announced rather than merely visible.
-                    </div>
-                  </div>
-                </div>
-                <div class="accordion-item">
-                  <h2 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accTwo" aria-expanded="false" aria-controls="accTwo">
-                      Does the JavaScript bundle include jQuery?
-                    </button>
-                  </h2>
-                  <div id="accTwo" class="accordion-collapse collapse" data-bs-parent="#bsAccordion">
-                    <div class="accordion-body small">
-                      No. Bootstrap 5 dropped jQuery entirely; plugins are plain ES6 classes
-                      that you can also drive directly, as this page does for the toast.
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <figure class="figure-card">
+            <svg viewBox="0 0 440 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bootstrap 5.3 breakpoints shown as an ascending staircase: xs from 0, sm from 576 pixels, md from 768, lg from 992, xl from 1200 and xxl from 1400 pixels.">
+              <path d="M22 250h396" stroke="#d8d0be" stroke-width="2"/>
+              <text x="22" y="272" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#586861">0</text>
+              <text x="418" y="272" text-anchor="end" font-family="system-ui, sans-serif" font-size="10" fill="#586861">minimum viewport width (px)</text>
 
-            <div class="col-12 col-lg-5">
-              <div class="alert alert-success small mb-2" role="alert">
-                <strong>Success.</strong> Form submitted and validated.
-              </div>
-              <div class="alert alert-warning small mb-2" role="alert">
-                <strong>Heads up.</strong> This is a warning state.
-              </div>
-              <div class="d-flex flex-wrap gap-2 mt-3">
-                <button class="btn btn-primary btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#demoModal">Open modal</button>
-                <button class="btn btn-outline-secondary btn-sm" type="button" id="toast-btn">Show toast</button>
-              </div>
-            </div>
-          </div>
+              <rect x="30" y="204" width="52" height="46" rx="8" fill="#e9e0f7" stroke="#6f42c1" stroke-width="1.6"/>
+              <text x="56" y="232" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#52309a">xs</text>
+              <text x="56" y="194" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#586861">0</text>
 
-          <!-- modal -->
-          <div class="modal fade" id="demoModal" tabindex="-1" aria-labelledby="demoModalLabel" aria-hidden="true">
-            <div class="modal-dialog modal-dialog-centered">
-              <div class="modal-content">
-                <div class="modal-header">
-                  <h2 class="modal-title fs-5" id="demoModalLabel">A Bootstrap modal</h2>
-                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body small">
-                  <p>
-                    The modal traps focus, closes on <kbd>Esc</kbd>, restores focus to the
-                    trigger, and adds <code>aria-modal="true"</code> — all handled by the
-                    plugin.
-                  </p>
-                </div>
-                <div class="modal-footer">
-                  <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
-                </div>
-              </div>
-            </div>
-          </div>
+              <rect x="96" y="172" width="52" height="78" rx="8" fill="#e9e0f7" stroke="#6f42c1" stroke-width="1.6"/>
+              <text x="122" y="216" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#52309a">sm</text>
+              <text x="122" y="160" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#586861">576</text>
 
-          <!-- toast host -->
-          <div class="toast-container position-fixed bottom-0 end-0 p-3">
-            <div id="demoToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
-              <div class="toast-header">
-                <span class="badge text-bg-primary me-2">JS</span>
-                <strong class="me-auto">Toast</strong>
-                <small class="text-body-secondary">just now</small>
-                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
-              </div>
-              <div class="toast-body small">Instantiated with <code>new bootstrap.Toast(el)</code>, then <code>.show()</code>.</div>
-            </div>
-          </div>
+              <rect x="162" y="142" width="52" height="108" rx="8" fill="#e9e0f7" stroke="#6f42c1" stroke-width="1.6"/>
+              <text x="188" y="200" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#52309a">md</text>
+              <text x="188" y="130" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#586861">768</text>
+
+              <rect x="228" y="110" width="52" height="140" rx="8" fill="#6f42c1"/>
+              <text x="254" y="184" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#fff">lg</text>
+              <text x="254" y="98" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#586861">992</text>
+
+              <rect x="294" y="80" width="52" height="170" rx="8" fill="#e9e0f7" stroke="#6f42c1" stroke-width="1.6"/>
+              <text x="320" y="170" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#52309a">xl</text>
+              <text x="320" y="68" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#586861">1200</text>
+
+              <rect x="360" y="50" width="52" height="200" rx="8" fill="#e9e0f7" stroke="#6f42c1" stroke-width="1.6"/>
+              <text x="386" y="156" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#52309a">xxl</text>
+              <text x="386" y="38" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#586861">1400</text>
+            </svg>
+            <figcaption>Bootstrap 5.3 breakpoints. A class with an infix applies from that width upwards — so <code>col-lg-3</code> also applies on xl and xxl screens unless another class overrides it.</figcaption>
+          </figure>
         </div>
 
-        <div class="callout mt-40">
-          <p>
-            <strong>What to notice:</strong> the navbar, accordion, modal and toast all have
-            real behaviour, and none of it is written on this page. Bootstrap’s data-API
-            reads <code>data-bs-toggle</code> and wires the events up.
-          </p>
+        <div class="info-grid">
+          <article class="info-card">
+            <span class="info-card-tag">Part 01 · Layout</span>
+            <h3>The responsive grid</h3>
+            <p>Containers hold rows; rows hold columns. Each row is divided into <strong>12 columns</strong> and columns can be told how many of those 12 to span at each breakpoint.</p>
+            <p><code>col-12</code> means full width on the smallest screens; <code>col-sm-6</code> means half width from 576 px; <code>col-lg-3</code> means a quarter from 992 px. Rows and columns can be nested too.</p>
+          </article>
+          <article class="info-card">
+            <span class="info-card-tag">Part 02 · Building blocks</span>
+            <h3>Utilities &amp; components</h3>
+            <p><strong>Utility classes</strong> each do one small job: <code>p-3</code> adds padding, <code>d-flex</code> sets flex display, <code>gap-2</code> spaces flex children, <code>text-center</code> centres text, <code>rounded-2</code> rounds corners.</p>
+            <p><strong>Components</strong> combine styles into familiar pieces: buttons, cards, alerts, badges, navbars, forms, progress bars, modals, accordions and carousels.</p>
+          </article>
+          <article class="info-card">
+            <span class="info-card-tag">Part 03 · Behaviour &amp; theming</span>
+            <h3>Plugins, CSS variables &amp; modes</h3>
+            <p>The JavaScript bundle activates components through <code>data-bs-*</code> attributes — no custom show/hide code required. Modals, for example, manage focus, the Escape key and the backdrop automatically.</p>
+            <p>Version 5.3 adds <strong>colour modes</strong>: setting <code>data-bs-theme="dark"</code> on any element switches the Bootstrap CSS variables inside that subtree.</p>
+          </article>
+        </div>
+
+        <div class="info-grid info-grid--two">
+          <article class="info-card">
+            <span class="info-card-tag">Evaluate · Strengths</span>
+            <h3>Why use a framework like Bootstrap?</h3>
+            <ul>
+              <li><strong>Speed.</strong> Standard layouts and components are ready immediately, with consistent spacing and typography.</li>
+              <li><strong>Responsive by default.</strong> The mobile-first grid and utilities make phones a first-class target rather than an afterthought.</li>
+              <li><strong>Tested accessibility.</strong> Components like the modal manage focus, keyboard interaction and ARIA attributes.</li>
+              <li><strong>Team consistency.</strong> Every developer uses the same vocabulary, so the interface stays coherent as a project grows.</li>
+              <li><strong>Customisable.</strong> CSS variables, utility APIs and local overrides let you make it your own without starting from zero.</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <span class="info-card-tag">Evaluate · Trade-offs</span>
+            <h3>Where it can get in the way</h3>
+            <ul>
+              <li><strong>Recognisable default look.</strong> Without custom styling, Bootstrap sites can feel similar to one another.</li>
+              <li><strong>Large download.</strong> The full CSS is around 230 KB before compression. For a tiny page, hand-written CSS may be lighter.</li>
+              <li><strong>Class-heavy markup.</strong> Long lists of utility classes can make HTML noisy and harder to scan.</li>
+              <li><strong>Override battles.</strong> If custom CSS loads before Bootstrap, or selectors are too weak, your styles may lose — load your stylesheet afterwards and keep overrides targeted.</li>
+              <li><strong>Dependency.</strong> Framework upgrades and JavaScript plugins need maintenance, while hand-written CSS has no such dependency.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. Forms ----------------------------------------------------------- -->
-    <section aria-labelledby="bs-form-title">
-      <div class="wrap">
-        <h2 id="bs-form-title">4. Forms are components too</h2>
-        <p class="lead mt-24">
-          Floating labels, input groups and validation states are all class-driven. The
-          markup below is the whole implementation — there is no custom CSS on this form.
-        </p>
+    <!-- 04 Notes -->
+<section class="chapter-section" tabindex="-1" id="terms" aria-labelledby="terms-title">
+      <div class="wrap flow">
+        <header class="section-head">
+          <p class="kicker">04 · Notes</p>
+          <h2 id="terms-title">Bootstrap vocabulary at a glance</h2>
+          <p class="section-lede">The terms you need to read Bootstrap’s documentation confidently.</p>
+        </header>
 
-        <div class="bs-scope mt-40" data-bs-theme="dark">
-          <div class="p-4 border rounded-3 bg-body-tertiary">
-            <form class="row g-3" novalidate>
-              <div class="col-md-6">
-                <div class="form-floating">
-                  <input type="text" class="form-control" id="bsName" placeholder="Ada Lovelace" value="Ada Lovelace" required>
-                  <label for="bsName">Full name</label>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="form-floating">
-                  <input type="email" class="form-control is-valid" id="bsEmail" placeholder="ada@example.com" value="ada@example.com">
-                  <label for="bsEmail">Email address</label>
-                  <div class="valid-feedback">Looks good.</div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="input-group has-validation">
-                  <span class="input-group-text">https://</span>
-                  <div class="form-floating">
-                    <input type="text" class="form-control is-invalid" id="bsUrl" placeholder="example.com" value="not a url">
-                    <label for="bsUrl">Portfolio URL</label>
-                  </div>
-                  <div class="invalid-feedback">Include a domain, for example example.com.</div>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="form-floating">
-                  <select class="form-select" id="bsLevel" aria-label="Experience level">
-                    <option>No experience</option>
-                    <option selected>Junior</option>
-                    <option>Mid-level</option>
-                  </select>
-                  <label for="bsLevel">Experience</label>
-                </div>
-              </div>
-              <div class="col-12">
-                <div class="form-check form-switch">
-                  <input class="form-check-input" type="checkbox" role="switch" id="bsSwitch" checked>
-                  <label class="form-check-label small" for="bsSwitch">Email me about new releases</label>
-                </div>
-              </div>
-              <div class="col-12">
-                <button class="btn btn-primary" type="submit">Save changes</button>
-              </div>
-            </form>
-          </div>
-        </div>
-
-        <div class="code mt-24">
-          <div class="code-bar"><span>form.html</span>
-            <button class="copy-btn" type="button">Copy</button>
-          </div>
-          <pre><code>&lt;div class="form-floating"&gt;
-  &lt;input type="email" class="form-control is-valid" id="email"
-         placeholder="ada@example.com"&gt;
-  &lt;label for="email"&gt;Email address&lt;/label&gt;
-  &lt;div class="valid-feedback"&gt;Looks good.&lt;/div&gt;
-&lt;/div&gt;
-
-/* swap is-valid for is-invalid to flip the state.
-   The floating label needs the placeholder to exist,
-   even though it is never shown. */</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Utilities ------------------------------------------------------- -->
-    <section aria-labelledby="utils-title">
-      <div class="wrap">
-        <h2 id="utils-title">5. Utilities are one property per class</h2>
-        <p class="lead mt-24">
-          The naming is consistent: <code>{property}{sides}-{size}</code>. Spacing runs
-          0–5, where the number maps to a step on the spacing scale, not pixels. The blocks
-          below are padded and coloured entirely with utility classes.
-        </p>
-
-        <div class="bs-scope mt-40" data-bs-theme="dark">
-          <div class="border rounded-3 p-3">
-            <div class="d-flex gap-2 flex-wrap mb-3">
-              <div class="p-1 bg-primary text-white rounded small">p-1</div>
-              <div class="p-1 bg-primary text-white rounded small">p-2</div>
-              <div class="p-3 bg-primary text-white rounded small">p-3</div>
-              <div class="p-4 bg-primary text-white rounded small">p-4</div>
-              <div class="p-5 bg-primary text-white rounded small">p-5</div>
-            </div>
-            <div class="d-flex justify-content-between align-items-center border-top pt-3">
-              <span class="text-uppercase fw-bold small">uppercase</span>
-              <span class="text-body-secondary small">text-body-secondary</span>
-              <span class="text-truncate small" style="max-width:160px">This long sentence is truncated with text-truncate.</span>
-              <span class="badge text-bg-info">badge</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="code mt-24">
-          <div class="code-bar"><span>utilities.html</span>
-            <button class="copy-btn" type="button">Copy</button>
-          </div>
-          <pre><code>&lt;div class="d-flex gap-2 flex-wrap mb-3"&gt;...&lt;/div&gt;
-
-&lt;div class="d-flex justify-content-between align-items-center"&gt;
-  &lt;span class="text-uppercase fw-bold"&gt;uppercase&lt;/span&gt;
-  &lt;span class="text-body-secondary"&gt;muted text&lt;/span&gt;
-&lt;/div&gt;
-
-/* d-flex            display: flex
-   gap-2              gap on the spacing scale
-   justify-content-*  main axis alignment
-   text-body-secondary  semantic colour token, not hex */</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Comparison ------------------------------------------------------ -->
-    <section aria-labelledby="compare-title">
-      <div class="wrap">
-        <h2 id="compare-title">6. The same card, two ways</h2>
-        <p class="lead mt-24">
-          Bootstrap is not free — it is a 230KB stylesheet and a naming system your whole
-          team has to learn. The honest comparison is about what you gain and what you give
-          up, not about which one is “better”.
-        </p>
-
-        <div class="ba mt-40">
-          <div class="ba-pane">
-            <p class="ba-label">hand-coded</p>
-            <div class="compare-card">
-              <h3>Release 2.0</h3>
-              <p>The parser handles 40% more syntax and reports errors with line numbers.</p>
-              <button type="button" class="compare-btn">Read more</button>
-            </div>
-            <div class="code mt-24">
-              <pre><code>&lt;div class="compare-card"&gt;
-  &lt;h3&gt;Release 2.0&lt;/h3&gt;
-  &lt;p&gt;The parser handles...&lt;/p&gt;
-  &lt;button class="compare-btn"&gt;
-    Read more
-  &lt;/button&gt;
-&lt;/div&gt;
-
-/* 24 lines of CSS in styles.css */</code></pre>
-            </div>
-          </div>
-
-          <div class="ba-pane">
-            <p class="ba-label">bootstrap</p>
-            <div class="bs-scope" data-bs-theme="dark">
-              <div class="card" style="max-width:100%">
-                <div class="card-body">
-                  <h5 class="card-title">Release 2.0</h5>
-                  <p class="card-text small text-body-secondary">The parser handles 40% more syntax and reports errors with line numbers.</p>
-                  <button type="button" class="btn btn-primary btn-sm">Read more</button>
-                </div>
-              </div>
-            </div>
-            <div class="code mt-24">
-              <pre><code>&lt;div class="card"&gt;
-  &lt;div class="card-body"&gt;
-    &lt;h5 class="card-title"&gt;Release 2.0&lt;/h5&gt;
-    &lt;p class="card-text small
-       text-body-secondary"&gt;...&lt;/p&gt;
-    &lt;button class="btn btn-primary
-       btn-sm"&gt;Read more&lt;/button&gt;
-  &lt;/div&gt;
-&lt;/div&gt;
-
-/* 0 lines of CSS */</code></pre>
-            </div>
-          </div>
-        </div>
-
-        <div class="table-wrap mt-40">
+        <div class="table-wrap">
           <table>
-            <caption>Trade-offs</caption>
+            <caption>Key Bootstrap terms used in this project</caption>
             <thead>
-              <tr><th scope="col">Bootstrap gives you</th><th scope="col">Bootstrap costs you</th></tr>
+              <tr><th scope="col">Term</th><th scope="col">What it means</th></tr>
             </thead>
             <tbody>
-              <tr><td>Consistent components across a team</td><td>A recognisable default look until you theme it</td></tr>
-              <tr><td>Accessibility handled once, centrally</td><td>Markup you must match exactly or the behaviour breaks</td></tr>
-              <tr><td>Responsive grid with no custom CSS</td><td>A large stylesheet even for a small page</td></tr>
-              <tr><td>Utilities for one-off tweaks</td><td>Class-heavy HTML, which can read poorly</td></tr>
+              <tr><th scope="row">Container</th><td>A wrapper that centres content and sets responsive maximum widths. <code>.container</code> is fixed-width per breakpoint; <code>.container-fluid</code> is always full width.</td></tr>
+              <tr><th scope="row">Row</th><td>A horizontal wrapper inside a container. Rows use flexbox with negative horizontal margins and hold one or more columns.</td></tr>
+              <tr><th scope="row">Column</th><td>A child of a row that spans between 1 and 12 grid units using classes such as <code>col-12</code> or <code>col-lg-3</code>.</td></tr>
+              <tr><th scope="row">Breakpoint</th><td>A viewport width where the layout changes: <code>xs</code> 0, <code>sm</code> 576 px, <code>md</code> 768 px, <code>lg</code> 992 px, <code>xl</code> 1200 px, <code>xxl</code> 1400 px.</td></tr>
+              <tr><th scope="row">Infix</th><td>The short code placed in a class name to set its breakpoint, e.g. <code>sm</code> in <code>col-sm-6</code> or <code>lg</code> in <code>d-lg-flex</code>.</td></tr>
+              <tr><th scope="row">Gutter</th><td>The spacing between columns and rows, controlled with gutter classes such as <code>g-3</code>, <code>gx-3</code> or <code>gy-2</code>.</td></tr>
+              <tr><th scope="row">Utility class</th><td>A single-purpose class for one CSS property, such as <code>p-3</code>, <code>d-flex</code>, <code>gap-2</code>, <code>text-body-secondary</code> or <code>rounded-2</code>.</td></tr>
+              <tr><th scope="row">Component</th><td>A reusable styled interface piece such as a button, card, alert, badge, navbar, progress bar, modal or accordion.</td></tr>
+              <tr><th scope="row">Reboot</th><td>Bootstrap’s lightweight CSS reset that normalises browser defaults for typography, lists, forms and box-sizing.</td></tr>
+              <tr><th scope="row">CSS custom property</th><td>A variable such as <code>--bs-primary</code> that Bootstrap 5 exposes and that can be overridden to theme components.</td></tr>
+              <tr><th scope="row">Colour mode</th><td>Bootstrap 5.3’s light and dark themes, switched for a subtree with <code>data-bs-theme="light"</code> or <code>"dark"</code>.</td></tr>
+              <tr><th scope="row">Bundle</th><td><code>bootstrap.bundle.min.js</code> — Bootstrap’s JavaScript plugins plus the Popper positioning library in one file.</td></tr>
             </tbody>
           </table>
         </div>
-      </div>
-    </section>
 
-    <!-- 7. Customising ----------------------------------------------------- -->
-    <section aria-labelledby="custom-title">
-      <div class="wrap split">
-        <div>
-          <h2 id="custom-title">7. Customising without fighting it</h2>
-          <p class="lead mt-24">
-            Since v5.3 Bootstrap is themed with CSS custom properties. Utilities and many
-            components read those variables directly, so setting <code>--bs-primary</code> on
-            a container recolours everything inside it. Buttons need one extra step: Bootstrap
-            compiles their colours into per-component <code>--bs-btn-*</code> variables, which
-            this page points at the same accent.
-          </p>
-          <div class="callout mt-24">
-            <p>
-              Only reach for the Sass build when you need to change the grid, spacing scale
-              or remove components. For colour and typography, variables are enough.
-            </p>
-          </div>
-        </div>
-
-        <div class="code">
-          <div class="code-bar"><span>theme.css</span>
-            <button class="copy-btn" type="button">Copy</button>
-          </div>
-          <pre><code>/* recolour an entire subtree */
-.bs-scope {
-  --bs-primary: #ffb26b;
-  --bs-primary-rgb: 255, 178, 107;
-  --bs-border-radius: 10px;
-}
-
-/* buttons carry their own compiled variables,
-   so point them at the same value */
-.btn-primary {
-  --bs-btn-bg: var(--bs-primary);
-  --bs-btn-border-color: var(--bs-primary);
-  --bs-btn-hover-bg: var(--bs-primary);
-}
-
-/* the compiled route, if you need more */
-$primary: #ffb26b;
-@import "bootstrap/scss/bootstrap";</code></pre>
+        <div class="info-grid info-grid--two">
+          <article class="info-card">
+            <span class="info-card-tag">Watch out</span>
+            <h3>Common pitfalls</h3>
+            <ul>
+              <li><strong>More than 12 columns in a row.</strong> Extra columns wrap unpredictably; keep an eye on the totals at each breakpoint.</li>
+              <li><strong>Columns outside a row.</strong> <code>col-*</code> classes need a parent with <code>row</code> to get the correct flex layout and gutters.</li>
+              <li><strong>Loading my CSS before Bootstrap.</strong> Equal-specificity overrides lose. Load the framework first, then your stylesheet.</li>
+              <li><strong>Forgetting the JavaScript bundle.</strong> The CSS alone styles a modal’s appearance, but it will never open without <code>bootstrap.bundle.min.js</code>.</li>
+              <li><strong>Using <code>col-md-12</code> to “reset” a layout.</strong> Classes only apply upwards; a smaller-screen class needs a smaller infix, not a larger one.</li>
+              <li><strong>Fighting <code>!important</code> utilities.</strong> Most utilities win by design. Use the matching utility or a more specific custom class instead of escalating.</li>
+              <li><strong>Shipping the whole framework for one button.</strong> Consider custom CSS or a selective build when the project needs very little.</li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <span class="info-card-tag">In one sentence</span>
+            <h3>Remember this</h3>
+            <p>Bootstrap gives you a tested, mobile-first system of grid, utilities and components — use it for the scaffolding and standard interactions, then apply your own design tokens and targeted CSS to make it feel like your product rather than a template.</p>
+            <p>On this page the framework handles the responsive grid, the modal, the dismissible alert and the colour mode; my own CSS handles the page layout, typography and theme around it. Each tool does what it is best at.</p>
+            <a class="lab-link" href="#demo">Try the Bootstrap sandbox again ↑</a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Recap ------------------------------------------------------------- -->
-    <section aria-labelledby="bs-recap">
-      <div class="wrap split">
-        <div>
-          <p class="kicker">recap</p>
-          <h2 id="bs-recap" class="mt-24">What this page demonstrates</h2>
-        </div>
-        <ol class="steps">
-          <li>A 12-column, five-breakpoint grid, proven by resizing the window.</li>
-          <li>Components with real behaviour: navbar, accordion, modal and toast.</li>
-          <li>Class-driven forms with floating labels and validation states.</li>
-          <li>Utility classes used for layout and spacing instead of new CSS.</li>
-          <li>A fair comparison against hand-written CSS, including the costs.</li>
-          <li>The framework vendored locally, so the page works offline.</li>
-        </ol>
-      </div>
-    </section>
 
-    <div class="wrap next-prev">
-      <a href="css.html"><span class="dir">Previous</span><span class="to">← CSS</span></a>
-      <a href="javascript.html"><span class="dir">Next</span><span class="to">JavaScript →</span></a>
-    </div>
+        <nav class="chapter-pager" aria-label="Project navigation">
+          <a class="pager-link pager-link--prev" href="css.html">
+            <span class="pager-label">← Previous project</span>
+            <span class="pager-title">03 · CSS Lab</span>
+          </a>
+          <a class="pager-link pager-link--home" href="index.html#topics"><span class="pager-title">All projects</span></a>
+          <a class="pager-link pager-link--next" href="javascript.html">
+            <span class="pager-label">Next project →</span>
+            <span class="pager-title">05 · Revision Planner</span>
+          </a>
+        </nav>
   </main>
 
-  <footer class="site-foot">
-    <div class="wrap">
-      <p>Built by <strong>Deep Bikram Thapa Chhetri</strong> · CET138 Full Stack Development ePortfolio</p>
-      <div class="foot-links">
-        <a href="index.html">Overview</a>
-        <a href="html.html">HTML</a>
-        <a href="css.html">CSS</a>
-        <a href="javascript.html">JavaScript</a>
-        <a href="report.html">Report</a>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="footer-brand" href="index.html">Deep Bikram Thapa Chhetri</a>
+        <p class="footer-text">Full-stack development portfolio, built for CET138 Assignment 1 at ISMT College Butwal. Five projects, each explained and demonstrated with a working example.</p>
       </div>
+      <div>
+        <p class="footer-heading">Case studies</p>
+        <ul class="footer-links">
+          <li><a href="full-stack.html">01 · Request Journey</a></li>
+          <li><a href="html.html">02 · HTML Foundations</a></li>
+          <li><a href="css.html">03 · CSS Lab</a></li>
+          <li><a href="bootstrap.html">04 · Bootstrap Sandbox</a></li>
+          <li><a href="javascript.html">05 · Revision Planner</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <p class="footer-heading">Education</p>
+        <p><strong>BSc (Hons) Computer Systems Engineering</strong></p>
+        <p>ISMT College Butwal · University of Sunderland</p>
+        <p>Butwal, Nepal</p>
+        <p><a href="https://github.com/deepbikram" target="_blank" rel="noopener noreferrer">github.com/deepbikram ↗</a></p>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <span>© 2026 Deep Bikram Thapa Chhetri · Built with HTML, CSS, JavaScript and Bootstrap 5.3.3</span>
+      <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 </body>
